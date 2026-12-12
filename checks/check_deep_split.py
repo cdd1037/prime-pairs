@@ -7,17 +7,11 @@ from fractions import Fraction as F
 from math import gcd, isqrt, log, prod
 
 from arithmetic import floor_power, prime_table, rough_mask
-
-
-def log_bounds(n=12):
-    """log(11/9) = 2 atanh(1/10), with a geometric upper tail."""
-    t = F(1, 10)
-    low = 2 * sum(t ** (2*j + 1) / (2*j + 1) for j in range(n))
-    return low, low + 2 * t ** (2*n + 1) / ((2*n + 1) * (1 - t*t))
+from sieve_bounds import log_bounds
 
 
 def check_constants():
-    lo, hi = log_bounds()
+    lo, hi = log_bounds(F(11, 9), terms=12)
     assert F("0.4013413909") < 2*lo < 2*hi < F("0.4013413910")
     assert 4*hi < F("0.802683")
     assert 2*hi < F("0.668050") < F("0.669")

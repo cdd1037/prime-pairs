@@ -6,26 +6,7 @@ The analytic hypotheses of the sieve argument are not verified by this script.
 
 from fractions import Fraction as F
 
-
-def level(t):
-    return min((1 + 3 * t) / 4, (32 + 68 * t) / 107)
-
-
-def enclosure(a, b, *, fixed=None, n=10000):
-    """Bracket integral 2/(t(1-t)level(t)) by monotone sums, rounding out."""
-    assert F(2, 5) <= a < b <= F(1, 2)
-    assert n > 0 and (fixed is None or fixed > 0)
-    step = (b - a) / n
-    scale = 10**14
-    lower = upper = 0
-    for k in range(n + 1):
-        t = a + k * step
-        v = 2 * step * scale / (t * (1 - t) * (fixed or level(t)))
-        if k > 0:
-            lower += v.numerator // v.denominator
-        if k < n:
-            upper += -(-v.numerator // v.denominator)
-    return F(lower, scale), F(upper, scale)
+from sieve_bounds import enclosure
 
 
 def show_bounds():

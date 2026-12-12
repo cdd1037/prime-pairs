@@ -20,7 +20,7 @@ $$
 
 ## 2. 孪生素数的长除数界与式（1.3）
 
-取 $W_X=(X,51X/50)$、$D=\lfloor X^{1/3}\rfloor$，用 $C_2$ 表示[本项目主报告](../core/twin_prime_research.md)的孪生素数常数。平台把下式右边按 $d\le D$ 和 $d>D$ 切成 $S_X$ 和 $L_X$。
+取 $W_X=(X,51X/50)$、$D=\lfloor X^{1/3}\rfloor$，用 $C_2$ 表示[本项目主报告](twin_prime_research.md)的孪生素数常数。平台把下式右边按 $d\le D$ 和 $d>D$ 切成 $S_X$ 和 $L_X$。
 
 $$
 S_X+L_X=\frac1X\sum_{\substack{p\in W_X\\p\ {\rm prime}}}
@@ -65,7 +65,7 @@ $$
 2. 同一截断下的[完整奇异级数渐近式](https://www.goldbach.tech/?lemma=L-goldbach-major-arc-asymptotic)已被平台标记为反驳通过。[更一般的主弧比较](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7cb2f2f20b188a10e9509d2fe6951dec0b65d221/lean/Conjectures/Goldbach/RedTeamACirclePrimorialCutoffGap.lean#L2785)取 $N=\prod_{p\le y}p$、$Q_0=\lfloor\log_2(N+2)\rfloor^B$、$Q_1=\lfloor N^{1/14}\rfloor$。每个固定整数 $B\ge2$ 都有 $c_B>0$，当 $y$ 充分大时，$M_{Q_1}(N)-M_{Q_0}(N)\ge c_B N\mathfrak S(N)$。这只反驳特定截断的全主项近似，仍允许第一条正下界。
 3. 若[次弧单侧估计](https://www.goldbach.tech/?lemma=L-goldbach-arc-minor-saving)对所有充分大偶数成立，取 $\varepsilon=c/2$ 即可推出 $R(N)\ge cN/2$。此输入仍缺，且要证明全体偶数还需覆盖阈值以下的范围。[B22 的逆元归约](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7cb2f2f20b188a10e9509d2fe6951dec0b65d221/lean/Conjectures/Goldbach/Type2FixedTargetReciprocalError.lean#L2562)将特定双线性块写成 $V-W+O(N^{125/128})$，其中 $V-W$ 仍待控制。幂次节省只属于替换误差。
 
-与[路线审计 §28–29](../core/parity_route_audit.md#28-固定配对的傅里叶检验)合看，今后的圆法检验应同时注明目标 $N$、主弧的实际截断和次弧积分的符号。仅控制其他偶数或单点指数和无法补上这一步。
+与[路线审计 §28–29](parity_route_audit.md#28-固定配对的傅里叶检验)合看，今后的圆法检验应同时注明目标 $N$、主弧的实际截断和次弧积分的符号。仅控制其他偶数或单点指数和无法补上这一步。
 
 ### 首页公布的 Corrádi–Kátai 结果在何处起作用
 
@@ -131,4 +131,4 @@ $$
 
 这项检验改变了求和的首端。它没有证明真实素数存在漏点，也没有回答网站要求固定全部素数的[差二红队题](https://www.goldbach.tech/problems/twin-primes/?lemma=L-twin-primes-liouville-red1-finite-twins)和[反射红队题](https://www.goldbach.tech/?lemma=L-goldbach-liouville-red2-missed-target)。它说明即使要求同一个真素数子集、精确使用另一端的算术函数并同时满足两组阻尼界，仍可能看不到指定配对。该子集也没有承诺保留本项目所有高精度素数分布输入。
 
-下一步可对照平台的[阻尼提取引理](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7cb2f2f20b188a10e9509d2fe6951dec0b65d221/research/checkpoint/LiouvillePrimeExtraction.lean#L21-L27)与[本地审计 §1、§14](../core/parity_route_audit.md)。在只含素数和半素数的同一候选集上，若两层质量分别为 $P_1,P_2$，则阻尼和恰为 $-tP_1+t^2P_2$。任何新输入都应具体说明，如何在这批候选上独立地把该和压到 $t^2P_2$ 以下，或者直接给出长除数正间隙。全样本的绝对误差界还缺少这种区分能力。
+下一步可对照平台的[阻尼提取引理](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7cb2f2f20b188a10e9509d2fe6951dec0b65d221/research/checkpoint/LiouvillePrimeExtraction.lean#L21-L27)与[本地审计 §1、§14](parity_route_audit.md)。在只含素数和半素数的同一候选集上，若两层质量分别为 $P_1,P_2$，则阻尼和恰为 $-tP_1+t^2P_2$。任何新输入都应具体说明，如何在这批候选上独立地把该和压到 $t^2P_2$ 以下，或者直接给出长除数正间隙。全样本的绝对误差界还缺少这种区分能力。

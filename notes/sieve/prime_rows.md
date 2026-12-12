@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　区分依赖预印本的浅筛估计和深筛下的同号恒等式。末节总差方案已由[联合反例](../models/joint_obstruction.md)检验。
 
-2026 年 12 月 12 日 · [前次奇偶性检验](deep_split.md) · [旧稿 §§22、23、26](../core/parity_route_audit.md) · [有限核验](../../checks/check_prime_rows.py)
+2026 年 12 月 12 日 · [前次奇偶性检验](deep_split.md) · [旧稿 §§22、23、26](../archive/parity_route_audit.md) · [有限核验](../../checks/check_prime_rows.py)
 
 ## 结论
 

@@ -6,7 +6,8 @@ import sys
 
 
 GROUPS = {
-    "sieve": ("check_joint_sieve", "check_switch_band", "check_deep_split", "check_prime_rows"),
+    "sieve": ("check_joint_sieve", "check_li_liu", "check_joint_weights",
+              "check_switch_band", "check_deep_split", "check_prime_rows"),
     "pairs": ("check_unified_pairs", "check_reflection_transfer", "check_reflection_errors",
               "check_unit_support"),
     "phases": ("check_hughes_window", "check_phase_split", "check_large_divisor_phase",

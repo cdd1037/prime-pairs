@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　保留作上界工具。后续[素数行检验](prime_rows.md)讨论了末节提出的带符号估计。
 
-2026 年 12 月 12 日 · [上次推导 §5](switch_band.md) · [奇偶性审计 §§18–19](../core/parity_route_audit.md) · [复算程序](../../checks/check_deep_split.py)
+2026 年 12 月 12 日 · [上次推导 §5](switch_band.md) · [奇偶性审计 §§18–19](../archive/parity_route_audit.md) · [复算程序](../../checks/check_deep_split.py)
 
 ## 问题和结论
 

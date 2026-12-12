@@ -1,12 +1,12 @@
 # 平移与反射的统一归约
 
-2026 年 12 月 13 日 · [研究总纲](../../RESEARCH.md) · [原单端归约](twin_prime_research.md) · [傅里叶审计](parity_route_audit.md#28-固定配对的傅里叶检验) · [核验程序](../../checks/check_unified_pairs.py)
+2026 年 12 月 13 日 · [研究总纲](../../RESEARCH.md) · [原单端归约](../archive/twin_prime_research.md) · [傅里叶审计](../archive/parity_route_audit.md#28-固定配对的傅里叶检验) · [核验程序](../../checks/check_unified_pairs.py)
 
 ## 1. 两个问题共用同一列系数
 
 **结论。** 在同一个区间内，对两个端点都作 Vaughan 分解。消去含短项的部分后，孪生侧只剩一列有符号实数的移位自相关，哥德巴赫侧只剩这列数的自卷积。二者在全部目标上的平方和严格相等。固定目标上的单侧下界依然缺失。
 
-这是对本项目[原审计 §17](parity_route_audit.md#17-阶段结论与黎曼猜想的启发)中统一研究思路的具体推导。相关背景可参看 [Pintz 对两题主弧的共同处理](https://arxiv.org/abs/1804.05561)。下列论证使用经典定理，未主张首创性，尚未经过独立同行或形式化复核。
+这是对本项目[原审计 §17](../archive/parity_route_audit.md#17-阶段结论与黎曼猜想的启发)中统一研究思路的具体推导。相关背景可参看 [Pintz 对两题主弧的共同处理](https://arxiv.org/abs/1804.05561)。下列论证使用经典定理，未主张首创性，尚未经过独立同行或形式化复核。
 
 令 $I=(X/2,X]$，$L=\log X$，固定 $0<\tau<1/4$，$R=X^\tau$。令 $f=\Lambda_{\mathbb P}$ 只在素数处取对数权，$\Lambda$ 则包含高次素数幂。对 $\epsilon\in\{+1,-1\}$ 和整数 $0<|t|\le 2X$，记
 $$
@@ -55,7 +55,7 @@ c_d(u)=\mathbf1_{d\le R}\mu(d)\log(u/d)
 \quad
 S(m)=\sum_{\substack{d\mid m\\d\le R^2}}c_d(m).
 $$
-由[基础报告式（3.6）](twin_prime_research.md#34-vaughan-恒等式和第一项主部)，在 $I$ 上 $\Lambda=S+b$ 精确成立。定义
+由[基础报告式（3.6）](../archive/twin_prime_research.md#34-vaughan-恒等式和第一项主部)，在 $I$ 上 $\Lambda=S+b$ 精确成立。定义
 $$
 H_q(u)=\sum_{\substack{d\le R^2\\q\mid d}}\frac{c_d(u)}d,
 \qquad h_q=\frac{\mu(q)}{\varphi(q)}.
@@ -70,7 +70,7 @@ $$
 M_0(Y;q)\ll_{\tau,B}L^{-B},\quad
 M_1(Y;q)=-q/\varphi(q)+O_{\tau,B}(L^{-B}).
 $$
-为核对一致性，从[基础报告 §3.2](twin_prime_research.md#32-两个调和-möbius-和)的 $q=1$ 估计开始。对 $\mu(n)/n$ 卷积上只含 $p\mid q$ 的整数 $l$ 的权 $1/l$，恰好得到限制 $(n,q)=1$ 的系数。$l\le\sqrt Y$ 部分使用零点自由区给出的任意对数节省，带对数时展开 $\log n=\log l+\log(n/l)$。系数总和为 $q/\varphi(q)$。
+为核对一致性，从[基础报告 §3.2](../archive/twin_prime_research.md#32-两个调和-möbius-和)的 $q=1$ 估计开始。对 $\mu(n)/n$ 卷积上只含 $p\mid q$ 的整数 $l$ 的权 $1/l$，恰好得到限制 $(n,q)=1$ 的系数。$l\le\sqrt Y$ 部分使用零点自由区给出的任意对数节省，带对数时展开 $\log n=\log l+\log(n/l)$。系数总和为 $q/\varphi(q)$。
 
 为处理 $l>\sqrt Y$，取 $\eta=1/\log L$。有
 $$
@@ -100,7 +100,7 @@ g\mathbf1_{g\mid t}=\sum_{q\mid g}\rho_q(t). \tag{3}
 $$
 第一条按素数核对，第二条由 Möbius 反演得到。$\rho_q(-t)=\rho_q(t)$，这一步解释了平移和反射为何共用局部主项。
 
-以下和均在 $m\in J$ 上，$n=\epsilon m+t$。对 $S(m)f(n)$，条件 $d\mid m$ 给出 $n\equiv t\bmod d$。非既约类无贡献，因为 $d\le R^2<X/2$ 而 $n$ 为大素数。用 [Bombieri–Vinogradov 定理 17.1](https://kskedlaya.org/ant/chap-bombieri.html)与[原稿 §3.1 的区间网格法](twin_prime_research.md#31-所用的平均算术级数估计)，再按 $c_d$ 偏和，得
+以下和均在 $m\in J$ 上，$n=\epsilon m+t$。对 $S(m)f(n)$，条件 $d\mid m$ 给出 $n\equiv t\bmod d$。非既约类无贡献，因为 $d\le R^2<X/2$ 而 $n$ 为大素数。用 [Bombieri–Vinogradov 定理 17.1](https://kskedlaya.org/ant/chap-bombieri.html)与[原稿 §3.1 的区间网格法](../archive/twin_prime_research.md#31-所用的平均算术级数估计)，再按 $c_d$ 偏和，得
 $$
 \sum S(m)f(n)=
 \int_J\sum_{q\le R^2}\rho_q(t) H_q(u)h_q\,du+O_{\tau,A}(XL^{-A}). \tag{4}

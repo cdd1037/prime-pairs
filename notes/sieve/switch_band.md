@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　依赖指定版本预印本。§5 的候选下界仅为目标，后续检验见[深筛与分裂](deep_split.md)。
 
-2026 年 12 月 12 日 · [精确常数复算](../../checks/check_switch_band.py) · [前次路线评估](../review/route_reassessment.md)
+2026 年 12 月 12 日 · [精确常数复算](../../checks/check_switch_band.py) · [前次路线评估](../archive/route_reassessment.md)
 
 ## 结论与证据范围
 

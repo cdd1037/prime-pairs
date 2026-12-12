@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　阶段复核。文中建议重开的两项已有[半素数上界](../sieve/switch_band.md)和[相位检验](../phases/hughes_window.md)跟进。
 
-2026 年 12 月 12 日。对照[本地研究报告](../core/twin_prime_research.md)、[路线审计](../core/parity_route_audit.md)和 [Goldbach Research 仓库快照](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/95fbfe4c875259ec2e395959d862477245676d05)。以下节号指本地路线审计。网站状态按公开题面、任务状态及关键 Lean 定理核对。本次未重编译依赖，也未逐行复审本地两份长文的所有证明。
+2026 年 12 月 12 日。对照[本地研究报告](twin_prime_research.md)、[路线审计](parity_route_audit.md)和 [Goldbach Research 仓库快照](https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/95fbfe4c875259ec2e395959d862477245676d05)。以下节号指本地路线审计。网站状态按公开题面、任务状态及关键 Lean 定理核对。本次未重编译依赖，也未逐行复审本地两份长文的所有证明。
 
 **结论。** 保留真实素数权和指定配对、寻找有符号单侧下界、用反模型审查输入，这三个选择都有依据。没有发现需要撤销原有代数反例的结果。值得重开的工作是半素数分带上界和阻尼分层。它们能产出可核验的中间结论，离两项猜想仍有明确差距。
 

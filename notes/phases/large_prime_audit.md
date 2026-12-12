@@ -129,7 +129,7 @@ $$
 +\sum_{\substack{ub=m\\u,b>T}}\alpha_T(u)\Lambda(b).
 $$
 这是 $\log=\mathbf1*\Lambda$ 与 $\mu*\mathbf1=\mathbf1_{n=1}$ 的直接结果。
-3. **短项。** 合并模数 $d=ra$ 或 $rab$，均 $\le X^{1/2-\delta/2}$。偶模数无贡献。对奇模数记 $E_d=\sup_{J\subset I}|\sum_{k\in J,\ d\mid k}\Delta(k)|$，$J$ 为区间。对 $A$ 在余类 $-2$ 用 [Bombieri–Vinogradov 定理](https://kskedlaya.org/ant/chap-bombieri.html)及[基础报告 §3.1](../core/twin_prime_research.md#31-所用的平均算术级数估计)的网格法。此处 $\delta$ 虽趋零，$X^{\delta/2}$ 仍超过任意固定对数幂，逐模素数幂误差合计 $\ll X^{1-\delta/2}L^2$。$M$ 侧直接截断预筛，主项为区间长除以 $\varphi(d)$，相对误差 $O(L/w)$，总取整误差至多 $X^{1/2+o(1)}$。故 $\sum_d E_d\ll_N XL^{-N}$ 对任意固定 $N$ 成立。
+3. **短项。** 合并模数 $d=ra$ 或 $rab$，均 $\le X^{1/2-\delta/2}$。偶模数无贡献。对奇模数记 $E_d=\sup_{J\subset I}|\sum_{k\in J,\ d\mid k}\Delta(k)|$，$J$ 为区间。对 $A$ 在余类 $-2$ 用 [Bombieri–Vinogradov 定理](https://kskedlaya.org/ant/chap-bombieri.html)及[基础报告 §3.1](../archive/twin_prime_research.md#31-所用的平均算术级数估计)的网格法。此处 $\delta$ 虽趋零，$X^{\delta/2}$ 仍超过任意固定对数幂，逐模素数幂误差合计 $\ll X^{1-\delta/2}L^2$。$M$ 侧直接截断预筛，主项为区间长除以 $\varphi(d)$，相对误差 $O(L/w)$，总取整误差至多 $X^{1/2+o(1)}$。故 $\sum_d E_d\ll_N XL^{-N}$ 对任意固定 $N$ 成立。
 4. **重数。** 归一化对数因子有界且总变差有界，偏和后合并代价 $\ll\sum_d d_3(d) E_d$。由 $E_d\ll XL/d$、$d_3(d)^2\le d_9(d)$ 和 Cauchy 不等式，此和 $\le(\sum E_d)^{1/2}(XL\sum_{d\le X}d_9(d)/d)^{1/2}$，仍可取得任意对数节省。这就证明（7）。
 
 如果要把长项整理成双线性形式，可合并 $s=ru$，令
@@ -137,7 +137,7 @@ $$
 \beta_X(s)=\sum_{\substack{r\mid s,\ r\in\mathcal R\\s/r>T}}
 \mu(r)R_y(r)\alpha_T(s/r).
 $$
-所缺的输入为 $\sum_{sb\in I,\ b>T}\beta_X(s)\Lambda(b)\Delta(sb)=o(XU)$。这是式（7）移去 $1/L$ 后的精度。归约缩小了变量范围，没有证明该估计。长项系数与[基础报告式（1.2）](../core/twin_prime_research.md)不同，不能直接代回原主问题。
+所缺的输入为 $\sum_{sb\in I,\ b>T}\beta_X(s)\Lambda(b)\Delta(sb)=o(XU)$。这是式（7）移去 $1/L$ 后的精度。归约缩小了变量范围，没有证明该估计。长项系数与[基础报告式（1.2）](../archive/twin_prime_research.md)不同，不能直接代回原主问题。
 
 ## 4. 什么时候会暗中要求孪生下界
 

@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　历史路线的逐条判定。后续[增长阶约数矩](../models/growing_moments.md)与[大约数检验](../phases/large_divisor_phase.md)分别处理两类不同的反例。
 
-2026 年 12 月 12 日 · [联合反例与证明草稿](../models/joint_obstruction.md) · [核验程序](../../checks/check_joint_obstruction.py) · [原审计](../core/parity_route_audit.md) · [主报告](../core/twin_prime_research.md)
+2026 年 12 月 12 日 · [联合反例与证明草稿](../models/joint_obstruction.md) · [核验程序](../../checks/check_joint_obstruction.py) · [原审计](parity_route_audit.md) · [主报告](twin_prime_research.md)
 
 ## 结论与修正
 
@@ -31,7 +31,7 @@
 
 ## 逐条判定
 
-节号均指[原审计](../core/parity_route_audit.md)。表内“排除”仅涉及写明的推理。没有发现失效依据时保留待证状态。表中旧稿结果按其原有定理依赖使用，本次没有逐行重证全部历史推导。
+节号均指[原审计](parity_route_audit.md)。表内“排除”仅涉及写明的推理。没有发现失效依据时保留待证状态。表中旧稿结果按其原有定理依赖使用，本次没有逐行重证全部历史推导。
 
 | 对应章节 | 判定 | 依据及重新研究的条件 |
 |---|---|---|
