@@ -14,19 +14,30 @@ python checks/run_all.py
 
 ## 主线
 
-`mainline` 按研究总纲的顺序运行以下五项。最后一项还分别核算旧扣法、重算余量和分段后的半素数上界。负的下界只说明该估计不足。
+运行 `python checks/run_all.py mainline` 可按下表顺序完成七项核验。各脚本和稿件的链接见下方专题表。
+
+| 核验对象 | 脚本 |
+|---|---|
+| 双端分解、四部分恒等式和筛函数常数 | `check_unified_pairs`、`check_mixed_terms` |
+| 筛点差分、两端合数配对的积分界和两组整数样本 | `check_composite_pairs` |
+| 实际素因子对应的 12 项记录、固定差反演和替代权反例 | `check_joint_weights`、`check_reflection_errors`、`check_joint_obstruction` |
+| 孪生侧重算的数值对照 | `check_refit` |
+
+## 联合筛法
+
+`sieve` 保留原有的 15 项。以下五项核对候选定义、筛权和积分。其余十项见下一节。
 
 | 研究问题 | 稿件与核验脚本 |
 |---|---|
 | 同一批候选能否同时满足两项限制？ | [联合筛选](../notes/sieve/joint_sieve.md) · [check_joint_sieve.py](check_joint_sieve.py) |
 | 12 项权重、分带组合、扩大项积分与筛点零点 | [固定筛权核算](../notes/sieve/li_liu_cutoff.md) · [check_li_liu.py](check_li_liu.py) |
 | 分带扣减的常数 | [半素数上界](../notes/sieve/switch_band.md) · [check_switch_band.py](check_switch_band.py) |
-| 分带最小值、筛点零点与替换容量 | [联合配权](../notes/sieve/joint_weights.md) · [跨带替换](../notes/sieve/band_exchange.md) · [check_joint_weights.py](check_joint_weights.py) |
+| 真实整数例子、分带最小值、筛点零点与替换容量 | [整数例子](../RESEARCH.md#1-用两个整数说明缺少的信息) · [联合配权](../notes/sieve/joint_weights.md) · [跨带替换](../notes/sieve/band_exchange.md) · [check_joint_weights.py](check_joint_weights.py) |
 | 从 $x^{1/9}$ 直接起筛的逐点权重、积分与余量 | [孪生侧重算](../notes/sieve/refit.md) · [check_refit.py](check_refit.py) |
 
 ## 深筛与连续指数模型
 
-`sieve` 包含主线和下列核验。[模型专题](../notes/sieve/model_summary.md)区分约数的观察范围与实际筛点。[减少精确筛项](../notes/sieve/reduced_inputs.md)的输出中，$S$ 合计 $DE$ 和 $EE$ 两类半素数，$F_4$ 表示达标四标签块的两因子贡献。在相应区间内禁用 $DE$ 后，$S=V_3$，$F_4$ 对应的量由可见统计和禁令确定。
+[模型专题](../notes/sieve/model_summary.md)区分约数的观察范围与实际筛点。[减少精确筛项](../notes/sieve/reduced_inputs.md)的输出中，$S$ 合计 $DE$ 和 $EE$ 两类半素数，$F_4$ 表示达标四标签块的两因子贡献。在相应区间内禁用 $DE$ 后，$S=V_3$，$F_4$ 对应的量由可见统计和禁令确定。
 
 | 研究问题 | 稿件与核验脚本 |
 |---|---|
@@ -46,6 +57,8 @@ python checks/run_all.py
 | 组名 | 研究问题 | 脚本与对应稿件 |
 |---|---|---|
 | `pairs` | 平移、反射与双端 Vaughan 分解 | [统一归约](../notes/core/unified_pairs.md) · [check_unified_pairs.py](check_unified_pairs.py) |
+| | 四部分分解、补充筛选与常数界 | [单侧含小因子](../notes/core/mixed_terms.md) · [check_mixed_terms.py](check_mixed_terms.py) |
+| | 筛点差分、两端最小因子及积分上下界 | [合数配对](../notes/core/composite_pairs.md) · [check_composite_pairs.py](check_composite_pairs.py) |
 | | 模 6 分组与相位反演 | [反演](../notes/core/reflection_transfer.md) · [check_reflection_transfer.py](check_reflection_transfer.py) |
 | | 全移位、四项分解与分段补权 | [正负抵消](../notes/core/reflection_errors.md) · [check_reflection_errors.py](check_reflection_errors.py) |
 | | 单位权、补位与最小重合 | [素因子限制](../notes/core/unit_support.md) · [check_unit_support.py](check_unit_support.py) |

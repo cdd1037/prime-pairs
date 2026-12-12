@@ -1,26 +1,32 @@
 # 孪生素数与强哥德巴赫猜想
 
-[研究总纲](RESEARCH.md) · [同一批候选的判据](notes/sieve/joint_sieve.md) · [复算指南](checks/README.md)
+[研究总纲](RESEARCH.md) · [平移与反射](notes/core/unified_pairs.md) · [复算指南](checks/README.md)
 
-给定素数 $p$，研究 $m=p+2$ 或 $m=N-p$ 何时也是素数。**两项猜想均未证明。** 项目主线是把李嘉旻、刘建亚的加权筛与更深的筛选用在同一批候选上，比较候选下界和其中半素数的上界。
+**当 $p$ 是素数时，$p+2$ 和 $N-p$ 的因子分解受到什么约束？** 现有筛权会给素数和一部分半素数完全相同的分数。项目研究怎样利用指定的差或和，取得额外的算术信息。两项猜想均未证明。
 
-## 主线读法
+## 研究主线
 
-| 顺序 | 稿件 | 要核对的问题 |
-|---|---|---|
-| 1 | [联合筛选](notes/sieve/joint_sieve.md) | 两种限制是否落在同一窗口、同一批整数上？ |
-| 2 | [固定筛权](notes/sieve/li_liu_cutoff.md) | 提高筛点要扣多少？为什么只移动筛点无法改善最终下界？ |
-| 3 | [分带上界](notes/sieve/switch_band.md) → [联合配权](notes/sieve/joint_weights.md) | 改变分项估计后，哪一侧能受益？ |
-| 4 | [孪生侧从头重算](notes/sieve/refit.md) | 从 $x^{1/9}$ 起筛还能留下多少候选？哪些解析输入尚待核定？ |
+| 问题 | 从哪里读起 |
+|---|---|
+| 哪些真实候选被现有筛权混在一起？ | [两题共用的整数例子](RESEARCH.md#1-用两个整数说明缺少的信息) |
+| 两题怎样用同一组乘法系数表达？ | [双端 Vaughan 分解](notes/core/unified_pairs.md) |
+| 为什么控制大多数目标仍可能漏掉差 2？ | [反演误差](notes/core/reflection_errors.md) · [替代权反例](notes/models/joint_obstruction.md) |
+| 舍去非负的长项部分还能留下正下界吗？ | [四部分分解与估计](notes/core/mixed_terms.md) |
+| 两端合数能独立估计多少？ | [指定因子区间的合数配对](notes/core/composite_pairs.md) |
 
-在各稿假设下，孪生侧筛点可取 $x^{1/9}$，哥德巴赫侧可取 $N^{0.075485}$，两侧都有“素数或受限半素数”的合计正下界。**仍缺单独的素数正下界。** 本阶段暂停于筛余项复核之前。不同窗口、权重和数值的含义见[研究总纲](RESEARCH.md)。
+**阶段结果**　提高筛点时，合数配对贡献和对应扣减量的变化精确相等。[合数配对稿](notes/core/composite_pairs.md)给出了部分合数配对的渐近下界，解析推导尚待独立复核。筛到 $X^{1/3}$ 后，[仍需解决的问题](RESEARCH.md#目前的缺口)是怎样独立比较两端半素数的配对与扣减量。
+
+## 联合筛法作为对照
+
+[同一批候选的判据与数值汇总](notes/sieve/joint_sieve.md)保留此前的条件性结果。新估计若要接入这套筛法，须对齐窗口、权重和误差。分项推导依次见[固定筛权](notes/sieve/li_liu_cutoff.md)、[分带上界](notes/sieve/switch_band.md)、[联合配权](notes/sieve/joint_weights.md)和[孪生侧重算](notes/sieve/refit.md)。
 
 ## 复算
 
-在仓库根目录用 Python 3.10+ 标准库运行。第一条只核对上述主线，第二条运行全部有限核验。脚本不能验证外部预印本的证明或无穷尺度上的误差估计。
+在仓库根目录用 Python 3.10+ 标准库运行。三条命令分别核对主线、筛法组与全部专题。脚本不能验证外部预印本的证明或无穷尺度上的误差估计。
 
 ~~~powershell
 python checks/run_all.py mainline
+python checks/run_all.py sieve
 python checks/run_all.py
 ~~~
 
@@ -36,4 +42,4 @@ python checks/run_all.py
 | 替代模型 | [联合模型](notes/models/joint_obstruction.md) → [补证](notes/models/joint_obstruction_review.md) → [多段检验](notes/models/joint_obstruction_stress.md) → [增长阶约数矩](notes/models/growing_moments.md) |
 | 历史稿 | [早期长稿](notes/archive/twin_prime_research.md) · [原始审计](notes/archive/parity_route_audit.md) · [网站核对](notes/archive/goldbach_tech_comparison.md) · [阶段复核](notes/archive/route_reassessment.md) · [逐条判定](notes/archive/route_limits.md) |
 
-历史稿中的研究建议按当时的条件保留。主线与暂停理由以[研究总纲](RESEARCH.md)为准。
+历史稿中的研究建议按当时的条件保留。当前目标与各路线的适用范围以[研究总纲](RESEARCH.md)为准。

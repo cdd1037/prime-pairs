@@ -62,6 +62,9 @@ def test_window(x, cut):
         assert abs(long[n]+short[n]-lam[n]) < 1e-10
         if prime[n]:
             assert long[n] == 0
+        # On n with no small prime factor, the short part is exactly log n.
+        if ds[n][1] > cut:
+            assert abs(long[n] - (lam[n] - log(n))) < 1e-10
     corr, refl = Counter(), Counter()
     for m, a in long.items():
         if a:

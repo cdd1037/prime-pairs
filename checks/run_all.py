@@ -5,18 +5,22 @@ import subprocess
 import sys
 
 
-MAINLINE = ("check_joint_sieve", "check_li_liu", "check_switch_band",
-            "check_joint_weights", "check_refit")
+# A reading path across the topic groups. Keep the original sieve suite intact.
+MAINLINE = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
+            "check_joint_weights", "check_reflection_errors", "check_joint_obstruction",
+            "check_refit")
 
 GROUPS = {
-    "sieve": MAINLINE + (
+    "sieve": (
+        "check_joint_sieve", "check_li_liu", "check_switch_band",
+        "check_joint_weights", "check_refit",
         "check_deep_split", "check_prime_rows", "check_triple_regions",
         "check_factor_pairs", "check_five_factors", "check_six_factors",
         "check_seven_factors", "check_full_model", "check_reduced_inputs",
         "check_visible_weights",
     ),
-    "pairs": ("check_unified_pairs", "check_reflection_transfer", "check_reflection_errors",
-              "check_unit_support"),
+    "pairs": ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
+              "check_reflection_transfer", "check_reflection_errors", "check_unit_support"),
     "phases": ("check_hughes_window", "check_phase_split", "check_large_divisor_phase",
                "check_large_prime_audit"),
     "models": ("check_joint_obstruction", "audit_joint_checks", "check_growing_moments"),

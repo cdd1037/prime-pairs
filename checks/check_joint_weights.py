@@ -3,6 +3,7 @@ from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil
 
+from arithmetic import prime_table
 from band_model import solve_columns
 from sieve_bounds import (COEFF, GOLDBACH, TWINS, band_terms, cutoff_interval,
                           enclosure, first_loss, log_bounds, odds)
@@ -16,6 +17,35 @@ G_ROWS = "00002 00001 00120 01011 01101 02001 10101 11001 20001 21001 30001 4500
 def column(pattern):
     counts = tuple(map(int, pattern))
     return [*band_terms(counts), counts[0]]
+
+
+def check_real_pair():
+    """Two actual second endpoints share the twelve entries for both maps."""
+    y = 1_000_002
+    prime = prime_table(y)
+    r, q = 101, 5003
+    assert prime[r] and prime[q] and r*q == 505303 and not prime[r*q]
+    assert prime[502261] and r**3 > y and r**4 <= q**3
+    for m in (502261, r*q):
+        assert y//2 < m < y
+        assert prime[m-2] and prime[y-m]
+        assert y < 100*(m-2) and 100*(y-m) < 99*y
+    for case in (TWINS, GOLDBACH):
+        cuts = (*case.cuts[:-1], case.cuts[-1] - F(1, 100))
+
+        def row(factors):
+            counts = [0]*len(cuts)
+            for p in factors:
+                band = sum(p**u.denominator >= y**u.numerator for u in cuts)-1
+                assert band >= 0
+                counts[band] += 1
+            return band_terms(counts)
+
+        p_row = row((502261,))
+        rq_row = row((r, q))
+        assert p_row == rq_row == (1, 1)+(0,)*10
+        assert sum(c*v for c, v in zip(COEFF, rq_row, strict=True)) == 4
+    print(f"Y={y}: 502261 and {r}*{q} share all twelve sieve entries for both maps")
 
 
 def solve(columns, target):
@@ -270,6 +300,7 @@ def check_sieve_constants():
 
 
 if __name__ == "__main__":
+    check_real_pair()
     check_sieve_constants()
     certify(TWINS)
     certify(GOLDBACH)
