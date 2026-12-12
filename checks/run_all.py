@@ -5,11 +5,16 @@ import subprocess
 import sys
 
 
+MAINLINE = ("check_joint_sieve", "check_li_liu", "check_switch_band",
+            "check_joint_weights", "check_refit")
+
 GROUPS = {
-    "sieve": ("check_joint_sieve", "check_li_liu", "check_joint_weights",
-              "check_triple_regions", "check_factor_pairs", "check_five_factors",
-              "check_six_factors", "check_seven_factors", "check_full_model",
-              "check_reduced_inputs", "check_switch_band", "check_deep_split", "check_prime_rows"),
+    "sieve": MAINLINE + (
+        "check_deep_split", "check_prime_rows", "check_triple_regions",
+        "check_factor_pairs", "check_five_factors", "check_six_factors",
+        "check_seven_factors", "check_full_model", "check_reduced_inputs",
+        "check_visible_weights",
+    ),
     "pairs": ("check_unified_pairs", "check_reflection_transfer", "check_reflection_errors",
               "check_unit_support"),
     "phases": ("check_hughes_window", "check_phase_split", "check_large_divisor_phase",
@@ -20,11 +25,12 @@ GROUPS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", nargs="?", choices=GROUPS, help="default: all checks")
+    selections = {"mainline": MAINLINE, **GROUPS}
+    parser.add_argument("group", nargs="?", choices=selections, help="default: all checks")
     group = parser.parse_args().group
     directory = Path(__file__).resolve().parent
     if group:
-        scripts = [directory / (name + ".py") for name in GROUPS[group]]
+        scripts = [directory / (name + ".py") for name in selections[group]]
     else:
         scripts = sorted(p for p in directory.glob("*.py")
                          if p.name.startswith(("audit_", "check_")))

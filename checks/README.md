@@ -2,25 +2,36 @@
 
 [项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [运行入口](run_all.py)
 
-在项目根目录使用 Python 3.10+ 标准库。先用第一条命令复算当前结果，第二条覆盖筛法与连续指数模型，第三条运行所有组。
+在仓库根目录用 Python 3.10+ 标准库运行。三条命令依次覆盖主线、整个筛法组和全部专题。
 
 ~~~powershell
-python checks/check_reduced_inputs.py
+python checks/run_all.py mainline
 python checks/run_all.py sieve
 python checks/run_all.py
 ~~~
 
 核验覆盖有限恒等式、分数消元、数值界与选定样本。连续密度构造及渐近误差需要另行论证。脚本不检查外部预印本的证明或 Lean 工程。
 
-## 筛法与连续指数模型
+## 主线
 
-本组用 `sieve` 运行。[减少精确筛项](../notes/sieve/reduced_inputs.md)一项的输出中的 $S$ 合计 $DE$ 和 $EE$ 两类半素数，$F_4$ 表示达标四标签块的两因子贡献。在相应区间内禁用 $DE$ 后，$S=V_3$，$F_4$ 对应的量由可见统计和禁令确定。
+`mainline` 按研究总纲的顺序运行以下五项。最后一项还分别核算旧扣法、重算余量和分段后的半素数上界。负的下界只说明该估计不足。
 
 | 研究问题 | 稿件与核验脚本 |
 |---|---|
 | 同一批候选能否同时满足两项限制？ | [联合筛选](../notes/sieve/joint_sieve.md) · [check_joint_sieve.py](check_joint_sieve.py) |
 | 12 项权重、分带组合、扩大项积分与筛点零点 | [固定筛权核算](../notes/sieve/li_liu_cutoff.md) · [check_li_liu.py](check_li_liu.py) |
+| 分带扣减的常数 | [半素数上界](../notes/sieve/switch_band.md) · [check_switch_band.py](check_switch_band.py) |
 | 分带最小值、筛点零点与替换容量 | [联合配权](../notes/sieve/joint_weights.md) · [跨带替换](../notes/sieve/band_exchange.md) · [check_joint_weights.py](check_joint_weights.py) |
+| 从 $x^{1/9}$ 直接起筛的逐点权重、积分与余量 | [孪生侧重算](../notes/sieve/refit.md) · [check_refit.py](check_refit.py) |
+
+## 深筛与连续指数模型
+
+`sieve` 包含主线和下列核验。[模型专题](../notes/sieve/model_summary.md)区分约数的观察范围与实际筛点。[减少精确筛项](../notes/sieve/reduced_inputs.md)的输出中，$S$ 合计 $DE$ 和 $EE$ 两类半素数，$F_4$ 表示达标四标签块的两因子贡献。在相应区间内禁用 $DE$ 后，$S=V_3$，$F_4$ 对应的量由可见统计和禁令确定。
+
+| 研究问题 | 稿件与核验脚本 |
+|---|---|
+| 余类、平方与互逆因子 | [分裂限制](../notes/sieve/deep_split.md) · [check_deep_split.py](check_deep_split.py) |
+| 行标重数和同号边界 | [素数行](../notes/sieve/prime_rows.md) · [check_prime_rows.py](check_prime_rows.py) |
 | 交集分区、各区域容量与零素数解 | [三因子区域](../notes/sieve/triple_regions.md) · [check_triple_regions.py](check_triple_regions.py) |
 | 四因子重组、可见约数与最大差额 | [固定因子对](../notes/sieve/factor_pairs.md) · [check_factor_pairs.py](check_factor_pairs.py) |
 | 五因子重组、成对指数和抵消与非负性 | [五因子重组](../notes/sieve/five_factors.md) · [check_five_factors.py](check_five_factors.py) |
@@ -28,9 +39,7 @@ python checks/run_all.py
 | 七因子重组与固定筛点的全层充分界 | [七因子重组](../notes/sieve/seven_factors.md) · [check_seven_factors.py](check_seven_factors.py) |
 | 全层分界、投影覆盖与恢复公式 | [全部因子层](../notes/sieve/full_model.md) · [check_full_model.py](check_full_model.py) |
 | 精确筛项的取舍、分界和半素数加权扣减 | [减少精确筛项](../notes/sieve/reduced_inputs.md) · [check_reduced_inputs.py](check_reduced_inputs.py) |
-| 分带扣减的常数 | [半素数上界](../notes/sieve/switch_band.md) · [check_switch_band.py](check_switch_band.py) |
-| 余类、平方与互逆因子 | [分裂限制](../notes/sieve/deep_split.md) · [check_deep_split.py](check_deep_split.py) |
-| 行标重数和同号边界 | [素数行](../notes/sieve/prime_rows.md) · [check_prime_rows.py](check_prime_rows.py) |
+| 可见约数加权和、各层误差与半素数扣减常数 | [显式约数权重](../notes/sieve/visible_weights.md) · [check_visible_weights.py](check_visible_weights.py) |
 
 ## 其他专题
 
