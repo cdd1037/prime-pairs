@@ -4,7 +4,7 @@ from cmath import exp as cexp
 from fractions import Fraction as F
 from math import ceil, exp, factorial, fsum, isclose, log, pi
 
-from check_prime_rows import rough_mask, tables
+from arithmetic import rough_mask, tables
 
 
 def evaluate(coeff, z):
@@ -50,8 +50,7 @@ def check(x):
     w = int(exp(L**0.5/2))
     y = int(exp(L/U))
     h = ceil(3*log(U))
-    prime, code = tables(x)
-    mu = memoryview(code).cast("b")
+    prime, mu = tables(x)
     pre, rough = rough_mask(prime,w), rough_mask(prime,y)
     norm = F(1)
     omega = bytearray(x+1)

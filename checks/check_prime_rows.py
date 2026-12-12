@@ -1,43 +1,11 @@
 """Finite checks for prime_rows.md. Python 3.10+, no dependencies."""
 from math import exp, fsum, isclose, isqrt, log, sqrt
 
-
-def tables(x):
-    prime = bytearray([1]) * (x+1)
-    prime[0:2] = bytes(2)
-    # Codes 1, 2, 0 represent mu = 1, -1, 0.
-    code = bytearray([1]) * (x+1)
-    flip = bytes.maketrans(bytes([1, 2]), bytes([2, 1]))
-    for p in range(2, x+1):
-        if prime[p]:
-            code[p::p] = code[p::p].translate(flip)
-            if p*p <= x:
-                prime[p*p::p] = bytes(x//p - p + 1)
-                code[p*p::p*p] = bytes(x//(p*p))
-    return prime, code.translate(bytes.maketrans(bytes([2]), bytes([255])))
-
-
-def rough_mask(prime, z):
-    mask = bytearray([1]) * len(prime)
-    for p in range(2, z+1):
-        if prime[p]:
-            mask[p::p] = bytes((len(prime)-1)//p)
-    return mask
-
-
-def root(x, a, b):
-    lo, hi = 0, x
-    while hi-lo > 1:
-        mid = (lo+hi)//2
-        if mid**b <= x**a:
-            lo = mid
-        else:
-            hi = mid
-    return lo
+from arithmetic import floor_power, rough_mask, tables
 
 
 def check_rows(x, prime, mu, z, modulus):
-    lo, hi = root(x, 9, 20), root(x, 49, 100)
+    lo, hi = floor_power(x, 9, 20), floor_power(x, 49, 100)
     assert lo**3 > x
     rows = [q for q in range(lo+1, hi+1)
             if prime[q] and (q-1) % modulus == 0]
@@ -77,7 +45,7 @@ def check_rows(x, prime, mu, z, modulus):
         if use_log:
             assert isclose(lhs, rhs, rel_tol=1e-9, abs_tol=1e-7)
             ratio = sum(signed)/sum(absolute) if sum(absolute) else None
-            if z >= root(x, 11, 40):
+            if z >= floor_power(x, 11, 40):
                 assert ratio in (None, 1.0)
             print(f"  Z={z:4}, W={modulus:2}, rows={len(rows):3}, "
                   f"incidences={total:5}, double={double:3}, B/U={ratio}")
@@ -95,7 +63,7 @@ def check_rows(x, prime, mu, z, modulus):
                         earlier += weights[k]
                         count += 1
                 assert (v*v-d, u*u-d) == (off, off_abs)
-                if z >= root(x, 11, 40):
+                if z >= floor_power(x, 11, 40):
                     assert off == off_abs
 
 
@@ -103,7 +71,7 @@ def check_models(x, prime, mu):
     # Toy cutoffs, not a test of any asymptotic estimate.
     w, y = 7, 31
     first, second = rough_mask(prime, w), rough_mask(prime, y)
-    z = root(x, 9, 20)
+    z = floor_power(x, 9, 20)
     rough = rough_mask(prime, z)
     counts = [0, 0, 0]  # primes, squarefree semiprimes, squares
     for k in range(x//2+1, x+1):
@@ -119,10 +87,9 @@ def check_models(x, prime, mu):
 if __name__ == "__main__":
     for size in (10**6, 10**7):
         print("X =", size)
-        primes, codes = tables(size)
-        mobius = memoryview(codes).cast("b")
-        for cutoff in (3, int(exp(sqrt(log(size)))), root(size, 11, 40),
-                       root(size, 9, 20)):
+        primes, mobius = tables(size)
+        for cutoff in (3, int(exp(sqrt(log(size)))), floor_power(size, 11, 40),
+                       floor_power(size, 9, 20)):
             for mod in (1, 11):
                 check_rows(size, primes, mobius, cutoff, mod)
         check_models(size, primes, mobius)

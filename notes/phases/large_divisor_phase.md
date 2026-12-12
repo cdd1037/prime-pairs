@@ -1,6 +1,6 @@
 # 式（11）续算 · 大约数与两个大素因子的贡献
 
-> [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　本阶段最后一份推导。第 5 节的增长阶数反例允许首端合数，不能据此断言真素数上不可能。
+> [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　后续见[大素因子审计](large_prime_audit.md)。第 5 节的增长阶数反例允许首端合数，不能据此断言真素数上不可能。
 
 2026 年 12 月 12 日 · [前稿](phase_split.md) · [反例所用的整除估计](../models/joint_obstruction.md) · [有限核对](../../checks/check_large_divisor_phase.py)
 

@@ -1,28 +1,31 @@
 # 有限核验
 
-[项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [统一入口](run_all.py)
+[项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [运行入口](run_all.py)
 
-在项目根目录运行。建议 Python 3.10 或更高版本，仅用标准库。第一条运行全部，第二条只复查大约数分解。
+在项目根目录运行，使用 Python 3.10+ 标准库。省略组名时自动运行全部以 `check_` 或 `audit_` 开头的脚本。每项在独立进程中启用断言，任一失败则整体返回非零退出码。
 
 ~~~powershell
 python checks/run_all.py
-python checks/check_large_divisor_phase.py
+python checks/run_all.py sieve
+python checks/check_joint_sieve.py
 ~~~
 
-统一入口依次启动独立进程，启用断言，任一程序失败时最终返回非零退出码。单独运行也应启用断言。几个程序共用 [check_prime_rows.py](check_prime_rows.py) 的素数表和 Möbius 表，请保留相对位置。
-
-| 程序 | 有限核验范围 | 对应稿件 |
+| 组名 | 研究问题 | 脚本与对应稿件 |
 |---|---|---|
-| [check_switch_band.py](check_switch_band.py) | 指数余量、分带积分的有理数上下界、扣减常数 | [半素数上界](../notes/sieve/switch_band.md) |
-| [check_deep_split.py](check_deep_split.py) | 局部因子、深筛枚举、模 11 等余类中的互逆对和平方 | [分裂限制](../notes/sieve/deep_split.md) |
-| [check_prime_rows.py](check_prime_rows.py) | 行标重数、带符号行和、深筛同号边界 | [素数行](../notes/sieve/prime_rows.md) |
-| [check_joint_obstruction.py](check_joint_obstruction.py) | 两段配平、抽样后的禁配关系 | [联合反例](../notes/models/joint_obstruction.md) |
-| [audit_joint_checks.py](audit_joint_checks.py) | 独立试除、301 个反射目标、卷积截断、双线性相位与有限矩 | [自审](../notes/models/joint_obstruction_review.md) · [多段构造](../notes/models/joint_obstruction_stress.md) |
-| [check_growing_moments.py](check_growing_moments.py) | 节点、矩、核的尾项和插值系数 | [增长阶约数矩](../notes/models/growing_moments.md) |
-| [check_hughes_window.py](check_hughes_window.py) | 平方节点修正、单位根投影、有限窗口中的误差 | [相位判据](../notes/phases/hughes_window.md) |
-| [check_phase_split.py](check_phase_split.py) | 子集反演、协方差、Parseval 恒等式和偏置模型 | [相位分解](../notes/phases/phase_split.md) |
-| [check_large_divisor_phase.py](check_large_divisor_phase.py) | 分带截断、有限欧拉乘积、生成函数与逐层带符号展开 | [大约数分解](../notes/phases/large_divisor_phase.md) |
+| `sieve` | 同一批候选能否同时满足两项限制？ | [联合筛选](../notes/sieve/joint_sieve.md) · [check_joint_sieve.py](check_joint_sieve.py) |
+| | 分带扣减的常数 | [半素数上界](../notes/sieve/switch_band.md) · [check_switch_band.py](check_switch_band.py) |
+| | 余类、平方与互逆因子 | [分裂限制](../notes/sieve/deep_split.md) · [check_deep_split.py](check_deep_split.py) |
+| | 行标重数和同号边界 | [素数行](../notes/sieve/prime_rows.md) · [check_prime_rows.py](check_prime_rows.py) |
+| `pairs` | 平移、反射与双端 Vaughan 分解 | [统一归约](../notes/core/unified_pairs.md) · [check_unified_pairs.py](check_unified_pairs.py) |
+| | 模 6 分组与相位反演 | [反演](../notes/core/reflection_transfer.md) · [check_reflection_transfer.py](check_reflection_transfer.py) |
+| | 全移位、四项分解与分段补权 | [正负抵消](../notes/core/reflection_errors.md) · [check_reflection_errors.py](check_reflection_errors.py) |
+| | 单位权、补位与最小重合 | [素因子限制](../notes/core/unit_support.md) · [check_unit_support.py](check_unit_support.py) |
+| `phases` | 平方节点与单位根投影 | [相位判据](../notes/phases/hughes_window.md) · [check_hughes_window.py](check_hughes_window.py) |
+| | 协方差与偏置模型 | [相位分解](../notes/phases/phase_split.md) · [check_phase_split.py](check_phase_split.py) |
+| | 生成函数与大约数分层 | [大约数](../notes/phases/large_divisor_phase.md) · [check_large_divisor_phase.py](check_large_divisor_phase.py) |
+| | 整数恒等式、双重配平与权重越界 | [大素因子](../notes/phases/large_prime_audit.md) · [check_large_prime_audit.py](check_large_prime_audit.py) |
+| `models` | 两段配平与抽样禁配 | [联合模型](../notes/models/joint_obstruction.md) · [check_joint_obstruction.py](check_joint_obstruction.py) |
+| | 独立试除、反射目标与双线性相位 | [补证](../notes/models/joint_obstruction_review.md) · [多段构造](../notes/models/joint_obstruction_stress.md) · [audit_joint_checks.py](audit_joint_checks.py) |
+| | 节点、矩、尾项和插值 | [增长阶约数矩](../notes/models/growing_moments.md) · [check_growing_moments.py](check_growing_moments.py) |
 
-2026 年 12 月 12 日在 Python 3.14.2 下复跑，9 项全部通过。复查输出时请对准同一组筛点。例如 $X=10^7$ 的两份相位分解实验在 $y=5,z=31$ 下均有 111965 个候选，完整符号的加权均值约为 0.00040835。深筛程序的候选集另有定义。
-
-部分实验使用固定的小筛点，部分直接代入有限 $X$。两类参数都可能尚未满足证明中的大小关系。程序不检查预印本定理、无穷尺度的误差或外部 Lean 工程。
+[arithmetic.py](arithmetic.py) 提供素数表、带符号的 Möbius 表、粗筛和整数幂截断。单独运行脚本时不要关闭断言。核验只涉及有限恒等式、数值界和样本，不检查渐近误差、外部预印本证明或 Lean 工程。

@@ -1,33 +1,31 @@
-# 固定配对中的素数与奇偶性障碍
+# 孪生素数与哥德巴赫猜想
 
-**阶段结项 · 2026 年 12 月 12 日**　[研究总纲](RESEARCH.md) · [逐条路线判定](notes/review/route_limits.md) · [复算说明](checks/README.md)
+[研究总纲](RESEARCH.md) · [当前任务](notes/sieve/joint_sieve.md) · [复算指南](checks/README.md)　2026 年 12 月 13 日
 
-本项目研究固定差 2 的孪生素数，并以固定偶数的哥德巴赫表示作对照。**两项猜想仍未在本项目中得到证明。** 现阶段最有用的成果是明确了需要证明的单侧下界，并找出多组即使同时成立也无法保证指定配对的统计条件。
+**两项猜想在本项目中都未得到证明。** 现在研究同一个问题。给定素数 $p$，当 $m=p+2$ 或 $m=N-p$ 时，怎样证明筛后还留有素数 $m$？
 
-## 先读这三点
+## 主线
 
-1. **保留一个主问题。** 在真实素数权的 Vaughan 分解中，显式主项为 $C_2X$。要沿无界尺度独立证明长项没有把它全部抵消。[基础推导 §1–3](notes/core/twin_prime_research.md#3-无条件核心归约及证明)
-2. **把相位研究作为检验。** 已对中间素因子的奇偶符号和带对数权的大素因子统计得到抵消估计。去掉对数权、保留全部因子的奇偶性时，联合估计仍缺失。[最新推导 §1–4](notes/phases/large_divisor_phase.md)
-3. **暂停逐层追加弱条件。** 在允许首端为合数的模型中，前面一批层可以同时抵消，而其余层仍保留完整偏差。以后若重启，先指出哪一步用到了模型无法提供的真实素性。[反例及适用范围 §5](notes/phases/large_divisor_phase.md#5-反例中一整段增长阶数也能同时抵消)
+1. **固定配对。** [统一归约](notes/core/unified_pairs.md)写出平移和反射共享的主项结构。[基础报告](notes/core/twin_prime_research.md)给出差 2 的单侧下界判据。
+2. **同时限制因子。** [联合筛选](notes/sieve/joint_sieve.md)将较小素因子的上界和深筛放在同一批候选上。下一步是复原原筛，逐步提高筛点，记录下界何时失效。
+3. **扣除半素数。** [分带上界](notes/sieve/switch_band.md)与[逐因子分裂](notes/sieve/deep_split.md)核算扣减代价。[素数行](notes/sieve/prime_rows.md)检查筛得过深后符号是否仍有抵消。
 
-[研究总纲](RESEARCH.md)统一了符号、精度和路线优先级。各专题保留原推导和当时的建议。若建议有出入，以总纲的阶段判断为准。网站与预印本按各稿注明的版本记录。项目内部推导尚未经过独立同行评审或形式化验收。
+## 交叉检验与历史记录
 
-## 专题索引
-
-| 读者要查的问题 | 推导与记录 |
+| 问题 | 按顺序阅读 |
 |---|---|
-| 哪个不等式足以推出孪生素数无穷多？ | [基础报告](notes/core/twin_prime_research.md) · [29 节原始审计](notes/core/parity_route_audit.md) |
-| 网站解决了哪些子问题？哪些旧方向值得重开？ | [Goldbach Research 对照](notes/review/goldbach_tech_comparison.md) · [阶段复核](notes/review/route_reassessment.md) · [逐条判定与修正](notes/review/route_limits.md) |
-| 为什么半素数上界不能直接给出孪生下界？ | [切换带常数](notes/sieve/switch_band.md) · [深筛与模 11 分裂](notes/sieve/deep_split.md) · [素数行的同号边界](notes/sieve/prime_rows.md) |
-| 没有指定配对时，还能保留哪些统计？ | [联合反例](notes/models/joint_obstruction.md) · [内部审查及补证](notes/models/joint_obstruction_review.md) · [多段检验](notes/models/joint_obstruction_stress.md) · [增长阶约数矩](notes/models/growing_moments.md) |
-| 从乘法函数比较到完整奇偶符号还差什么？ | [Hughes 的参数与相位判据](notes/phases/hughes_window.md) · [中间段与协方差](notes/phases/phase_split.md) · [大约数和增长层数](notes/phases/large_divisor_phase.md) |
+| 和的表示数能否控制指定差？ | [精确反演](notes/core/reflection_transfer.md) → [正负抵消](notes/core/reflection_errors.md) → [单位权与半素数补位](notes/core/unit_support.md) |
+| 素因子信息能否辨别奇偶性？ | [相位判据](notes/phases/hughes_window.md) → [协方差](notes/phases/phase_split.md) → [大约数分层](notes/phases/large_divisor_phase.md) → [大素因子审计](notes/phases/large_prime_audit.md) |
+| 哪些统计条件允许零配对？ | [联合模型](notes/models/joint_obstruction.md)与[补证](notes/models/joint_obstruction_review.md) → [多段检验](notes/models/joint_obstruction_stress.md) → [增长阶约数矩](notes/models/growing_moments.md) |
+| 此前为何暂停某些推法？ | [原始审计](notes/core/parity_route_audit.md) · [网站核对](notes/review/goldbach_tech_comparison.md) · [阶段复核](notes/review/route_reassessment.md) · [逐条判定](notes/review/route_limits.md) |
+
+各稿保留当时的假设、版本与建议。路线优先级以[研究总纲](RESEARCH.md)为准。内部推导尚未经过独立同行评审或形式化验收。
 
 ## 复算
 
-在项目根目录运行下列命令。仅需 Python 标准库。
+在项目根目录使用 Python 3.10 或更高版本，仅依赖标准库。第一条运行主线，第二条运行全部有限核验。
 
 ~~~powershell
+python checks/run_all.py sieve
 python checks/run_all.py
 ~~~
-
-[9 个程序](checks/README.md)核验有限恒等式、有理数界、反例和小尺度样本。程序通过不代表渐近估计成立。

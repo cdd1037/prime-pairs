@@ -3,14 +3,13 @@
 from fractions import Fraction as F
 from random import Random
 
-from check_prime_rows import rough_mask, tables
+from arithmetic import rough_mask, tables
 
 
 def check(x, w, y, z, target):
     # Toy cutoffs. The proof uses logarithmic weights and growing cutoffs.
     assert w >= 3 and w < y < z < x // 2
-    prime, codes = tables(x)
-    mu = memoryview(codes).cast("b")
+    prime, mu = tables(x)
     pre, outer, inner = (rough_mask(prime, a) for a in (w, y, z))
     positions = [k for k in range(x//2+1, x+1) if pre[k-2]]
     middle = sum(mu[k]**2 for k in positions if outer[k] and not inner[k])

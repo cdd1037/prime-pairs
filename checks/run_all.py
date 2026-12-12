@@ -1,15 +1,30 @@
 """Run the finite checks independently, with assertions enabled."""
+import argparse
 from pathlib import Path
 import subprocess
 import sys
 
 
+GROUPS = {
+    "sieve": ("check_joint_sieve", "check_switch_band", "check_deep_split", "check_prime_rows"),
+    "pairs": ("check_unified_pairs", "check_reflection_transfer", "check_reflection_errors",
+              "check_unit_support"),
+    "phases": ("check_hughes_window", "check_phase_split", "check_large_divisor_phase",
+               "check_large_prime_audit"),
+    "models": ("check_joint_obstruction", "audit_joint_checks", "check_growing_moments"),
+}
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("group", nargs="?", choices=GROUPS, help="default: all checks")
+    group = parser.parse_args().group
     directory = Path(__file__).resolve().parent
-    scripts = sorted(
-        path for path in directory.glob("*.py")
-        if path.name.startswith(("audit_", "check_"))
-    )
+    if group:
+        scripts = [directory / (name + ".py") for name in GROUPS[group]]
+    else:
+        scripts = sorted(p for p in directory.glob("*.py")
+                         if p.name.startswith(("audit_", "check_")))
     if not scripts:
         raise SystemExit("No check scripts found.")
     failed = []

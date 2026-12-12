@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import combinations, product
 from math import comb, fsum, isclose, isqrt, log, prod
 
-from check_prime_rows import tables, rough_mask
+from arithmetic import rough_mask, tables
 
 
 def check_blocks():
@@ -61,8 +61,7 @@ def check_generating_function():
 
 
 def run(x, y, z):
-    prime, code = tables(x)
-    mu = memoryview(code).cast('b')
+    prime, mu = tables(x)
     rough = rough_mask(prime, y)
     D = isqrt(x)//2
     assert y < z < D

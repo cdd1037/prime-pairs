@@ -233,7 +233,7 @@ $$
 
 ## 7. 可复核的有限实验
 
-运行 `python checks/check_phase_split.py`。取玩具参数 $w=3,y=5,z=31,H=6$，使两个因子区间在小尺度均有样本。程序复用[素数与 Möbius 表](../../checks/check_prime_rows.py)，逐个整数核对 $\mu(k)=\sigma\tau$，再核对协方差、有限 Fourier 正交、式（12）和有限乘积。下表为实际首端素数的对数加权均值，候选数按整数计。
+运行 `python checks/check_phase_split.py`。取玩具参数 $w=3,y=5,z=31,H=6$，使两个因子区间在小尺度均有样本。程序复用[素数与 Möbius 表](../../checks/arithmetic.py)，逐个整数核对 $\mu(k)=\sigma\tau$，再核对协方差、有限 Fourier 正交、式（12）和有限乘积。下表为实际首端素数的对数加权均值，候选数按整数计。
 
 | $X$ | 候选数 | $\mathbb E_A\sigma$ | $\mathbb E_A\tau$ | $\mathbb E_A(\sigma\tau)$ | $\operatorname{Cov}_A(\sigma,\tau)$ |
 |---:|---:|---:|---:|---:|---:|

@@ -6,6 +6,8 @@ Python 3.10+, standard library. This does not test asymptotic error terms.
 from fractions import Fraction as F
 from math import gcd, isqrt, log, prod
 
+from arithmetic import floor_power, prime_table, rough_mask
+
 
 def log_bounds(n=12):
     """log(11/9) = 2 atanh(1/10), with a geometric upper tail."""
@@ -54,28 +56,11 @@ def check_local_factors():
     print("Finite Euler factors and residue classes: passed")
 
 
-def cutoff(x):
-    low, high = 0, isqrt(x) + 1
-    while high - low > 1:
-        mid = (low + high) // 2
-        if mid**20 <= x**9:
-            low = mid
-        else:
-            high = mid
-    return low
-
-
 def check_window(x):
-    z = cutoff(x)
+    z = floor_power(x, 9, 20)
     assert z**20 <= x**9 < (z+1)**20 and (z+1)**3 > x
-    prime = bytearray([1]) * (x+1)
-    prime[:2] = bytes(2)
-    rough = bytearray([1]) * (x+1)
-    for r in range(2, isqrt(x)+1):
-        if prime[r]:
-            prime[r*r::r] = bytes(x//r - r + 1)
-            if r <= z:
-                rough[r::r] = bytes(x//r)
+    prime = prime_table(x)
+    rough = rough_mask(prime, z)
     candidates = {m for m in range(x//2+1, x+1) if prime[m-2] and rough[m]}
     twins = {m for m in candidates if prime[m]}
     semis = {}

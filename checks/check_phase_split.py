@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction as F
 from math import comb, fsum, isclose, log, pi, prod
 
-from check_prime_rows import rough_mask, tables
+from arithmetic import rough_mask, tables
 
 
 def evaluate(table, s, t):
@@ -40,8 +40,7 @@ def check_polynomials():
 
 def check(x, w, y, z, h):
     assert 2 <= w < y < z < x//2 and h%2 == 0
-    prime, codes = tables(x)
-    mu = memoryview(codes).cast("b")
+    prime, mu = tables(x)
     first, rough = rough_mask(prime, w), rough_mask(prime, y)
     norm = prod(F(p,p-1) for p in range(2,w+1) if prime[p])
     small = bytearray(x+1)
