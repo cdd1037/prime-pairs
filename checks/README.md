@@ -18,7 +18,7 @@ python checks/check_product_lines.py   # 乘积直线、跨行证书与误差分
 | `pairs` | ★ [unified_pairs](check_unified_pairs.py) | [双端 Vaughan 分解](../notes/core/unified_pairs.md) |
 | | ★ [mixed_terms](check_mixed_terms.py) | [四部分分解](../notes/core/mixed_terms.md) |
 | | ★ [composite_pairs](check_composite_pairs.py) | [合数配对、积分界与反射相关](../notes/core/composite_pairs.md) |
-| | ★ [product_lines](check_product_lines.py) | [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/core/shared_labels.md) · [周期标记](../notes/core/periodic_labels.md) · [素性偏差](../notes/core/residual_pairs.md) · [误差 1](line_flips_one.txt) · [误差 2](line_flips.txt) |
+| | ★ [product_lines](check_product_lines.py) | [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/core/shared_labels.md) · [周期标记](../notes/core/periodic_labels.md) · [素性偏差](../notes/core/residual_pairs.md) · [行内频率](../notes/core/row_spectrum.md) · [误差 1](line_flips_one.txt) · [误差 2](line_flips.txt) |
 | | ★ [reflection_transfer](check_reflection_transfer.py) | [精确反演](../notes/core/reflection_transfer.md) · [正负抵消](../notes/core/reflection_errors.md) |
 | | [unit_support](check_unit_support.py) | [单位权与半素数补位](../notes/core/unit_support.md) |
 | `sieve` | [joint_sieve](check_joint_sieve.py) | [联合筛选](../notes/sieve/joint_sieve.md) · [逐因子分裂](../notes/sieve/deep_split.md) |

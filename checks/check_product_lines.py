@@ -3,7 +3,7 @@ from cmath import exp, pi
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations
-from math import gcd, isqrt, log, prod
+from math import gcd, isqrt, log, prod, sin
 from pathlib import Path
 
 from arithmetic import floor_power, prime_table, rough_mask
@@ -106,7 +106,7 @@ def ordinary_lines(x, y, wheel, sign, prime):
     t = 2 if sign == 1 else 3*x//2
     z = floor_power(x, 1, 3)
     wheel_primes = [l for l in range(2, wheel+1) if prime[l] and wheel % l == 0]
-    assert prod(wheel_primes) == wheel and wheel_primes[-1] <= z
+    assert prod(wheel_primes) == wheel and max(wheel_primes, default=1) <= z
     per_period = prod(l-1-int(t % l != 0) for l in wheel_primes)
     lo = x//2+1
     hi = x-2 if sign == 1 else x-1
@@ -168,6 +168,36 @@ def check_cutoffs(x, sign, slots, cross=None, residual=None):
         means = sum(left*right/n for n, left, right in groups.values())
         assert tuple(round(v/base, 6) for v in (change, smooth, means)) == residual
     print(f"X={x} t={t}: slots={slots}, cross={cross}, cutoff changes={residual}")
+
+
+def check_row_arcs(sign, expected):
+    """Split the same unsieved row into period-5 cells and denominator <= 6 arcs."""
+    x, z = 2**24, 256
+    prime = prime_table(x//z+1)
+    h = x//2-(2 if sign == 1 else 0)
+    centers = [a/d for d in range(1, 7) for a in range(d) if gcd(a, d) == 1]
+    kernel = [sum(exp(2j*pi*f*k) for f in centers).real for k in range(z)]
+
+    def residual(s):
+        return prime[s]-(35/(8*log(s)) if gcd(s, 210) == 1 else 0)
+
+    full = projected = arcs = 0.
+    for r, p, pairs in ordinary_lines(x, 3*z//2, 1, sign, prime):
+        t = h/(r*p)
+        assert t > 30 and abs(len(pairs)-t) <= 1
+        left, right = ([residual(v) for v in side] for side in zip(*pairs))
+        full += sum(a*b for a, b in zip(left, right))
+        cells = sum(sum(left[i::5])*sum(right[i::5])/len(left[i::5]) for i in range(5))
+        projected += cells
+        # Each lag contributes the integral of its exponential over the arcs.
+        for k in range(len(pairs)):
+            lag = sum(a*b for a, b in zip(left[k:], right))
+            if k:
+                lag += sum(a*b for a, b in zip(left, right[k:]))
+            arcs += lag*kernel[k]*(sin(pi*k/t)/(pi*k) if k else 1/t)
+    values = tuple(round(v, 6) for v in (full, projected, arcs))
+    assert values == expected, values
+    print(f"Row spectrum, sign {sign}: total, cell means, arcs = {values}")
 
 
 def check_lines(prime, y, wheel):
@@ -429,6 +459,8 @@ if __name__ == "__main__":
     check_cutoffs(2**30, 1, 272403, (7823, 7765), (-.085800, -.088533, .000052))
     check_cutoffs(2**30, -1, 544842, (15620, 15620), (-.086744, -.087962, .000048))
     check_cutoffs(5*2**27, -1, 386190, residual=(.217040, .215147, .000019))
+    check_row_arcs(1, (-29.396399, -2.152830, -3.260778))
+    check_row_arcs(-1, (28.468370, 1.144222, 14.118988))
     # Full, regular, exceptional, minimum, maximum, baseline in thousandths.
     assert list(check_lines(prime_table(10**6), 300, 6)) == [
         (1470, 421, 0, 167, 759, 444076), (3844, 1042, 0, 138, 1876, 915829)]
