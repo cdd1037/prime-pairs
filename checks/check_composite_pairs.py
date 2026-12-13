@@ -79,22 +79,34 @@ def check_proper_divisor_bound():
     s = theta/a
     assert 4 < s < 5 and 1 < (theta-F(1, 3))/a < 3
     dv, du = (s-4)/steps, (F(1, 3)-a)/steps
-    correction = triples = 0
+    correction = triples = corr_lo = triples_lo = 0
     for i in range(steps+1):
         u = a+i*du
-        # The triple integral has a convex integrand. Use upper trapezoids.
+        # Convex triple integrand: upper trapezoids and lower midpoints.
         h = log_bounds(2-3*u, 10)[1]/(u*(1-u))
         triples += ceil(SCALE*du*h/(2 if i in (0, steps) else 1))
         if i < steps:
             v = 2+i*dv
+            mid = u+du/2
+            triples_lo += floor(SCALE*du*log_bounds(2-3*mid, 10)[0]/(mid*(1-mid)))
+            corr_lo += floor(SCALE*dv*log_bounds(v-1, 10)[0]/(v+dv)
+                             *log_bounds((s-1)/(v+dv+1), 10)[0])
             left = log_bounds(v+dv-1, 10)[1]/v
             right = log_bounds((s-1)/(v+1), 10)[1]
             correction += ceil(SCALE*dv*left*right)
-    main = 2*log_bounds(s-1)[0]-log_bounds((theta-a)/(a*(3*theta-1)), 64)[1]
-    lower = (main-F(2*correction+triples, SCALE))/theta
-    assert lower > F(".186")
+    first = log_bounds(s-1)
+    second = log_bounds((theta-a)/(a*(3*theta-1)), 64)
+    p_lower = (2*first[0]-second[1]-F(2*correction, SCALE))/theta
+    lower = p_lower-F(triples, SCALE)/theta
+    upper = (2*first[1]-second[0]-F(2*corr_lo+triples_lo, SCALE))/theta
+    assert F(".186078") < lower <= upper < F(".186365")
     assert 2*lower-F(".365") > 2*F(".0035")
-    print("Gap-two ordinary term, lower bound:", float(lower))
+    assert 4+2*F(triples, SCALE)-p_lower < F("3.794")
+    # b_* = log(18)/2. Bound the cancellation ratio in the zero-pair model.
+    lo, hi = log_bounds(18, 96)
+    assert F(".9355") < 1-upper/lo <= 1-lower/hi < F(".9357")
+    assert 1-(F(".365")-lower)/lo > F(".9380")
+    print("Gap-two ordinary term:", float(lower), float(upper))
 
 
 def check_reflected_sieve(limit=512):
