@@ -17,7 +17,7 @@ python checks/check_product_lines.py  # 单独运行一个脚本
 |---|---|---|
 | `pairs` | ★ [unified_pairs](check_unified_pairs.py) | [双端 Vaughan 分解](../notes/core/unified_pairs.md) |
 | | ★ [mixed_terms](check_mixed_terms.py) | [四部分分解](../notes/core/mixed_terms.md) |
-| | ★ [composite_pairs](check_composite_pairs.py) | [合数配对、积分界与反射相关](../notes/core/composite_pairs.md) |
+| | ★ [composite_pairs](check_composite_pairs.py) | [合数配对、积分界与反射相关](../notes/core/composite_pairs.md) · [真因子和的筛函数积分](../notes/core/twin_proper_divisors.md#2-保留筛函数的积分修正) |
 | | ★ [product_lines](check_product_lines.py) | [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) · [误差 1](line_flips_one.txt) · [误差 2](line_flips.txt) |
 | | [reflection_transfer](check_reflection_transfer.py) | [精确反演](../notes/archive/correlations/reflection_transfer.md) · [正负抵消](../notes/archive/correlations/reflection_errors.md) |
 | | [unit_support](check_unit_support.py) | [单位权与半素数补位](../notes/archive/correlations/unit_support.md) |

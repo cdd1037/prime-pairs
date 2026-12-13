@@ -5,7 +5,7 @@
 | 想了解什么 | 从哪里读起 |
 |---|---|
 | 两个问题各缺哪一步 | [研究总纲](RESEARCH.md) |
-| 对差 2 做跨尺度平均能否识别孪生对 | [对数平均与真因子和](notes/core/twin_log_average.md) |
+| 固定差 2 的估计还差多少 | [对数平均](notes/core/twin_log_average.md) · [真因子和的门槛](notes/core/twin_proper_divisors.md) |
 | 一端已是素数，怎样判断另一端 | [二次型表示数](notes/core/split_norms.md) |
 | 两端都是合数时能推回多少信息 | [合数配对](notes/core/composite_pairs.md) |
 | 哪些方法已暂停，什么条件下值得重开 | [归档索引](notes/archive/README.md) |

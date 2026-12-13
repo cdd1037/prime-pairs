@@ -73,6 +73,30 @@ def bounds():
     assert gap9[0]-gap3_upper > F("12.48")
 
 
+def check_proper_divisor_bound():
+    """Outward bounds for the two sieve corrections in the gap-two window."""
+    theta, a, steps = F(".4899"), F(".1"), 1024
+    s = theta/a
+    assert 4 < s < 5 and 1 < (theta-F(1, 3))/a < 3
+    dv, du = (s-4)/steps, (F(1, 3)-a)/steps
+    correction = triples = 0
+    for i in range(steps+1):
+        u = a+i*du
+        # The triple integral has a convex integrand. Use upper trapezoids.
+        h = log_bounds(2-3*u, 10)[1]/(u*(1-u))
+        triples += ceil(SCALE*du*h/(2 if i in (0, steps) else 1))
+        if i < steps:
+            v = 2+i*dv
+            left = log_bounds(v+dv-1, 10)[1]/v
+            right = log_bounds((s-1)/(v+1), 10)[1]
+            correction += ceil(SCALE*dv*left*right)
+    main = 2*log_bounds(s-1)[0]-log_bounds((theta-a)/(a*(3*theta-1)), 64)[1]
+    lower = (main-F(2*correction+triples, SCALE))/theta
+    assert lower > F(".186")
+    assert 2*lower-F(".365") > 2*F(".0035")
+    print("Gap-two ordinary term, lower bound:", float(lower))
+
+
 def check_reflected_sieve(limit=512):
     """Sieve out common factors by scaling full reflected Liouville sums."""
     prime, mu = tables(limit)
@@ -169,6 +193,7 @@ def check_window(x):
 
 if __name__ == "__main__":
     bounds()
+    check_proper_divisor_bound()
     check_reflected_sieve()
     assert check_window(10**6) == {
         2: (49977, 48507, 32551),
