@@ -1,6 +1,6 @@
 # 单位权与素因子限制能否保住差 2
 
-2026 年 12 月 13 日 · [研究总纲](../../RESEARCH.md) · [反演误差与补权](reflection_errors.md) · [有限核验](../../checks/check_unit_support.py)
+2026 年 12 月 13 日 · [研究总纲](../../../RESEARCH.md) · [归档索引](../README.md) · [反演误差与补权](reflection_errors.md) · [有限核验](../../../checks/check_unit_support.py)
 
 **问题。** 前稿用大于 1 的权重补回了删去的素数。现在要求每个位置只能取 0 或 1，保持分段和余类内的总数，同时排除带有小素因子的整数。这样能否迫使差 2 出现？
 

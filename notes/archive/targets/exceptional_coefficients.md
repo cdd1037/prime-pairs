@@ -1,6 +1,6 @@
 # 零配对会迫使多少个系数出现偏差
 
-[研究总纲](../../RESEARCH.md) · [上一条路线的停止条件](parity_switch.md#7-消去目标配对数后的门槛)　2026 年 12 月 13 日
+[研究总纲](../../../RESEARCH.md) · [归档索引](../README.md) · [上一条路线的停止条件](../signs/parity_switch.md#7-消去目标配对数后的门槛)　2026 年 12 月 13 日
 
 **必要条件，推导待独立复核。** 固定一个偶数 $N$，考察 $p+aq=N$，其中 $p,q$ 为素数。若中央窗口内 $a=1$ 的表示为零，则在许多个区间 $(M,2M]$ 内，至少有常数倍 $M/\log N$ 个系数 $a>1$ 的带权表示数超过下文基准一个固定比例。差 2 有同一结论。[第 5 节](#5-共用系数的上界与停止条件)检验单端分布，[第 6 节](#6-把试除加深到固定次幂)检验真实素数一定能通过的试除条件。两项检验各有局限。
 
@@ -13,7 +13,7 @@
 | 指定和 | $X=N$ 为偶数，$t=N,\ \sigma=-1$ | $q$ 和 $N-q$ 都是素数 |
 | 固定差 | $X$ 趋于无穷，$t=-2,\ \sigma=1$ | $q$ 和 $q-2$ 都是素数 |
 
-指定和的真正反例一定在此窗口为零，反向不成立。用[奇异级数](unified_pairs.md) $S=\mathfrak S(|t|)$。取充分大的固定 $s$，再令 $X$ 趋于无穷。设
+指定和的真正反例一定在此窗口为零，反向不成立。用[奇异级数](../../core/unified_pairs.md) $S=\mathfrak S(|t|)$。取充分大的固定 $s$，再令 $X$ 趋于无穷。设
 $$
  D=X^{1/5},\quad z=D^{1/s},\quad Q=X^{1/4},\quad A=X^{3/4},
  \qquad \mathcal A=\{1\le a\le A:P^-(a)>z\},
@@ -124,7 +124,7 @@ $$
 
 ## 5. 共用系数的上界与停止条件
 
-**真实素数的上界。** 固定 $a$，沿用 $Y=X/a$。当 $(a,t)=1$ 时，对素数 $q$ 加权 $\log q$，上筛 $p=t+\sigma aq$。取水平 $Y^\theta$、筛点 $Y^{\theta/2}$，固定 $0<\theta<1/2$。素数 $\ell\nmid at$ 的排除密度为 $1/(\ell-1)$，其余为零。模数与 $at$ 互素时用 $q\equiv-\sigma t/a$ 所在的既约剩余类，余项由 Bombieri–Vinogradov 控制。对整除 $at$ 的奇素数作[独立补筛](mixed_terms.md#4-单端线性筛与两端的比较)，对数损失可吸收。$a$ 的因子都大于 $z$，补入奇异级数只改变相对 $o_s(1)$。
+**真实素数的上界。** 固定 $a$，沿用 $Y=X/a$。当 $(a,t)=1$ 时，对素数 $q$ 加权 $\log q$，上筛 $p=t+\sigma aq$。取水平 $Y^\theta$、筛点 $Y^{\theta/2}$，固定 $0<\theta<1/2$。素数 $\ell\nmid at$ 的排除密度为 $1/(\ell-1)$，其余为零。模数与 $at$ 互素时用 $q\equiv-\sigma t/a$ 所在的既约剩余类，余项由 Bombieri–Vinogradov 控制。对整除 $at$ 的奇素数作[独立补筛](../../core/mixed_terms.md#4-单端线性筛与两端的比较)，对数损失可吸收。$a$ 的因子都大于 $z$，补入奇异级数只改变相对 $o_s(1)$。
 
 由[线性筛定理 2](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)的 $F(2)=e^\gamma$，乘回 $\log p\le L$ 得 $x_a\le(2/\theta+o_s(1))L/\log Y$。先取极限再令 $\theta\uparrow1/2$，由 $Y\ge X^{1/4}$ 及式（2）得
 $$
@@ -242,3 +242,18 @@ $$
 **有限复算。** 沿用第 2 节的 12 组样本，逐组核对总数、试除条件、目标行清零及异项与平方和的关系。以 $X=65536,z=5$ 的指定和为例，原有 2101 个素数标记，$M=794$，$|\mathcal T|=1055$。这些小样本只检验构造步骤。
 
 **适用边界。** 新构造保留真实 $q$、共用标记、窗口总数、上述整除信息和固定次幂试除，但仍允许合数入选。没有证明它同时满足式（5）的全部剩余类估计。两套模型的性质不能合并。单靠这一深度的试除和上述汇总量仍不足以得到所需上界。暂停这条分支，重开需要对通过试除的候选中两个 $p$ 同时为素数的比例给出独立约束。
+
+## 7. 算术张量几何能否控制共用系数
+
+[OpenAI 12 月 12 日发布的预印本](https://github.com/openai/math/blob/main/history.md#december-12-2026)中，《Arithmetic tensor geometry》的[共享标签相关性定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2393)可直接检验第 4 节的 $J$。沿用[系数稿第 4 节](#4-排除零配对的两个充分条件)，取所有 $a\in\mathcal A$ 的公倍数 $D_0$，每个 $a$ 重复 $D_0/a$ 次。令 $Y$ 为这些标签上的单位矩阵，$Z$ 为对角元按此次数重复的 $x_a$。这只是精确表达权重，无需生成矩阵。
+
+在相距 1 的两点上，定理给出的平方余弦上界就是矩阵的柯西不等式。若 $x_1=0$，记 $B=\sum_{a>1}x_a/a$、$P=\sum_{a>1}x_a^2/a=J+o_s(1)$，求和仍限 $\mathcal A$。则
+$$
+ \frac{B^2}{(W+1)P}
+ =\frac{|\langle Y,Z\rangle|^2}{\|Y\|_F^2\|Z\|_F^2}
+ \le\frac{\operatorname{rank} Z}{D_0(W+1)}
+ \le\frac W{W+1}.
+$$
+由 $B\ge W+7/8$ 得 $J\ge W+7/4+49/(64W)-o_s(1)$。这只加强了零配对时的**必要下界**。在抽象行权中，令允许的 $a>1$ 各行取同一正常数，其他行取零，就能取到第一个不等式的等号。此处没有用到行权来自真实素数的条件。
+
+[两类误差下的秩定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L472)也容许恰好删去 $a=1$ 整块。其余对角元全为 1 时，相对 Frobenius 误差平方为 $1/(W+1)$，秩恰为 $D_0W$。这个例子只检验秩界。暂不扩展对角编码。若能像[同批扩展黎曼猜想稿的思路](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L366-L385)那样，从反例独立构造非零整数的整除下界与大小上界，再检验两者是否矛盾。这里仅核对定理与归约，未复核整套预印本证明。

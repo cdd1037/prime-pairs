@@ -1,6 +1,6 @@
 # 反演中的正负抵消与差 2 的例外
 
-2026 年 12 月 13 日 · [研究总纲](../../RESEARCH.md) · [反演公式及上筛细节](reflection_transfer.md) · [有限核验](../../checks/check_reflection_transfer.py)
+2026 年 12 月 13 日 · [研究总纲](../../../RESEARCH.md) · [归档索引](../README.md) · [反演公式及上筛细节](reflection_transfer.md) · [有限核验](../../../checks/check_reflection_transfer.py)
 
 **要检验的问题。** 从窗口哥德巴赫表示数恢复孪生计数时，正负权重都很大。若利用各个表示数之间的联系，能否证明这些权重下出现抵消？
 

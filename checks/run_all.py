@@ -5,11 +5,11 @@ import subprocess
 import sys
 
 
-CORE = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
-        "check_product_lines", "check_reflection_transfer")
+CORE_PAIRS = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
+              "check_product_lines")
 GROUPS = {
-    "mainline": CORE + ("check_joint_weights", "check_joint_obstruction", "check_refit"),
-    "pairs": CORE + ("check_unit_support",),
+    "mainline": CORE_PAIRS + ("check_joint_sieve",),
+    "pairs": CORE_PAIRS + ("check_reflection_transfer", "check_unit_support"),
     "sieve": (
         "check_joint_sieve", "check_li_liu", "check_joint_weights", "check_refit",
         "check_prime_rows", "check_triple_regions", "check_factor_pairs",

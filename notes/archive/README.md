@@ -1,0 +1,43 @@
+# 研究归档
+
+[项目首页](../../README.md) · [研究总纲](../../RESEARCH.md) · [校验脚本与数据](../../checks/README.md)
+
+这里按问题列出已暂停的路线、重开条件和历史记录。归档稿件保留当时的假设与判断，反例只针对文中指定的模型。下表中的数值沿用各稿的窗口和单位，不能跨稿直接比较。
+
+## 能否从附近目标或替代条件回到指定目标
+
+| 推导 | 得到什么 | 重开条件 |
+|---|---|---|
+| [例外集合的能量](targets/exception_energy.md) | 在预印本假设下能控制许多非零平移。删点子集仍能同时清空指定和与差 2。 | 输入能区分全体素数与删点子集，并限制未平移的位置。 |
+| [改变系数](targets/exceptional_coefficients.md) · [算术张量几何](targets/exceptional_coefficients.md#7-算术张量几何能否控制共用系数) | 目标行清零时 $J\ge W+7/4-o(1)$。对角编码加强了必要下界，仍容许整行缺失。 | 独立证明足够小的上界，例如 $J\le W+1$。 |
+| [结式](targets/pair_resultant.md) · [跨行行列式](targets/cross_determinant.md) | 整除增量与删去的公因子在主项上相抵。 | 新构造能区分目标并留下净增量，或证明结式稿式（4）所需的完整同余计数下界。 |
+| [幂剩余](targets/power_residues.md) · [模 421 的受限表示](targets/restricted_pairs.md) | 有界间距可与几乎所有偶数的表示共用一个素数。强制差 2 并过滤三端会排除 8 个模 2526 的偶数类。 | 对指定差或和独立估计双端偏差，避免三端共同过滤。 |
+
+## 合数与符号估计还差多少
+
+| 推导 | 缺口与重开条件 |
+|---|---|
+| [两个筛点](signs/band_margin.md) · [数值试算](signs/band_margin.md#4-两个筛点的数值试算) | 细分最小素因子区间仍可达到原下界。需要能排除这类分配的交叉项估计。 |
+| [陈氏换位](signs/parity_switch.md) | 两次带符号的分布估计均待证。指定和另需均值条件。消去配对数后的简化下界无法单独覆盖全部大偶数。 |
+| [差 2 的单侧符号和](signs/twin_signed_sum.md) · [合数下界](signs/twin_composite_bound.md) | 需要 $C_C\ge-0.020V$，现有 $C_C\ge1.5T-3.522V+o(V)$。只保留单端整除统计的模型允许零配对。 |
+| [模数的因子个数](signs/twin_factor_order.md) · [误差门槛](signs/twin_factor_threshold.md) | 两组误差和在同一无界尺度上各不超过 $X/\log^{2.6}X$ 是充分条件。模型放松了精确差 2，需在真整数上控制联合符号。 |
+| [筛后两组莫比乌斯和](signs/twin_sifted_composites.md) · [合并正负贡献](../core/composite_weight_floor.md#3-回到差-2-的正负贡献) | 已有 $\mathcal H=O(V)$。若能独立证明 $\mathcal H\le0.07V$，则 $T\ge(0.0035+o(1))V$。 |
+
+## 从汇总量恢复配对
+
+| 推导 | 不能从现有输入得到什么 |
+|---|---|
+| [反射反演](correlations/reflection_transfer.md) · [误差抵消](correlations/reflection_errors.md) · [单位权](correlations/unit_support.md) | 完整数据可以反演。平均误差与补位模型仍容许指定差缺失，需要带符号的误差控制。 |
+| [跨行共用标记](correlations/shared_labels.md) · [周期标记](correlations/periodic_labels.md) | 逐行次数不能确定重合数。重开需把额外的跨行约束证明到真实整数上。 |
+| [筛点与偏差](correlations/residual_pairs.md) · [行内频率](correlations/row_spectrum.md) | 可剥离部分小分母频率，仍需剩余相关的下界和能配合使用的扣减量上界。 |
+
+也可对 $m,n>1$ 的窗口配对写出生成函数 $\sum u^{\Omega(m)}v^{\Omega(n)}$，其中 $\Omega$ 按重数计素因子。$uv$ 和 $uv^2$ 的系数分别计素数对与首端为素数、次端为半素数的配对。仍需独立约束这两个系数之间的关系。
+
+## 专题与早期记录
+
+以下专题沿用原目录。各层推导、独立补证和数据可从[专题与校验索引](../../checks/README.md)逐项查找。
+
+- **筛法。** [联合筛选](../sieve/joint_sieve.md)与[重算](../sieve/refit.md)保留原窗口下的条件结论。[连续指数模型](../sieve/model_summary.md)汇总各因子层，[显式约数权重](../sieve/visible_weights.md)给出逐点恒等式。
+- **反例与相位。** [联合反例](../models/joint_obstruction.md)和[增长阶约数矩](../models/growing_moments.md)讨论替代权能保留的统计量。[相位判据](../phases/hughes_window.md)与[大素因子审计](../phases/large_prime_audit.md)检查奇偶偏差。
+- **外部材料。** [goldbach.tech 与 Lean 仓库核对](goldbach_tech_comparison.md)保留当时的检查范围。项目中的[反射相关推导](../core/composite_pairs.md#7-完整反射相关能处理哪些筛素数)还需区分例外集合内的素数与半素数。
+- **早期记录。** [原始长稿](twin_prime_research.md) · [奇偶性审计](parity_route_audit.md) · [阶段复核](route_reassessment.md) · [逐条判定](route_limits.md)

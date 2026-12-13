@@ -1,12 +1,12 @@
 # 提高筛点后，真实素性偏差还剩多少
 
-[研究总纲](../../RESEARCH.md) · [乘积直线](product_lines.md) · [周期标记](periodic_labels.md) · [有限复算](../../checks/check_product_lines.py)　2026 年 12 月 13 日
+[研究总纲](../../../RESEARCH.md) · [归档索引](../README.md) · [乘积直线](../../core/product_lines.md) · [周期标记](periodic_labels.md) · [有限复算](../../../checks/check_product_lines.py)　2026 年 12 月 13 日
 
 **结论。** 在普通行上，能把两端真实素性偏差的一部分单独算出来。差 2 时这部分为负，指定和时符号取决于哪些新筛素数整除目标。把筛点提高到超过任意固定对数幂后，剩余偏差与另一端任意有界短周期函数的相关都很小，后一结论有模数限制。两端同时取剩余偏差时仍缺下界。以下为使用经典分布定理的内部推导，尚待独立复核。
 
 ## 1. 保留有限尺度的主项
 
-沿用[乘积直线稿第 1 节](product_lines.md)。令 $I=(X/2,X]$，$m=rs,\ n=pq=\epsilon m+t$ 都在 $I$ 中，$J$ 为允许的 $m$ 区间，$H=|J|$。取 $(\epsilon,t)=(1,2)$ 或 $(-1,N)$，后一种取任意充分大的偶数 $N$，$X=2N/3$。写
+沿用[乘积直线稿第 1 节](../../core/product_lines.md)。令 $I=(X/2,X]$，$m=rs,\ n=pq=\epsilon m+t$ 都在 $I$ 中，$J$ 为允许的 $m$ 区间，$H=|J|$。取 $(\epsilon,t)=(1,2)$ 或 $(-1,N)$，后一种取任意充分大的偶数 $N$，$X=2N/3$。写
 $$
  L=\log X,\quad z=X^{1/3},\quad Y=X^{1/2-1/\log L},\quad
  b=\frac{L}{(\log L)^{3/2}},\quad u=\exp\!\left(\frac{L}{(\log L)^3}\right).
@@ -29,7 +29,7 @@ $$
  B_X=\frac{L^2}{H}\sum_{r,p}\frac1{rp}
  \int_J\frac{dm}{\log(m/r)\log((\epsilon m+t)/p)} .
 $$
-由[乘积直线稿式（4）](product_lines.md)，$B_X=(\log 2)^2+o(1)$。
+由[乘积直线稿式（4）](../../core/product_lines.md)，$B_X=(\log 2)^2+o(1)$。
 
 对每个固定 $A>0$，以下记 $\simeq$ 表示相差 $O_A(L^{-A})$。本稿前两个估计对上述两题都成立，不要求 $(t,\prod_{\ell\le u}\ell)$ 小。对 $b\le c\le e\le u$，
 $$
@@ -93,7 +93,7 @@ $$
  \frac{\sum_{\rm block}|E_{rp}|^2}{RQ(U/Q)^2}
  \ll M L^2\left(\frac1R+\frac1Q+\frac{Q^2}{X}+\frac{RQ}{X}\right). \tag{4}
 $$
-这是[乘积直线稿第 3 节](product_lines.md)的变体。先按 $s\bmod M$ 分开，Cauchy 只损失因子 $M$，去掉了随行变化的 $G_{rp}$。对每类 $j$，系数固定为 $a_s\mathbf1_{s\equiv j\bmod M}$。由偏和可取所有子区间上的最大偏差。固定 $p$ 后每个非零目标类出现至多 $O(1+R/Q)$ 次。对每个子区间作二进分段再用 Cauchy，放宽到所有标准段后，对目标类求平方和。模 $p$ 的特征正交给出因子 $1/(p-1)$，非主特征均本原。用[乘法大筛，命题 10](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/)，每层对标准段及 $j$ 合计的系数平方和至多 $O(U)$。故分子至多
+这是[乘积直线稿第 3 节](../../core/product_lines.md)的变体。先按 $s\bmod M$ 分开，Cauchy 只损失因子 $M$，去掉了随行变化的 $G_{rp}$。对每类 $j$，系数固定为 $a_s\mathbf1_{s\equiv j\bmod M}$。由偏和可取所有子区间上的最大偏差。固定 $p$ 后每个非零目标类出现至多 $O(1+R/Q)$ 次。对每个子区间作二进分段再用 Cauchy，放宽到所有标准段后，对目标类求平方和。模 $p$ 的特征正交给出因子 $1/(p-1)$，非主特征均本原。用[乘法大筛，命题 10](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/)，每层对标准段及 $j$ 合计的系数平方和至多 $O(U)$。故分子至多
 $$
  O\big(M L^2(1+R/Q)(U+Q^2)U/Q\big),
 $$
@@ -163,7 +163,7 @@ $$
 
 ## 5. 有限样本与剩下的问题
 
-[复算脚本](../../checks/check_product_lines.py)仍取 $Y=3\lfloor X^{1/3}\rfloor/2$，在 $(sq,6)=1$ 的同一批位置上比较筛点 3 与 7。下表用实际的 $\mathcal T(x_3,x_3)$ 作分母。第一列差额取 $\mathcal T(d_3,d_3)-\mathcal T(d_7,d_7)$，第二列取 $\mathcal T(x_7,x_7)-\mathcal T(x_3,x_3)$。脚本另从两个混合项独立核对两列之和。
+[复算脚本](../../../checks/check_product_lines.py)仍取 $Y=3\lfloor X^{1/3}\rfloor/2$，在 $(sq,6)=1$ 的同一批位置上比较筛点 3 与 7。下表用实际的 $\mathcal T(x_3,x_3)$ 作分母。第一列差额取 $\mathcal T(d_3,d_3)-\mathcal T(d_7,d_7)$，第二列取 $\mathcal T(x_7,x_7)-\mathcal T(x_3,x_3)$。脚本另从两个混合项独立核对两列之和。
 
 | $X$ | 目标 | 位置数 | 偏差之差 | 筛权之差 | $\sigma_7/\sigma_3-1$ | 余类均值贡献 |
 |---|---|---:|---:|---:|---:|---:|
@@ -173,4 +173,4 @@ $$
 
 前两行的局部比值为 $(15/16)(35/36)-1$，末行因 $5\mid t$ 改为 $(5/4)(35/36)-1$。最后一列按 $q\bmod35$ 分组，取 $d_7$，列出式（7）扣掉的均值乘积之和与 $\sum' x_3(s)x_3(q)$ 的比值。有限样本只核对分解和数值，未验证渐近误差。
 
-**仍需估计的量。** 对普通行，式（2）把真实半素数配对的正比例下界归结为 $\liminf\mathcal T(d_u,d_u)>-(\log 2)^2$。式（5）即使允许读完所有余类再挑选符号，也只控制一个短周期上的测试。要用它替换另一端的 $d_u$，还须独立控制替换误差。一个具体问题是能否估计同一余类内部偏差的相关。补回较小素因子超过 $Y$ 的尾部和比较[同窗口扣减量](composite_pairs.md)也仍需单独处理，任意对数精度只针对这里的普通行。
+**仍需估计的量。** 对普通行，式（2）把真实半素数配对的正比例下界归结为 $\liminf\mathcal T(d_u,d_u)>-(\log 2)^2$。式（5）即使允许读完所有余类再挑选符号，也只控制一个短周期上的测试。要用它替换另一端的 $d_u$，还须独立控制替换误差。一个具体问题是能否估计同一余类内部偏差的相关。补回较小素因子超过 $Y$ 的尾部和比较[同窗口扣减量](../../core/composite_pairs.md)也仍需单独处理，任意对数精度只针对这里的普通行。

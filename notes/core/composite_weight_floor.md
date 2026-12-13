@@ -1,6 +1,6 @@
 # 合数对加权和的抵消与非负权的门槛
 
-[研究总纲](../../RESEARCH.md) · [筛后两组符号和](twin_sifted_composites.md) · [四格恒等式](composite_pairs.md#1-取两个筛点把素数配对消去)　2026 年 12 月 13 日
+[研究总纲](../../RESEARCH.md) · [筛后两组符号和](../archive/signs/twin_sifted_composites.md) · [四格恒等式](composite_pairs.md#1-取两个筛点把素数配对消去)　2026 年 12 月 13 日
 
 **结论。** 第 3 节把上稿分拆时损失的至少 $V(\log\log X)^2$ 量级的项合并消去。余下的合数对统计即使逐位置取绝对值也只有 $O(V)$，仍缺推出正下界的常数。
 
@@ -76,7 +76,7 @@ $$
  \prod_{r\mid a}\frac{1/r-\mathbf1_{r\mid u}}{1-1/r},
  \qquad W_F(u)=R(u)Q_F(u)^2.
 $$
-在窗口内素数上 $W_F=1$。展开 $Q_F^2=\sum_{d\mid u}b_F(d)$，模数不超过 $F$。平方前单个除数系数绝对值至多 1。事实上，令各 $Y<r\le\sqrt F$ 以概率 $1/r$ 独立入选。系数的绝对值为强制再加入该除数的素因子后乘积仍不超过 $\sqrt F$ 的概率，除以原本满足限制的概率，见[系数公式](twin_factor_threshold.md#1-放宽所需的误差精度)。故 $|b_F(d)|\le3^{\omega(d)}$。由不同 $a$ 的项在独立模型下正交，
+在窗口内素数上 $W_F=1$。展开 $Q_F^2=\sum_{d\mid u}b_F(d)$，模数不超过 $F$。平方前单个除数系数绝对值至多 1。事实上，令各 $Y<r\le\sqrt F$ 以概率 $1/r$ 独立入选。系数的绝对值为强制再加入该除数的素因子后乘积仍不超过 $\sqrt F$ 的概率，除以原本满足限制的概率，见[系数公式](../archive/signs/twin_factor_threshold.md#1-放宽所需的误差精度)。故 $|b_F(d)|\le3^{\omega(d)}$。由不同 $a$ 的项在独立模型下正交，
 $$
  \sum_d b_F(d)/d=1/Z_F,\qquad
  \rho_F=s/Z_F=2L/\log F+o(1). \tag{3}
@@ -93,7 +93,7 @@ $$
 
 ## 3. 回到差 2 的正负贡献
 
-只在本节取 $t=2$。沿用[上稿第 4 节](twin_sifted_composites.md#4-只留下一个单向上界)的 $a_P,a_G$ 和三素数乘积类型 $G$，这里把上稿的 $p$ 记作 $m$。写
+只在本节取 $t=2$。沿用[上稿第 4 节](../archive/signs/twin_sifted_composites.md#4-只留下一个单向上界)的 $a_P,a_G$ 和三素数乘积类型 $G$，这里把上稿的 $p$ 记作 $m$。写
 $$
  A(n)=R(n)\sum_{d\mid n}a_P(d),\qquad
  B(m)=-2R(m)\sum_{d\mid m}a_G(d),\qquad
@@ -108,9 +108,9 @@ $$
 $$
  \sum W_F(m)\mu(n)A(n)\ll_J XL^{-J}. \tag{5}
 $$
-先把 $W_F$ 中的 $R(m)$ 用第 1 节的容斥截断。带权尾部仍可用[上稿第 3 节](twin_sifted_composites.md#3-待筛一端的短项)的阶乘尾及柯西，因为所有其余权的绝对值均由固定次幂的约数函数控制。于是 $m$ 端模数 $e\le X^{0.254+o(1)}$，系数至多为固定次幂的 $\tau(e)$。只用奇素数容斥，因为 $R(n)$ 已使 $m$ 为奇数。
+先把 $W_F$ 中的 $R(m)$ 用第 1 节的容斥截断。带权尾部仍可用[上稿第 3 节](../archive/signs/twin_sifted_composites.md#3-待筛一端的短项)的阶乘尾及柯西，因为所有其余权的绝对值均由固定次幂的约数函数控制。于是 $m$ 端模数 $e\le X^{0.254+o(1)}$，系数至多为固定次幂的 $\tau(e)$。只用奇素数容斥，因为 $R(n)$ 已使 $m$ 为奇数。
 
-在 $n$ 端固定 $d\mid n$，$d\le X^{0.4899}$。写 $n=dv$，将 $\mu(n)R(n)$ 换为 $\mu(d)\mu(v)R(v)$，含大平方因子的总误差有任意对数节省。按[上稿第 2 节](twin_sifted_composites.md#2-固定类型一端的短项)的光滑卷积写 $v=bu$，$b$ 只含不超过 $Y$ 的素因子。$b>X^{0.001}$ 的尾部由该节式（2）和固定阶约数矩控制。其余要求 $dbu\equiv2\bmod e$，无解或指定一个既约类。此时
+在 $n$ 端固定 $d\mid n$，$d\le X^{0.4899}$。写 $n=dv$，将 $\mu(n)R(n)$ 换为 $\mu(d)\mu(v)R(v)$，含大平方因子的总误差有任意对数节省。按[上稿第 2 节](../archive/signs/twin_sifted_composites.md#2-固定类型一端的短项)的光滑卷积写 $v=bu$，$b$ 只含不超过 $Y$ 的素因子。$b>X^{0.001}$ 的尾部由该节式（2）和固定阶约数矩控制。其余要求 $dbu\equiv2\bmod e$，无解或指定一个既约类。此时
 $$
  (X/(db))^{1/2}\ge X^{0.25455}.
 $$
