@@ -1,6 +1,6 @@
 # 固定差 2 的对数平均能保留哪些符号信息
 
-[研究总纲](../../RESEARCH.md) · [两组筛权](../archive/signs/twin_sifted_composites.md#4-只留下一个单向上界) · [合数对公式](composite_weight_floor.md#3-回到差-2-的正负贡献)
+[研究总纲](../../../RESEARCH.md) · [归档索引](../README.md) · [两组筛权](twin_sifted_composites.md#4-只留下一个单向上界) · [合数对公式](../../core/composite_weight_floor.md#3-回到差-2-的正负贡献)
 
 **结论。** 在连续的二倍窗口中平均，可以把单个窗口的充分条件改成平均条件。仅要求乘法性、与莫比乌斯函数在素数上相差很少、以及固定仿射式的对数平均抵消，仍不能推出这个条件。下面构造同一个乘法函数，在所有充分大的窗口中都达不到所需上界。保留真实素数、精确差 2、两组筛权和平方自由支撑，只改变部分素数上的符号。
 
@@ -8,7 +8,7 @@
 
 ## 1. 跨尺度需要怎样的精度
 
-沿用[筛后两组和](../archive/signs/twin_sifted_composites.md#1-两端的系数)的记号。取 $X/2<m\le X-2,\ n=m+2$，$T(X)$ 为孪生对数。令
+沿用[筛后两组和](twin_sifted_composites.md#1-两端的系数)的记号。取 $X/2<m\le X-2,\ n=m+2$，$T(X)$ 为孪生对数。令
 $$
  L=\log X,\quad l=\log L,\quad Y=\exp(L/l^2),\quad R(v)=\mathbf1_{P^-(v)>Y},
  \qquad V(X)=\frac{(X/2-2)\mathfrak S(2)}{L^2}.
@@ -25,7 +25,7 @@ $$
  M_{i,g}(d)=\sum_{i,\ d\mid v} R(v)g(v),\qquad
  H_g(X)=\sum_{i,d}a_i(d)M_{i,g}(d).
 $$
-用[前稿第 4 节的系数](../archive/signs/twin_sifted_composites.md#4-只留下一个单向上界)，有 $a_P(1)=1$，$|a_i(d)|\le1$。此处直接用筛后的和，$H_\mu=\mathcal H+o(V)$。不对其他 $g$ 套用前稿的长项替换公式。由前稿的换位不等式和普通主项估计，
+用[前稿第 4 节的系数](twin_sifted_composites.md#4-只留下一个单向上界)，有 $a_P(1)=1$，$|a_i(d)|\le1$。此处直接用筛后的和，$H_\mu=\mathcal H+o(V)$。不对其他 $g$ 套用前稿的长项替换公式。由前稿的换位不等式和普通主项估计，
 $$
  2T(X)\ge(0.077+o(1))V(X)-H_\mu(X). \tag{1}
 $$
@@ -118,7 +118,7 @@ $$
 $$
 放开乘积上限并计入 1，欧拉乘积为 $\prod_{Y<r\le X^{0.1}}(1-1/r)^{-1}\asymp l^2$，其中 $r$ 为素数。按该权归一化后，各素数以概率 $1/r$ 独立入选，$\log d$ 的期望为 $(0.1+o(1))L$。由马尔可夫不等式截到 $0.49L$ 后仍保留固定比例，去掉 1 不影响量级。
 
-式（6）显示，中心化会把模数 1 处的信息带回其他模数。若 $T\asymp V$，两种符号的中心化差距会达到 $Vl^2$。若 $T=0$，则没有这项增量。因此不能将式（6）当成独立下界，也不能把式（5）误读成对照函数通过了[未预筛的中心化检验](../archive/signs/twin_factor_threshold.md#1-放宽所需的误差精度)。
+式（6）显示，中心化会把模数 1 处的信息带回其他模数。若 $T\asymp V$，两种符号的中心化差距会达到 $Vl^2$。若 $T=0$，则没有这项增量。因此不能将式（6）当成独立下界，也不能把式（5）误读成对照函数通过了[未预筛的中心化检验](twin_factor_threshold.md#1-放宽所需的误差精度)。
 
 ## 5. 先用真实的除数恒等式
 
@@ -131,7 +131,7 @@ $$
 $$
  H_\mu=-U-D_\mu,\qquad 2T\ge 2U+D_\mu+o(V).
 $$
-第二式保留了[前稿式（4）](../archive/signs/twin_sifted_composites.md#4-只留下一个单向上界)的普通主项 $U$。由 $U\ge(0.077+o(1))V$，若能独立证明
+第二式保留了[前稿式（4）](twin_sifted_composites.md#4-只留下一个单向上界)的普通主项 $U$。由 $U\ge(0.077+o(1))V$，若能独立证明
 $$
  \left\langle D_\mu/V\right\rangle_{J,K}\ge -0.147-o(1), \tag{7}
 $$
