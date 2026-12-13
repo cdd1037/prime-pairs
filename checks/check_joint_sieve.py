@@ -24,6 +24,35 @@ def check_constants():
               f"{float(old/new):7.3f}  {float(2*lo/denom):.10f}")
 
 
+def check_split_norms():
+    """Outward bounds for the two half-dimensional sieves and switched losses."""
+    a, b, u, v = map(F, (".02", ".38", ".04", ".459"))
+    assert u == 2*a and 1 < v/b < 2 and u*v < F(".1355")**2
+    assert F("1.41421")**2 < 2
+    assert F("1.09903")**2 < v/b and F(".45595")**2 < v/b-1
+    margin = log_bounds("2.41421")[0] + log_bounds("1.55498")[0] - 1
+    lower = 4*margin / (F(22, 7)*F(".1355"))
+
+    # Row j stores coefficients of P^j / j! through degree 49.
+    def log_up(x):
+        return F(int(log_bounds(x, terms=12)[1]*10**8)+1, 10**8)
+
+    weights = [log_up(F(i+1, i))/2 for i in range(1, 50)]
+    kernel = [log_up(F(31-k, 19))*F(25, 50-k) for k in range(12)]
+    row = [F(1)] + [F(0)]*49
+    inert = split = 0
+    for j in range(50):
+        inert += sum(row[k]*w for k, w in enumerate(kernel))
+        if j >= 5:
+            split += sum(row)
+        row = [sum((row[k-i]*weights[i-1] for i in range(1, k+1)), F(0))/(j+1)
+               for k in range(50)]
+    loss = 2*(inert+split)/(u+v)
+    assert inert < F(".583") and split < F(".117")
+    assert lower > F("3.03") and loss < F("2.81")
+    print("split norms: lower > 3.03, loss < 2.81")
+
+
 def check_local_factors():
     """Average the model's finite Euler factors over an entire period."""
     primes = (3, 5, 7, 11)
@@ -123,6 +152,7 @@ def check(x, *, joint=True, split=False):
 
 if __name__ == "__main__":
     check_constants()
+    check_split_norms()
     check_local_factors()
     check(10**4)
     check(10**5)

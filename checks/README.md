@@ -21,7 +21,7 @@ python checks/check_product_lines.py   # 乘积直线、跨行证书与误差分
 | | ★ [product_lines](check_product_lines.py) | [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/core/shared_labels.md) · [周期标记](../notes/core/periodic_labels.md) · [素性偏差](../notes/core/residual_pairs.md) · [行内频率](../notes/core/row_spectrum.md) · [误差 1](line_flips_one.txt) · [误差 2](line_flips.txt) |
 | | ★ [reflection_transfer](check_reflection_transfer.py) | [精确反演](../notes/core/reflection_transfer.md) · [正负抵消](../notes/core/reflection_errors.md) |
 | | [unit_support](check_unit_support.py) | [单位权与半素数补位](../notes/core/unit_support.md) |
-| `sieve` | [joint_sieve](check_joint_sieve.py) | [联合筛选](../notes/sieve/joint_sieve.md) · [逐因子分裂](../notes/sieve/deep_split.md) |
+| `sieve` | [joint_sieve](check_joint_sieve.py) | [联合筛选](../notes/sieve/joint_sieve.md) · [逐因子分裂](../notes/sieve/deep_split.md) · [二次型筛选常数](../notes/core/split_norms.md) |
 | | [li_liu](check_li_liu.py) | [固定筛权](../notes/sieve/li_liu_cutoff.md) · [分带上界](../notes/sieve/switch_band.md) |
 | | ★ [joint_weights](check_joint_weights.py) | [整数例子](../RESEARCH.md#1-用两个整数说明缺少的信息) · [联合配权](../notes/sieve/joint_weights.md) · [跨带替换](../notes/sieve/band_exchange.md) |
 | | ★ [refit](check_refit.py) | [孪生侧重算](../notes/sieve/refit.md) |
