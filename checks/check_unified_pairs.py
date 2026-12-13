@@ -1,4 +1,4 @@
-"""Finite algebra for notes/core/unified_pairs.md, using the standard library."""
+"""Finite checks for the two pairing windows and their local factors."""
 from collections import Counter
 from fractions import Fraction
 from math import gcd, isclose, log
@@ -27,6 +27,32 @@ def local_checks():
                   if t % gcd(d, e) == 0)
         assert lhs == sum(ram[q]*h[q]**2 for q in range(1, x+1))
     print("Local factors: all d<=128, seven offsets including non-coprime cases")
+
+
+def totient_factors():
+    """Compare the gcd test with prime-factor witnesses, counting each d once."""
+    prime, mu = tables(50000)
+    ds = divisor_table(50000)
+    for t in (2, 50000, 1+11*13*17*19):
+        counts = Counter()
+        size = 50000 if t == 2 else t
+        for q in range(size//3+1, 2*size//3+1):
+            p = q-2 if t == 2 else t-q
+            if not prime[p]:
+                continue
+            phi = sum(mu[d]*(q//d) for d in ds[q])
+            hits = {d for d in ds[gcd(q-1, phi)] if d > 10 and prime[d]}
+            witnesses = {(d, r) for r in ds[q] if prime[r] for d in ds[r-1]
+                         if d > 10 and prime[d] and (q//r-1) % d == 0}
+            assert hits == {d for d, r in witnesses}
+            assert all((t-1) % d for d in hits)
+            counts[prime[q], min(2, len(hits))] += 1
+        print(t, "0/1/2+ hits, composites then primes:",
+              [[counts[b, i] for i in range(3)] for b in (0, 1)])
+    # A composite right endpoint can have two hits even at the exact gap.
+    r = 1013
+    assert prime[r] and prime_table(r*r)[r*r-2]
+    assert gcd(r*r-1, r*(r-1)) == r-1 == 4*11*23
 
 
 def test_window(x, cut):
@@ -103,6 +129,7 @@ def prime_subsets():
 
 if __name__ == "__main__":
     local_checks()
+    totient_factors()
     test_window(500, 4)
     test_window(2100, 6)
     prime_subsets()

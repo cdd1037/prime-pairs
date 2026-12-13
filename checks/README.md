@@ -15,7 +15,7 @@ python checks/check_product_lines.py  # 单独运行一个脚本
 
 | 组 | 校验脚本 | 对应稿件与数据 |
 |---|---|---|
-| `pairs` | ★ [unified_pairs](check_unified_pairs.py) | [双端 Vaughan 分解](../notes/core/unified_pairs.md) |
+| `pairs` | ★ [unified_pairs](check_unified_pairs.py) | [双端 Vaughan 分解](../notes/core/unified_pairs.md) · [欧拉函数与大公因子](../notes/core/totient_hits.md) |
 | | ★ [mixed_terms](check_mixed_terms.py) | [四部分分解](../notes/core/mixed_terms.md) |
 | | ★ [composite_pairs](check_composite_pairs.py) | [合数配对与反射相关](../notes/core/composite_pairs.md) · [筛函数积分](../notes/core/twin_proper_divisors.md#2-保留筛函数的积分修正) · [联合下界与对照比例](../notes/core/twin_joint_balance.md) |
 | | ★ [product_lines](check_product_lines.py) | [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) · [误差 1](line_flips_one.txt) · [误差 2](line_flips.txt) |
