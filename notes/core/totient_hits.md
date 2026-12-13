@@ -1,6 +1,6 @@
 # 欧拉函数与配对中恰好一个大公因子
 
-[研究总纲](../../RESEARCH.md) · [原稿第 9.2 节](../archive/twin_prime_research.md#92-原有代数思路中的两个可保留事实) · [有限校验](../../checks/check_unified_pairs.py)
+[研究总纲](../../RESEARCH.md) · [原稿第 9.2 节](../archive/twin_prime_research.md#92-原有代数思路中的两个可保留事实) · [续稿的多次命中](totient_multiple.md) · [有限校验](../../checks/check_unified_pairs.py)
 
 **研究推导，待独立复核。** 原稿要求素数 $d\mid q-1$ 大于 $\sqrt q$。这里把门槛降到 $c\log X$，在精确差与指定和上计算合数通过的次数。计算给出了恰好命中一个因子的渐近式，至少命中两个因子的下界仍缺失。
 

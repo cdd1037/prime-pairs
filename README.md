@@ -5,7 +5,7 @@
 | 想了解什么 | 从哪里读起 |
 |---|---|
 | 两个问题各缺哪一步 | [研究总纲](RESEARCH.md) |
-| 在精确差与指定和上能算出多少合数误收 | [欧拉函数与大公因子](notes/core/totient_hits.md) |
+| 在精确差与指定和上能算出多少合数误收 | [欧拉函数与大公因子](notes/core/totient_hits.md) · [多次命中](notes/core/totient_multiple.md) |
 | 固定差 2 的估计还差多少 | [对数平均](notes/core/twin_log_average.md) · [真因子和的门槛](notes/core/twin_proper_divisors.md) · [半素数超额的抵消](notes/core/twin_joint_balance.md) |
 | 一端已是素数，怎样判断另一端 | [二次型表示数](notes/core/split_norms.md) |
 | 两端都是合数时能推回多少信息 | [合数配对](notes/core/composite_pairs.md) |

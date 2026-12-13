@@ -1,6 +1,7 @@
 """Finite checks for the two pairing windows and their local factors."""
 from collections import Counter
 from fractions import Fraction
+from itertools import combinations
 from math import gcd, isclose, log
 from cmath import exp, pi
 
@@ -33,6 +34,9 @@ def totient_factors():
     """Compare the gcd test with prime-factor witnesses, counting each d once."""
     prime, mu = tables(50000)
     ds = divisor_table(50000)
+    # (target, q, k) -> (all assignments, assignments with distinct r).
+    examples = {(2, 17161, 2): (1, 0), (2, 17941, 2): (1, 1),
+                (2, 19561, 2): (4, 2), (50000, 25201, 3): (1, 1)}
     for t in (2, 50000, 1+11*13*17*19):
         counts = Counter()
         size = 50000 if t == 2 else t
@@ -41,14 +45,26 @@ def totient_factors():
             if not prime[p]:
                 continue
             phi = sum(mu[d]*(q//d) for d in ds[q])
-            hits = {d for d in ds[gcd(q-1, phi)] if d > 10 and prime[d]}
+            hits = {d for d in ds[gcd(q-1, phi)] if d > 2 and prime[d]}
             witnesses = {(d, r) for r in ds[q] if prime[r] for d in ds[r-1]
-                         if d > 10 and prime[d] and (q//r-1) % d == 0}
+                         if d > 2 and prime[d] and (q//r-1) % d == 0}
             assert hits == {d for d, r in witnesses}
             assert all((t-1) % d for d in hits)
-            counts[prime[q], min(2, len(hits))] += 1
+            counts[prime[q], min(2, sum(d > 10 for d in hits))] += 1
+            if prime[q] or len(hits) < 2:
+                continue
+            # Keep d > 2 here to exercise shared factors and repeated matchings.
+            for k in (2, 3):
+                choices = [g for g in combinations(witnesses, k)
+                           if len({d for d, r in g}) == k]
+                assert bool(choices) == (len(hits) >= k)
+                distinct = [set(g) for g in choices if len({r for d, r in g}) == k]
+                assert all(len(a | b) >= k+1 for a, b in combinations(distinct, 2))
+                if (t, q, k) in examples:
+                    assert (len(choices), len(distinct)) == examples.pop((t, q, k))
         print(t, "0/1/2+ hits, composites then primes:",
               [[counts[b, i] for i in range(3)] for b in (0, 1)])
+    assert not examples
     # A composite right endpoint can have two hits even at the exact gap.
     r = 1013
     assert prime[r] and prime_table(r*r)[r*r-2]
