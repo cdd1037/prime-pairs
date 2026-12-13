@@ -8,7 +8,9 @@
 
 先做[路线取舍与止损检验](RESEARCH.md#路线取舍与止损检验)。对每个猜想分别问，哪怕这一步取得理想结果，与已有估计合用能否推出所需的素数配对？若仍允许零配对，就暂停单独推进，写明缺少的输入。
 
-[同窗口的四格比较](notes/core/composite_pairs.md#8-当前筛法究竟能推出多大的净差额)和[两个筛点合用](notes/core/band_margin.md)保留作检验工具。现阶段暂停细分因子区间和频段，优先寻找能排除零配对分配的独立算术约束。
+[陈氏换位与莫比乌斯符号](notes/core/parity_switch.md)给出一条条件性路线。在素数和三素数乘积两类样本上，筛选另一端时都保留素因子个数的奇偶信息。若两组带符号的分布估计成立，差 2 可得正下界。指定和还需要均值控制。关键估计尚未证明。
+
+[同窗口的四格比较](notes/core/composite_pairs.md#8-当前筛法究竟能推出多大的净差额)和[两个筛点合用](notes/core/band_margin.md)保留作检验工具。暂停细分因子区间和频段。
 
 从[统一归约](notes/core/unified_pairs.md)可追溯两题的共同结构。[合数配对](notes/core/composite_pairs.md)给出精确差额，[乘积直线](notes/core/product_lines.md)解释半素数配对中的未知偏差。历史稿保留当时的判断。
 
