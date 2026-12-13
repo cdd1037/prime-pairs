@@ -31,6 +31,21 @@
 
 [试除到 $z=X^{1/(5s)}$](notes/core/exceptional_coefficients.md#6-把试除加深到固定次幂)保留真实 $J$ 的每一项，能使上一个构造的剩余贡献趋零。但另一套标记能通过这项试除，保持总数和第 2 节所用的筛后汇总精度，仍令目标行清零。它只改动相当于真实素数总数 $o(1)$ 比例的位置，尚未证明能同时满足式（5）的全部剩余类估计。
 
+### 算术张量几何能否控制共用系数
+
+[OpenAI 12 月 12 日发布的预印本](https://github.com/openai/math/blob/main/history.md#december-12-2026)中，《Arithmetic tensor geometry》的[共享标签相关性定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2393)可直接检验上面的 $J$。沿用[系数稿第 4 节](notes/core/exceptional_coefficients.md#4-排除零配对的两个充分条件)，取所有 $a\in\mathcal A$ 的公倍数 $D_0$，每个 $a$ 重复 $D_0/a$ 次。令 $Y$ 为这些标签上的单位矩阵，$Z$ 为对角元按此次数重复的 $x_a$。这只是精确表达权重，无需生成矩阵。
+
+在相距 1 的两点上，定理给出的平方余弦上界就是矩阵的柯西不等式。若 $x_1=0$，记 $B=\sum_{a>1}x_a/a$、$P=\sum_{a>1}x_a^2/a=J+o_s(1)$，求和仍限 $\mathcal A$。则
+$$
+ \frac{B^2}{(W+1)P}
+ =\frac{|\langle Y,Z\rangle|^2}{\|Y\|_F^2\|Z\|_F^2}
+ \le\frac{\operatorname{rank} Z}{D_0(W+1)}
+ \le\frac W{W+1}.
+$$
+由 $B\ge W+7/8$ 得 $J\ge W+7/4+49/(64W)-o_s(1)$。这只加强了零配对时的**必要下界**。在抽象行权中，令允许的 $a>1$ 各行取同一正常数，其他行取零，就能取到第一个不等式的等号。此处没有用到行权来自真实素数的条件。
+
+[两类误差下的秩定理](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L457-L472)也容许恰好删去 $a=1$ 整块。其余对角元全为 1 时，相对 Frobenius 误差平方为 $1/(W+1)$，秩恰为 $D_0W$。这个例子只检验秩界。暂不扩展对角编码。若能像[同批扩展黎曼猜想稿的思路](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L366-L385)那样，从反例独立构造非零整数的整除下界与大小上界，再检验两者是否矛盾。这里仅核对定理与归约，未复核整套预印本证明。
+
 ## 1. 用两个整数说明缺少的信息
 
 令 $x=N=1000002$，两题原筛窗口都取 $\varepsilon=1/100$。下表四个首端都是素数。
