@@ -1,8 +1,8 @@
 """Exact checks for joint rough composites. Analytic distribution is external."""
 from fractions import Fraction as F
-from math import ceil, floor, isqrt
+from math import ceil, floor, gcd, isqrt
 
-from arithmetic import prime_table
+from arithmetic import prime_table, tables
 from sieve_bounds import log_bounds
 
 N = 4000
@@ -73,6 +73,23 @@ def bounds():
     assert gap9[0]-gap3_upper > F("12.48")
 
 
+def check_reflected_sieve(limit=512):
+    """Sieve out common factors by scaling full reflected Liouville sums."""
+    prime, mu = tables(limit)
+    lam = [1]*(limit+1)
+    for p in range(2, limit+1):
+        if prime[p]:
+            power = p
+            while power <= limit:
+                for k in range(power, limit+1, power):
+                    lam[k] *= -1
+                power *= p
+    full = [sum(lam[k]*lam[n-k] for k in range(1, n)) for n in range(limit+1)]
+    for n in range(2, limit+1):
+        direct = sum(lam[k]*lam[n-k] for k in range(1, n) if gcd(k, n) == 1)
+        assert direct == sum(mu[d]*full[n//d] for d in range(1, n+1) if n % d == 0)
+
+
 def check_window(x):
     primes = prime_table(x)
     least = list(range(x+1))
@@ -80,6 +97,9 @@ def check_window(x):
         if primes[p]:
             for n in range(p*p, x+1, p):
                 least[n] = p
+    parity = bytearray(x+1)
+    for n in range(2, x+1):
+        parity[n] = 1-parity[n//least[n]]
 
     def entry(m, n, power):
         z, w = least[m]**power > x, least[n]**power > x
@@ -92,6 +112,7 @@ def check_window(x):
 
     samples = {}
     for sign, shift in ((1, 2), (-1, 3*x//2)):
+        mass = left = right = joint = deduction = true = 0
         totals = [0, 0, 0]
         double = 0
         marked = [0, 0]
@@ -108,6 +129,14 @@ def check_window(x):
             totals[2] += both
             zm, zn = least[m]**9 > x, least[n]**9 > x
             wm, wn = least[m]**3 > x, least[n]**3 > x
+            if wm and wn:
+                a, b = 1-2*parity[m], 1-2*parity[n]
+                mass += 1
+                left += a
+                right += b
+                joint += a*b
+                deduction += 1-primes[m]-primes[n]
+                true += primes[m]*primes[n]
             paired = (zm-wm)*(zn-wn)
             assert paired == (both and max(least[m], least[n])**3 <= x)
             assert paired == (zm-wm)*zn-zm*wn+wm*wn
@@ -121,8 +150,18 @@ def check_window(x):
                         marked[i] += 1
         assert 0 < min(marked) and sum(marked) <= totals[0] < totals[1] < totals[2]
         assert 0 < double < totals[1]
+        assert left+right == 2*deduction
+        assert mass+joint-2*deduction == 4*true
+        assert 4*mass*true == (mass-left)*(mass-right)+mass*joint-left*right
+        assert true == totals[2]-totals[1]-deduction
+        print(f"X={x} shift={shift}: rough={mass}, signs={left,right,joint}, "
+              f"D={deduction}, prime pairs={true}")
         # Same column order as the unweighted sample table in section 5.
         samples[shift] = (totals[2], totals[1], double)
+        assert (mass, left, right, joint, deduction, true) == {
+            2: (9706, -2094, -2174, 442, -2134, 3604),
+            1500000: (25808, -5724, -5724, 1016, -5724, 9568),
+        }[shift]
         print(f"X={x} shift={shift}: sample={samples[shift]}, "
               f"band to 1/6={totals[0]}, marked={marked}")
     return samples
@@ -130,6 +169,7 @@ def check_window(x):
 
 if __name__ == "__main__":
     bounds()
+    check_reflected_sieve()
     assert check_window(10**6) == {
         2: (49977, 48507, 32551),
         1500000: (102314, 98470, 71498),

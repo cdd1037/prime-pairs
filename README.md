@@ -8,7 +8,9 @@
 
 1. [统一归约](notes/core/unified_pairs.md)把两题写成同一列系数的自相关与自卷积。[四部分分解](notes/core/mixed_terms.md)说明为什么不能舍去两端都是过筛合数的部分。
 2. [合数配对](notes/core/composite_pairs.md)给出精确差额。提高筛点时，删掉的合数贡献与扣减量的变化相等。
-3. [乘积方程](notes/core/product_lines.md)把问题化为逐行计数。[跨行检验](notes/core/shared_labels.md)发现，在 $X=10^7$ 的选定样本里，两题共用精确奇偶信息能保证内区有半素数配对。每个外部次数允许误差 1 时，两题都可零重合。
+3. [乘积方程](notes/core/product_lines.md)把问题化为逐行计数。在 $X=10^7$ 的[跨行实验](notes/core/shared_labels.md)里，禁止把带不超过 97 的素因子的大因子标为素数后，外部次数逐项允许误差 1 仍能保证两题内区各有半素数配对，误差 2 则允许同时零重合。
+
+这个有限分界不能直接推广到增长尺度。[分块均方反例](notes/core/shared_labels.md#6-分块均方精度仍允许两题同时零重合)说明单侧次数的平均精度还缺什么。[反射相关对照](notes/core/composite_pairs.md#7-完整反射相关能处理哪些筛素数)检查 goldbach.tech 的估计能否用于双端筛选。
 
 [联合筛法](notes/sieve/joint_sieve.md)和[连续指数模型](notes/sieve/model_summary.md)汇总此前的条件与界。历史稿保留当时的判断。
 

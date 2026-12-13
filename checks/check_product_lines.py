@@ -1,11 +1,11 @@
 """Product lines, direct factorization and shared-label certificates."""
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations
 from math import gcd, isqrt, prod
 from pathlib import Path
 
-from arithmetic import floor_power, prime_table
+from arithmetic import floor_power, prime_table, rough_mask
 
 
 def check_extremes():
@@ -16,6 +16,24 @@ def check_extremes():
                 hits = {sum(i < m for i in selected)
                         for selected in combinations(range(k), n)}
                 assert hits == set(range(max(0, m+n-k), min(m, n)+1))
+
+
+def check_period():
+    # W=6, b=7, common divisor 11. Count both cofactor progressions directly.
+    r, p, period = 13, 17, 2*3*5*7*11
+    for sign, t in ((1, 2), (-1, 3*2**20)):
+        counts = [0, 0]
+        for s in range(1, p*period+1):
+            q, rem = divmod(sign*r*s+t, p)
+            if rem or gcd(s*q, 6) != 1:
+                continue
+            left, right = (v % 11 == 0 and gcd(v, 210) == 1 for v in (s, q))
+            assert not (left and right)
+            counts[0] += left
+            counts[1] += right
+        # V is 1/6 or 2/6. The remaining density factor is (4/5)(6/7)/11.
+        expected = (1 if sign == 1 else 2)*4*6
+        assert counts == [expected, expected]
 
 
 def ordinary_lines(x, y, wheel, sign, prime):
@@ -165,6 +183,73 @@ def zero_assignment(pivots, labels, test):
     return {v for v, i in labels.items() if (solution >> i) & 1}
 
 
+def check_implications(sides, values, inner, allowed):
+    """Only outer counts and divisibility enter the error-one certificate."""
+    outer = defaultdict(set)
+    for side, count in zip(sides, values, strict=True):
+        possible = [v for v in side if allowed[v]]
+        assert len(possible) >= count
+        if len(possible) == count:  # At most one allowed label may be zero.
+            for v, w in combinations(possible, 2):
+                outer[-v].add(w)
+                outer[-w].add(v)
+
+    def distance(graph, start):
+        seen = {start}
+        queue = [(start, 0)]
+        for v, depth in queue:
+            for w in graph[v]:
+                if w == -start:
+                    return depth+1
+                if w not in seen:
+                    seen.add(w)
+                    queue.append((w, depth+1))
+        raise AssertionError(f"No implication from {start} to {-start}")
+
+    # Swapping (r,p) pairs distinct reflected rows and reverses each position.
+    reflected = Counter(pair for pairs in inner[1] for pair in pairs)
+    assert all(n == reflected[q, s] and (s != q or n % 2 == 0)
+               for (s, q), n in reflected.items())
+    for rows, pivot, lengths in zip(inner, (17077, 18461), ((9, 15), (13, 29)), strict=True):
+        # Zero overlap forbids marking both ends. Test each target separately.
+        graph = outer.copy()  # Only new, positive keys receive edges.
+        for pairs in rows:
+            for s, q in pairs:
+                graph[s].add(-q)
+                graph[q].add(-s)
+        assert (distance(graph, pivot), distance(graph, -pivot)) == lengths
+        print(f"Cut 97, error 1: pivot {pivot}, path lengths {lengths}")
+
+
+def check_deletions(sides, values, inner, actual):
+    """Construct a common zero witness by deleting only true prime labels."""
+    edges = {tuple(sorted((s, q))) for rows in inner for pairs in rows
+             for s, q in pairs if s in actual and q in actual}
+    assert len(edges) == 501
+    degree = Counter(v for edge in edges for v in edge)
+    incident = defaultdict(list)
+    for i, side in enumerate(sides):
+        for v in side:
+            incident[v].append(i)
+    load, removed = Counter(), set()
+
+    def cost(v):
+        losses = [load[i] for i in incident[v]]
+        return max(losses, default=0), -degree[v], sum(losses), len(losses)
+
+    for edge in sorted(edges, key=lambda pair: pair[::-1]):
+        if not removed.intersection(edge):
+            v = min(edge, key=cost)
+            removed.add(v)
+            load.update(incident[v])
+    remaining = actual-removed
+    assert all(hits(rows, remaining) == 0 for rows in inner)
+    errors = Counter(n-sum(v in remaining for v in side)
+                     for side, n in zip(sides, values, strict=True))
+    assert len(removed) == 388 and errors == {0: 11489, 1: 2037, 2: 234}
+    print(f"Error 2: {len(removed)} prime deletions, zero hits at Y=310, losses {dict(errors)}")
+
+
 def check_labels(prime):
     x = len(prime)-1
     train, test, inner = [], [], []
@@ -184,8 +269,11 @@ def check_labels(prime):
     universe = {v for pairs in external+targets for pair in pairs for v in pair}
     labels = {v: i for i, v in enumerate(sorted(universe), 1)}
     actual = {v for v in universe if prime[v]}
-    # Each certificate specifies one assignment for both maps, in both roles.
     outer_counts = counts(external, actual)
+    sides = [side for pairs in external for side in zip(*pairs)]
+    check_implications(sides, outer_counts, inner, rough_mask(prime[:max(universe)+1], 97))
+    check_deletions(sides, outer_counts, inner, actual)
+    # The original certificates cover the larger holdout up to 320.
     for name, size, histogram in (
         ("line_flips_one.txt", 1029, {0: 9488, 1: 4272}),
         ("line_flips.txt", 2461, {0: 5995, 1: 5785, 2: 1980}),
@@ -232,6 +320,7 @@ def check_labels(prime):
 
 if __name__ == "__main__":
     check_extremes()
+    check_period()
     # Full, regular, exceptional, minimum, maximum, baseline in thousandths.
     assert list(check_lines(prime_table(10**6), 300, 6)) == [
         (1470, 421, 0, 167, 759, 444076), (3844, 1042, 0, 138, 1876, 915829)]
