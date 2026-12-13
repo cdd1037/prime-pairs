@@ -2,7 +2,7 @@
 
 [项目首页](README.md) · [专题与校验索引](checks/README.md)　2026 年 12 月 13 日
 
-**两项猜想均未证明。** 本轮放宽了[差 2 的两组整除检验](notes/core/twin_factor_threshold.md)所需的误差精度，并核对了一族乘法函数估计能排除哪些零配对模型。渐近推导待独立复核。
+**两项猜想均未证明。** 本轮把[筛后的两组符号和](notes/core/twin_sifted_composites.md)转为精确差 2 的合数对加权和。已知量级仍不足以保证正余量。渐近推导待独立复核。
 
 ## 路线取舍与止损检验
 
@@ -13,7 +13,8 @@
 
 | 路线 | 当前决定与重开条件 |
 |---|---|
-| [差 2 的符号估计与因子个数](notes/core/twin_factor_threshold.md#1-放宽所需的误差精度) | 保留两组误差和的充分条件。暂停细调因子个数，优先检验通过小素数筛选后能否得到非平凡的符号消去。 |
+| [筛后两组莫比乌斯和](notes/core/twin_sifted_composites.md#6-只保留可能为正的部分会损失多少) | 停止单独估计正贡献。需要把首端没有小素因子的负贡献与含多个小素因子的正贡献一起估计。 |
+| [差 2 的符号估计与因子个数](notes/core/twin_factor_threshold.md#1-放宽所需的误差精度) | 保留两组误差和的充分条件。暂停细调因子个数。 |
 | [固定差 2 的合数下界](notes/core/twin_composite_bound.md) | 暂停单端整除估计。重开需要用到精确差 2 的联合估计，先检验能否区分模型中的两端符号。 |
 | [模 421 的受限表示](notes/core/restricted_pairs.md#4-哪一步仍不能指定目标) | 保留平均下界。停止要求三端受限且共用孪生素数覆盖所有偶数。两题分别需要指定差的双端下界、指定和的单个系数估计。 |
 | [高次幂与真配对](notes/core/power_residues.md#3-零配对会迫使哪种偏差) | 保留严格正性判据。暂停加密模数测试。需要完整相关和非零且双端偏差受控，或直接证明扣减后为正。 |
@@ -27,6 +28,8 @@
 | [goldbach.tech 反射和](notes/core/composite_pairs.md#7-完整反射相关能处理哪些筛素数) | 暂停直接套用。需要区分例外集合内素数与半素数的估计。差 2 另需平移版本。 |
 
 ### 差 2 的联合符号估计
+
+取 $X/2<p\le X-2,\ n=p+2$，记 $V=(X/2-2)\mathfrak S(2)/\log^2 X$。先筛去不超过 $\exp(\log X/(\log\log X)^2)$ 的素因子。[替换公式](notes/core/twin_sifted_composites.md#1-两端的系数)把两组符号和改写为两端均合数的相关和。用线性筛系数组合成 $\mathcal H$，得到 $2T\ge0.077V-\mathcal H+o(V)$。目前仅有 $\mathcal H=O(V)$。若沿无界尺度有 $\mathcal H\le0.07V$，则孪生对数 $T\ge(0.0035+o(1))V$。这一步不依赖下段的待证条件。
 
 固定 $n=p+2$。一组固定 $p$ 为素数，另一组固定 $n$ 为指定的三素数乘积，分别在另一端按整除条件求莫比乌斯和。写 $l=\log\log X$。在[原表](notes/core/twin_factor_order.md#1-固定差-2-的充分条件)中把不同素因子数截到 $2\lceil l+4\sqrt{l\log l}\rceil+\lceil12\log l\rceil$。若两组中心化误差绝对值之和沿同一无界尺度各不超过 $X/\log^{2.6}X$，则孪生对数至少为 $(0.038+o(1))V$。这个[充分条件](notes/core/twin_factor_threshold.md#1-放宽所需的误差精度)尚未证明。
 
