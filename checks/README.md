@@ -14,12 +14,14 @@ python checks/run_all.py
 
 ## 主线
 
-运行 `python checks/run_all.py mainline` 可按下表顺序完成七项核验。各脚本和稿件的链接见下方专题表。
+运行 `python checks/run_all.py mainline` 可按下表顺序完成九项核验。各脚本和稿件的链接见下方专题表。
 
 | 核验对象 | 脚本 |
 |---|---|
 | 双端分解、四部分恒等式和筛函数常数 | `check_unified_pairs`、`check_mixed_terms` |
 | 筛点差分、两端合数配对的积分界和两组整数样本 | `check_composite_pairs` |
+| 乘积方程的模逆枚举、单侧次数和重合范围 | `check_product_lines` |
+| 跨行共用标记、模 2 消元和两套零重合证书 | `check_shared_labels` |
 | 实际素因子对应的 12 项记录、固定差反演和替代权反例 | `check_joint_weights`、`check_reflection_errors`、`check_joint_obstruction` |
 | 孪生侧重算的数值对照 | `check_refit` |
 
@@ -59,6 +61,8 @@ python checks/run_all.py
 | `pairs` | 平移、反射与双端 Vaughan 分解 | [统一归约](../notes/core/unified_pairs.md) · [check_unified_pairs.py](check_unified_pairs.py) |
 | | 四部分分解、补充筛选与常数界 | [单侧含小因子](../notes/core/mixed_terms.md) · [check_mixed_terms.py](check_mixed_terms.py) |
 | | 筛点差分、两端最小因子及积分上下界 | [合数配对](../notes/core/composite_pairs.md) · [check_composite_pairs.py](check_composite_pairs.py) |
+| | 乘积方程、局部余类与逐行重合数 | [整数直线](../notes/core/product_lines.md) · [check_product_lines.py](check_product_lines.py) |
+| | 合并两题的奇偶方程、留出行下界和误差 | [跨行检验](../notes/core/shared_labels.md) · [check_shared_labels.py](check_shared_labels.py) · [误差 1](line_flips_one.txt) · [误差 2](line_flips.txt) |
 | | 模 6 分组与相位反演 | [反演](../notes/core/reflection_transfer.md) · [check_reflection_transfer.py](check_reflection_transfer.py) |
 | | 全移位、四项分解与分段补权 | [正负抵消](../notes/core/reflection_errors.md) · [check_reflection_errors.py](check_reflection_errors.py) |
 | | 单位权、补位与最小重合 | [素因子限制](../notes/core/unit_support.md) · [check_unit_support.py](check_unit_support.py) |

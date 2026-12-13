@@ -7,8 +7,8 @@ import sys
 
 # A reading path across the topic groups. Keep the original sieve suite intact.
 MAINLINE = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
-            "check_joint_weights", "check_reflection_errors", "check_joint_obstruction",
-            "check_refit")
+            "check_product_lines", "check_shared_labels", "check_joint_weights",
+            "check_reflection_errors", "check_joint_obstruction", "check_refit")
 
 GROUPS = {
     "sieve": (
@@ -20,7 +20,8 @@ GROUPS = {
         "check_visible_weights",
     ),
     "pairs": ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
-              "check_reflection_transfer", "check_reflection_errors", "check_unit_support"),
+              "check_product_lines", "check_shared_labels", "check_reflection_transfer",
+              "check_reflection_errors", "check_unit_support"),
     "phases": ("check_hughes_window", "check_phase_split", "check_large_divisor_phase",
                "check_large_prime_audit"),
     "models": ("check_joint_obstruction", "audit_joint_checks", "check_growing_moments"),
