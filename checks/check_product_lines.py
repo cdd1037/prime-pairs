@@ -1,4 +1,5 @@
 """Product lines, direct factorization and shared-label certificates."""
+from cmath import exp, pi
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations
@@ -36,6 +37,69 @@ def check_period():
         assert counts == [expected, expected]
 
 
+def check_periodic_average():
+    """Compare direct residue counts, local densities and frequency blocks."""
+    m = 4*3*5*7
+    units = [v for v in range(m) if gcd(v, m) == 1]
+    # Exclude 2 and 3, with a bias modulo 4 and possible mass at 5 and 7.
+    f = [int(gcd(v, 6) == 1 and v % 4 == 1 and gcd(v, 35) > 1)
+         for v in range(m)]
+    mask = [int(gcd(v, 6) == 1) for v in range(m)]
+    roots = [exp(2j*pi*k/m) for k in range(m)]
+
+    def averaged(weights, multipliers):
+        inverses = [pow(r, -1, m) for r in multipliers]
+        return [sum(weights[x*r % m] for r in inverses) for x in range(m)]
+
+    def pair_mean(left, right, sign, t, size):
+        total = sum(left[x]*right[(sign*x+t) % m] for x in range(m))
+        return F(total, m*size**2)
+
+    left = averaged(f, units)
+    sample = (11, 13, 17, 19, 23, 29, 31)
+    row = averaged(f, sample)
+    coeff = [sum(roots[-k*x % m] for x in range(m) if f[x])/m for k in range(m)]
+    mean = [sum(coeff[k*r % m] for r in sample)/len(sample) for k in range(m)]
+    for sign, t in ((1, 2), (-1, 3*2**20)):
+        sigma = F(2) * (F(3, 4) if sign == 1 else F(3, 2))
+        for g in (f, mask):
+            right = averaged(g, units)
+            direct = pair_mean(left, right, sign, t, len(units))
+            local = F(0)
+            for s in range(m):
+                for q in range(m):
+                    if not (f[s] and g[q]) or gcd(s, q, m) > 1:
+                        continue
+                    local += sigma*prod(F(l, l-1) if s*q % l == 0 else F(l*(l-2), (l-1)**2)
+                                        for l in (5, 7))
+            assert direct == local/m**2
+
+        # Disjoint supports with prescribed mass shares, including the finite factors.
+        for share in (F(1), F(3, 5), F(1, 2)):
+            mass = {5: share/24, 7: (1-share)/16}
+            weights = [mask[v]*mass.get(gcd(v, 35), 0) for v in range(m)]
+            assert sum(weights) == 1
+            mix = averaged(weights, units)
+            ratio = pair_mean(mix, mix, sign, t, len(units))*m**2
+            assert ratio == 2*share*(1-share)*sigma*F(5, 4)*F(7, 6)
+
+        # A nonuniform multiplier law tests both signs and imprimitive frequencies.
+        direct = pair_mean(row, row, sign, t, len(sample))
+        blocks, energy = defaultdict(complex), Counter()
+        for k in range(m):
+            d = m//gcd(k, m)
+            blocks[d] += roots[k*t % m]*mean[-sign*k % m]*mean[k]
+            energy[d] += abs(coeff[k])**2
+        assert abs(sum(blocks.values())-direct) < 1e-12
+        for d, value in blocks.items():
+            phi = len({u % d for u in units})
+            orbit = len({t*u % d for u in units})
+            law = Counter(r % d for r in sample)
+            norm = phi*sum(n*n for n in law.values())/len(sample)**2
+            assert abs(value) <= (d/(phi*orbit))**0.5*norm*energy[d]+1e-12
+        print(f"Period {m}, t={t}: local factors and {len(blocks)} Fourier blocks verified")
+
+
 def ordinary_lines(x, y, wheel, sign, prime):
     """Yield both large cofactor labels at every admissible position."""
     assert sign in (1, -1) and x % 4 == 0 and 2*y*y < x
@@ -68,6 +132,24 @@ def ordinary_lines(x, y, wheel, sign, prime):
                 pairs.append((s, q))
             if pairs:
                 yield r, p, tuple(pairs)
+
+
+def check_mixed_support():
+    # Each multiple class alone gives no hits. Count both cross orientations.
+    for k, expected in (
+        (24, ((6549, 172, 188), (13114, 362, 362))),
+        (27, ((39041, 1146, 1131), (78088, 2239, 2239))),
+        (30, ((272403, 7823, 7765), (544842, 15620, 15620))),
+    ):
+        x, z = 2**k, 2**(k//3)
+        prime = prime_table(x//z+1)
+        for sign, sample in zip((1, -1), expected, strict=True):
+            cells = Counter((gcd(s, 35), gcd(q, 35))
+                            for _, _, pairs in ordinary_lines(x, 3*z//2, 6, sign, prime)
+                            for s, q in pairs)
+            assert all(gcd(a, b) == 1 for a, b in cells)
+            assert (cells.total(), cells[5, 7], cells[7, 5]) == sample
+            print(f"2^{k}, sign {sign}: slots, 5-to-7, 7-to-5 = {sample}")
 
 
 def check_lines(prime, y, wheel):
@@ -321,6 +403,8 @@ def check_labels(prime):
 if __name__ == "__main__":
     check_extremes()
     check_period()
+    check_periodic_average()
+    check_mixed_support()
     # Full, regular, exceptional, minimum, maximum, baseline in thousandths.
     assert list(check_lines(prime_table(10**6), 300, 6)) == [
         (1470, 421, 0, 167, 759, 444076), (3844, 1042, 0, 138, 1876, 915829)]
