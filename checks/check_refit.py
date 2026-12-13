@@ -1,9 +1,8 @@
 """One-sided rational bounds for the twin sieve restarted at x^(1/9)."""
 from fractions import Fraction as F
-from itertools import product
-from math import ceil, comb, floor
+from math import ceil, floor
 
-from sieve_bounds import COEFF, TWINS, band_terms, log_bounds, odds
+from sieve_bounds import COEFF, TWINS, check_patterns, log_bounds, odds
 
 OLD, B, G, D, TAU = TWINS.cuts
 A, LEVEL = F(1, 9), F(4, 7)
@@ -58,28 +57,6 @@ def two_marks():
     return F(total, SCALE)
 
 
-def patterns():
-    cuts = (A, B, G, D, TAU)
-    count = 0
-    for ns in product(*(range(1+floor(1/t)) for t in cuts)):
-        k = sum(ns)
-        if sum(t*n for t, n in zip(cuts, ns)) >= 1:
-            continue
-        if sum(t*n for t, n in zip(cuts[1:]+(1,), ns)) < 1:
-            continue
-        a, b = ns[:2]
-        terms = list(band_terms(ns))
-        terms[10:] = [comb(a, 4), comb(a, 3)*b]
-        value = sum(c*v for c, v in zip(COEFF, terms, strict=True))
-        first = next(i for i, n in enumerate(ns) if n)
-        if k <= 2:
-            assert value == (4 if k == 1 else (1, 2, 3, 4, 0)[first])
-        else:
-            assert value <= 0, (ns, value)
-        count += 1
-    print(f"Checked {count} band patterns")
-
-
 def switched_cost():
     # (left, right, intercept, slope, band weight) for Li-Liu Lemma 3.4.
     pieces = (
@@ -107,7 +84,8 @@ def switched_cost():
 
 
 def main():
-    patterns()
+    count = check_patterns((A, B, G, D, TAU), 95, refit=True)
+    print(f"Checked {count} band patterns")
     low, high = primitive()
     assert 4 <= LEVEL/A <= 6
     extra = sum(floor(SCALE*(r-l)*low(l-1)/r) for l, r in cells(3, LEVEL/A-1))

@@ -1,7 +1,7 @@
 """Finite tests for notes/phases/large_prime_audit.md. Standard library only."""
 from math import fsum, isclose, isqrt, log, prod
 
-from arithmetic import rough_mask, tables
+from arithmetic import divisor_table, rough_mask, tables
 
 
 def check_vaughan():
@@ -9,15 +9,13 @@ def check_vaughan():
     limit, cut = 2400, 7
     prime, mu = tables(limit)
     power = [1]*(limit+1)
-    divisors = [[] for _ in range(limit+1)]
+    divisors = divisor_table(limit)
     for d in range(1, limit+1):
         if prime[d]:
             t = d
             while t <= limit:
                 power[t] = d
                 t *= d
-        for n in range(d, limit+1, d):
-            divisors[n].append(d)
     alpha = [sum(mu[a] for a in ds if a > cut) for ds in divisors]
     for n in range(cut+1, limit+1):
         terms = [(n//a, mu[a]) for a in divisors[n] if a <= cut]

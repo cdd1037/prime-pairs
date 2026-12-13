@@ -1,10 +1,9 @@
-"""Finite audit of the Li-Liu v2 coefficients and a fixed-weight cutoff shift."""
+"""Li-Liu v2 coefficients, cutoff shifts and switched band integrals."""
 from fractions import Fraction as F
-from itertools import product
 from math import isqrt, log
 
-from sieve_bounds import (COEFF, GOLDBACH, TWINS, band_terms, cutoff_interval,
-                          first_loss, log_bounds, odds)
+from sieve_bounds import (COEFF, GOLDBACH, TWINS, check_patterns, cutoff_interval,
+                          enclosure, first_loss, log_bounds, odds)
 
 
 def g10_bounds():
@@ -41,34 +40,11 @@ def check_example():
     print(f"G10 example: {n} = {p} + {r}*{s}*{t}")
 
 
-def check_patterns(cuts):
-    _, beta, gamma, _, _ = cuts
-    assert beta + gamma > F(1, 3) and gamma > F(1, 4)
-    total = 0
-    bands = [range(1+int(1/t)) for t in cuts[:3]] + [range(3), range(3)]
-    for counts in product(*bands):
-        k = sum(counts)
-        lower = sum(n*t for n, t in zip(counts, cuts))
-        upper = sum(n*t for n, t in zip(counts, cuts[1:]+(1,)))
-        if not k or lower >= 1 or upper < 1:
-            continue
-        score = sum(x*y for x, y in zip(COEFF, band_terms(counts), strict=True))
-        if k == 1:
-            assert score == 4
-        elif k == 2:
-            first = next(i for i, count in enumerate(counts) if count)
-            assert score == (1, 2, 3, 4, 0)[first], counts
-        else:
-            assert score <= 0, (counts, score)
-        total += 1
-    assert total == (133 if cuts == TWINS.cuts else 170)
-    print(f"Band patterns checked: {total}")
-
-
 def audit(case, target, points):
     name, cuts, scale, bounds = case
     alpha, beta = cuts[:2]
-    check_patterns(cuts)
+    count = check_patterns(cuts, 133 if case == TWINS else 170)
+    print(f"Band patterns checked: {count}")
     margin = F(sum(c*v for c, v in zip(COEFF, bounds, strict=True)), 100000)
     assert margin == F(target)
     print(f"{name}: sum={margin}, normalized={margin/4}")
@@ -89,8 +65,36 @@ def audit(case, target, points):
     print(f"  full weighted band cost / 4 = {full/4:.6f}")
 
 
+def show_bounds():
+    # Q*=X^0.449, R*=X^0.121 is a common split on both half-bands.
+    q, r = F(449, 1000), F(121, 1000)
+    a, b, c = F(45, 100), F(47, 100), F(49, 100)
+    assert q + r == F(57, 100)
+    margins = (a - q, 1 - (c + q) / 2 - 4 * r,
+               1 - (23 * c + 16 * q + 107 * r) / 32)
+    assert min(margins) > F(1, 10000)
+    print("Type-II exponent margins:", *margins)
+    for left, right, target in [(b, c, "0.284"), (a, b, "0.284"), (a, c, "0.568")]:
+        for theta in (F(1, 2), q + r, None):
+            lo, hi = enclosure(left, right, fixed=theta)
+            if theta != F(1, 2):
+                assert hi < F(target)
+            print(f"{left}..{right} @ {theta or 'variable'}: {float(lo):.10f} .. {float(hi):.10f}")
+    _, mixed = enclosure(a, F(1, 2))
+    assert mixed < F("0.668050")
+    print("Mixed cell upper bound:", mixed)
+    for exponent, keep in [("0.700", "0.062"), ("0.695", "0.036"),
+                           ("0.690", "0.011"), ("0.688", "0.0006")]:
+        beta = F(exponent)
+        lo, hi = enclosure(beta / (1 + beta), F(1, 2), n=50000)
+        gap = F("1.2759") - hi
+        print(f"beta={exponent}  loss {float(lo):.10f} .. {float(hi):.10f}  gap >= {gap}")
+        assert gap > F(keep)
+
+
 if __name__ == "__main__":
     check_example()
     g10_bounds()
     audit(TWINS, "0.14488", ("0.084", "0.085", "0.086", "0.087"))
     audit(GOLDBACH, "0.00172", ("0.07548", "0.075485", "0.07549"))
+    show_bounds()

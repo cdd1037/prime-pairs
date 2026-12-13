@@ -1,10 +1,10 @@
 """Exact finite certificates for the joint-weight relaxation. No LP library needed."""
 from fractions import Fraction as F
-from itertools import combinations, product
+from itertools import product
 from math import ceil
 
 from arithmetic import prime_table
-from band_model import solve_columns
+from band_model import divisors, solve_columns, totals
 from sieve_bounds import (COEFF, GOLDBACH, TWINS, band_terms, cutoff_interval,
                           enclosure, first_loss, log_bounds, odds)
 
@@ -93,12 +93,6 @@ def exchange_capacity(case, h, *, fixed=True, n=2048):
     return F(lower, scale), F(upper, scale)
 
 
-def divisors(configs, cutoff):
-    """Return the full factor tuple of each visible divisor, including repeats."""
-    return sorted(d for factors in configs for k in range(len(factors)+1)
-                  for d in combinations(factors, k) if sum(d) <= cutoff)
-
-
 def check_exchange(case, margin, base):
     _, beta, gamma, _, tau = case.cuts
     floor = F(9, 19)
@@ -140,7 +134,7 @@ def check_cross_band(case, h, mass, witness, target):
         witness["10101"] = move
         witness["01011"] += move
     assert all(w >= 0 for w in witness.values())
-    assert totals(witness) == target
+    assert totals(witness, column) == target
     assert beta+third < h < 1-tau <= 2*gamma
     area = (third-gamma)*(1-tau-beta-(gamma+third)/2)
     assert 27*case.scale*area > witness["01101"] >= mass
@@ -170,11 +164,7 @@ def check_cross_band(case, h, mass, witness, target):
     witness["00002"] += mass
     target[2] += mass
     target[9] -= mass
-    assert totals(witness) == target
-
-
-def totals(witness):
-    return [sum(w*column(row)[i] for row, w in witness.items()) for i in range(13)]
+    assert totals(witness, column) == target
 
 
 def check_bounded_third(case, rows, values, a_limits):
@@ -211,7 +201,7 @@ def check_bounded_third(case, rows, values, a_limits):
         witness["02001"] -= mass
         witness["01001"] = 2*mass
         witness["00002"] += mass
-        assert totals(witness) == target+[a]
+        assert totals(witness, column) == target+[a]
     print(f"  BBE and BCE: zero primes at h={float(h)}, V3 <= {float(cap):.5f}, "
           f"BBE alone insufficient at h={float(stop)}")
 

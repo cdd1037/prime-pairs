@@ -1,5 +1,6 @@
 """Exact bounds shared by the fixed-weight, joint-weight and band checks."""
 from fractions import Fraction as F
+from itertools import product
 from math import comb
 from typing import NamedTuple
 
@@ -36,6 +37,34 @@ def band_terms(counts):
             int(k >= 3 and a+b+c == 1),
             int(k == 3 and a == 0 and b == 1 and c <= 1),
             comb(max(0, a-2), 2), max(0, a-2)*b)
+
+
+def check_patterns(cuts, expected, *, refit=False):
+    """Check pointwise scores on all patterns allowed by the exponent sum."""
+    _, beta, gamma, _, _ = cuts
+    assert beta + gamma > F(1, 3) and gamma > F(1, 4)
+    total = 0
+    for counts in product(*(range(1+int(1/t)) for t in cuts)):
+        k = sum(counts)
+        lower = sum(n*t for n, t in zip(counts, cuts))
+        upper = sum(n*t for n, t in zip(counts, cuts[1:]+(1,)))
+        if lower >= 1 or upper < 1:
+            continue
+        terms = band_terms(counts)
+        if refit:
+            a, b = counts[:2]
+            terms = (*terms[:10], comb(a, 4), comb(a, 3)*b)
+        score = sum(x*y for x, y in zip(COEFF, terms, strict=True))
+        if k == 1:
+            assert score == 4
+        elif k == 2:
+            first = next(i for i, count in enumerate(counts) if count)
+            assert score == (1, 2, 3, 4, 0)[first], counts
+        else:
+            assert score <= 0, (counts, score)
+        total += 1
+    assert total == expected
+    return total
 
 
 def log_bounds(x, terms=32):

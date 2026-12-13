@@ -1,8 +1,7 @@
 """Exact certificates for the joint triple regions, using only the standard library."""
 from fractions import Fraction as F
-from itertools import combinations
 
-from band_model import BASE, active_weights, regions, verify
+from band_model import BASE, active_weights, divisors, regions, verify
 from sieve_bounds import GOLDBACH, TWINS, log_bounds
 
 
@@ -37,11 +36,7 @@ def test_exchange(case, zero, totals):
     u, w = t-v, 1-t
     assert beta < u < gamma < v < d < tau < w < h
 
-    def visible(groups):
-        return sorted(sub for g in groups for k in range(len(g)+1)
-                      for sub in combinations(g, k) if sum(sub) <= h)
-
-    assert visible([(1,), (1,), (u, v, w)]) == visible([(u, 1-u), (v, 1-v), (w, t)])
+    assert divisors([(1,), (1,), (u, v, w)], h) == divisors([(u, 1-u), (v, 1-v), (w, t)], h)
     print(f"  same divisor data to h={h}, prime masses 0 and {2*m}")
 
 

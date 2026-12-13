@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　依赖指定版本预印本。§5 的候选下界仅为目标，后续检验见[深筛与分裂](deep_split.md)。
 
-2026 年 12 月 12 日 · [精确常数复算](../../checks/check_switch_band.py) · [前次路线评估](../archive/route_reassessment.md)
+2026 年 12 月 12 日 · [精确常数复算](../../checks/check_li_liu.py) · [前次路线评估](../archive/route_reassessment.md)
 
 ## 结论与证据范围
 
@@ -166,7 +166,7 @@ $$
 | 0.690 | 1.264824 | $0.011M(x)$ |
 | 0.688 | 1.275266 | $0.0006M(x)$ |
 
-程序以有理数分别累加递减被积函数的左右端点和，每项向外取整。运行 `python checks/check_switch_band.py` 可复算全部表格和严格阈值，程序不依赖第三方包。
+程序以有理数分别累加递减被积函数的左右端点和，每项向外取整。运行 `python checks/check_li_liu.py` 可复算全部表格和严格阈值，程序不依赖第三方包。
 
 ## 5. 放回四格模型，检验完全分裂标记
 

@@ -25,6 +25,14 @@ def tables(x):
     return prime, memoryview(mu).cast("b")
 
 
+def divisor_table(x):
+    ds = [[] for _ in range(x+1)]
+    for d in range(1, x+1):
+        for n in range(d, x+1, d):
+            ds[n].append(d)
+    return ds
+
+
 def rough_mask(prime, z):
     """Mark numbers with no prime factor <= z."""
     mask = bytearray([1]) * len(prime)

@@ -4,19 +4,18 @@ from math import exp, fsum, isclose, isqrt, log, sqrt
 from arithmetic import floor_power, rough_mask, tables
 
 
-def check_rows(x, prime, mu, z, modulus):
+def check_rows(x, prime, z, modulus, candidates):
     lo, hi = floor_power(x, 9, 20), floor_power(x, 49, 100)
     assert lo**3 > x
-    rows = [q for q in range(lo+1, hi+1)
-            if prime[q] and (q-1) % modulus == 0]
-    rough = rough_mask(prime, z)
-    samples = {k: mu[k] for k in range(x//2+1, x+1)
-               if prime[k-2] and rough[k] and mu[k] and (k-1) % modulus == 0}
+    same_sign = z >= floor_power(x, 11, 40)
+    rows = [q for q in range(lo+1, hi+1) if prime[q] and (q-1) % modulus == 0]
+    samples = {k: v for k, v in candidates.items() if (k-1) % modulus == 0}
     incidence = {k: [] for k in samples}
-    for q in rows:
-        for k in range((x//(2*q)+1)*q, x+1, q):
-            if k in samples:
-                incidence[k].append(q)
+    multiples = {q: [k for k in range((x//(2*q)+1)*q, x+1, q) if k in samples]
+                 for q in rows}
+    for q, keys in multiples.items():
+        for k in keys:
+            incidence[k].append(q)
     assert all(len(v) <= 2 for v in incidence.values())
     total = sum(map(len, incidence.values()))
     double = sum(len(v) == 2 for v in incidence.values())
@@ -25,8 +24,7 @@ def check_rows(x, prime, mu, z, modulus):
         signed, absolute, diagonal = [], [], []
         positive = set()
         for q in rows:
-            values = [weights[k] for k in range((x//(2*q)+1)*q, x+1, q)
-                      if k in weights]
+            values = [weights[k] for k in multiples[q]]
             value = fsum(values) if use_log else sum(values)
             if value >= 0:
                 positive.add(q)
@@ -45,7 +43,7 @@ def check_rows(x, prime, mu, z, modulus):
         if use_log:
             assert isclose(lhs, rhs, rel_tol=1e-9, abs_tol=1e-7)
             ratio = sum(signed)/sum(absolute) if sum(absolute) else None
-            if z >= floor_power(x, 11, 40):
+            if same_sign:
                 assert ratio in (None, 1.0)
             print(f"  Z={z:4}, W={modulus:2}, rows={len(rows):3}, "
                   f"incidences={total:5}, double={double:3}, B/U={ratio}")
@@ -55,15 +53,13 @@ def check_rows(x, prime, mu, z, modulus):
             for q, v, u, d in zip(rows, signed, absolute, diagonal):
                 assert d == u
                 off = off_abs = 0
-                earlier = count = 0
-                for k in range((x//(2*q)+1)*q, x+1, q):
-                    if k in weights:
-                        off += 2 * earlier * weights[k]
-                        off_abs += 2 * count
-                        earlier += weights[k]
-                        count += 1
+                earlier = 0
+                for count, k in enumerate(multiples[q]):
+                    off += 2 * earlier * weights[k]
+                    off_abs += 2 * count
+                    earlier += weights[k]
                 assert (v*v-d, u*u-d) == (off, off_abs)
-                if z >= floor_power(x, 11, 40):
+                if same_sign:
                     assert off == off_abs
 
 
@@ -88,8 +84,12 @@ if __name__ == "__main__":
     for size in (10**6, 10**7):
         print("X =", size)
         primes, mobius = tables(size)
+        squarefree = {k: mobius[k] for k in range(size//2+1, size+1)
+                      if primes[k-2] and mobius[k]}
         for cutoff in (3, int(exp(sqrt(log(size)))), floor_power(size, 11, 40),
                        floor_power(size, 9, 20)):
+            rough = rough_mask(primes, cutoff)
+            selected = {k: v for k, v in squarefree.items() if rough[k]}
             for mod in (1, 11):
-                check_rows(size, primes, mobius, cutoff, mod)
+                check_rows(size, primes, cutoff, mod, selected)
         check_models(size, primes, mobius)

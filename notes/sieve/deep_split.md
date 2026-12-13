@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　保留作上界工具。后续[素数行检验](prime_rows.md)讨论了末节提出的带符号估计。
 
-2026 年 12 月 12 日 · [上次推导 §5](switch_band.md) · [奇偶性审计 §§18–19](../archive/parity_route_audit.md) · [复算程序](../../checks/check_deep_split.py)
+2026 年 12 月 12 日 · [上次推导 §5](switch_band.md) · [奇偶性审计 §§18–19](../archive/parity_route_audit.md) · [复算程序](../../checks/check_joint_sieve.py)
 
 ## 问题和结论
 
@@ -193,4 +193,4 @@ $$
 
 **后续优先级。** 暂停单独提升整除分布水平。优先检验使用 $m-2$ 真素数支撑的带符号估计，先看它在式（2）的 $w_+$ 上是否失效。若该估计也由式（3）推出，便不足以排除表中的无孪生情形。对拟用的分裂下界则必须逐一核对是否已经排除其他逆元对。
 
-运行 `python checks/check_deep_split.py` 可用有理数夹住 $H=2\operatorname{arctanh}(1/10)$，并在 $X=10^6,10^7$ 独立核对粗筛与两素数枚举、平方项、各余类的分解。有限枚举和解析推导各有用途，程序未验证渐近误差，本文也未经过形式化或同行复核。
+运行 `python checks/check_joint_sieve.py` 可用有理数夹住 $H=2\operatorname{arctanh}(1/10)$，并在 $X=10^6,10^7$ 独立核对粗筛与两素数枚举、平方项、各余类的分解。有限枚举和解析推导各有用途，程序未验证渐近误差，本文也未经过形式化或同行复核。

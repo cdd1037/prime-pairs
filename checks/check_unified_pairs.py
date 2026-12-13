@@ -3,21 +3,14 @@ from collections import Counter
 from fractions import Fraction
 from math import gcd, isclose, log
 from cmath import exp, pi
-from arithmetic import prime_table, tables
 
-
-def divisors(x):
-    ds = [[] for _ in range(x+1)]
-    for d in range(1, x+1):
-        for n in range(d, x+1, d):
-            ds[n].append(d)
-    return ds
+from arithmetic import divisor_table, prime_table, tables
 
 
 def local_checks():
     x = 128
     _, mu = tables(x)
-    ds = divisors(x)
+    ds = divisor_table(x)
     phi = [sum(gcd(j, d) == 1 for j in range(1, d+1)) for d in range(x+1)]
     for t in (1, 2, 30, 72, 97, 210, 9240):
         ram = [sum(d*mu[q//d] for d in ds[q] if t % d == 0) for q in range(x+1)]
@@ -39,7 +32,7 @@ def local_checks():
 def test_window(x, cut):
     assert cut**4 < x and x//2 > cut
     prime, mu = tables(x)
-    ds = divisors(x)
+    ds = divisor_table(x)
     lam = [0.0]*(x+1)
     for p in range(2, x+1):
         if prime[p]:

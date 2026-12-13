@@ -1,7 +1,7 @@
 """Shared exponent regions and exact witnesses for the joint sieve model."""
 from collections import Counter
 from fractions import Fraction as F
-from itertools import combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, product
 from math import factorial, prod
 
 from sieve_bounds import GOLDBACH, TWINS, band_terms, log_bounds, odds
@@ -22,6 +22,12 @@ BASE = {
 def coordinates(pattern):
     counts = tuple(pattern.count(b) for b in BANDS)
     return (*band_terms(counts), counts[0])
+
+
+def divisors(configs, cutoff):
+    """Return the full factor tuple of each visible divisor, including repeats."""
+    return sorted(d for factors in configs for k in range(len(factors)+1)
+                  for d in combinations(factors, k) if sum(d) <= cutoff)
 
 
 def simplex_bound(case, pattern):
@@ -165,8 +171,13 @@ def solve_columns(columns, target):
     return weights
 
 
-def totals(weights):
-    return [sum(w*coordinates(p)[i] for p, w in weights.items()) for i in range(13)]
+def totals(weights, column=coordinates):
+    """The twelve sieve coordinates and total A count, summed by pattern."""
+    result = [0]*13
+    for pattern, weight in weights.items():
+        for i, value in enumerate(column(pattern)):
+            result[i] += weight*value
+    return result
 
 
 def background_basis(case, *, full=False):

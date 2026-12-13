@@ -2,7 +2,7 @@
 
 > [项目首页](../../README.md) · [研究总纲](../../RESEARCH.md)　式（11）的后续进展见[大约数与分层](large_divisor_phase.md)。完整协方差仍待证。
 
-2026 年 12 月 12 日 · [上次判据](hughes_window.md) · [反模型及整除估计](../models/joint_obstruction.md) · [独立核验程序](../../checks/check_phase_split.py)
+2026 年 12 月 12 日 · [上次判据](hughes_window.md) · [反模型及整除估计](../models/joint_obstruction.md) · [独立核验程序](../../checks/check_hughes_window.py)
 
 ## 1. 结果及其边界
 
@@ -233,7 +233,7 @@ $$
 
 ## 7. 可复核的有限实验
 
-运行 `python checks/check_phase_split.py`。取玩具参数 $w=3,y=5,z=31,H=6$，使两个因子区间在小尺度均有样本。程序复用[素数与 Möbius 表](../../checks/arithmetic.py)，逐个整数核对 $\mu(k)=\sigma\tau$，再核对协方差、有限 Fourier 正交、式（12）和有限乘积。下表为实际首端素数的对数加权均值，候选数按整数计。
+运行 `python checks/check_hughes_window.py`。取玩具参数 $w=3,y=5,z=31,H=6$，使两个因子区间在小尺度均有样本。程序复用[素数与 Möbius 表](../../checks/arithmetic.py)，逐个整数核对 $\mu(k)=\sigma\tau$，再核对协方差、有限 Fourier 正交、式（12）和有限乘积。下表为实际首端素数的对数加权均值，候选数按整数计。
 
 | $X$ | 候选数 | $\mathbb E_A\sigma$ | $\mathbb E_A\tau$ | $\mathbb E_A(\sigma\tau)$ | $\operatorname{Cov}_A(\sigma,\tau)$ |
 |---:|---:|---:|---:|---:|---:|
