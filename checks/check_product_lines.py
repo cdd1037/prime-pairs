@@ -3,7 +3,7 @@ from cmath import exp, pi
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations
-from math import gcd, isqrt, prod
+from math import gcd, isqrt, log, prod
 from pathlib import Path
 
 from arithmetic import floor_power, prime_table, rough_mask
@@ -134,22 +134,40 @@ def ordinary_lines(x, y, wheel, sign, prime):
                 yield r, p, tuple(pairs)
 
 
-def check_mixed_support():
-    # Each multiple class alone gives no hits. Count both cross orientations.
-    for k, expected in (
-        (24, ((6549, 172, 188), (13114, 362, 362))),
-        (27, ((39041, 1146, 1131), (78088, 2239, 2239))),
-        (30, ((272403, 7823, 7765), (544842, 15620, 15620))),
-    ):
-        x, z = 2**k, 2**(k//3)
-        prime = prime_table(x//z+1)
-        for sign, sample in zip((1, -1), expected, strict=True):
-            cells = Counter((gcd(s, 35), gcd(q, 35))
-                            for _, _, pairs in ordinary_lines(x, 3*z//2, 6, sign, prime)
-                            for s, q in pairs)
-            assert all(gcd(a, b) == 1 for a, b in cells)
-            assert (cells.total(), cells[5, 7], cells[7, 5]) == sample
-            print(f"2^{k}, sign {sign}: slots, 5-to-7, 7-to-5 = {sample}")
+def check_cutoffs(x, sign, slots, cross=None, residual=None):
+    """On the same slots compare supports at 5 and 7 and both centered sums."""
+    z = floor_power(x, 1, 3)
+    prime = prime_table(x//z+1)
+    cells = Counter()
+    groups = defaultdict(lambda: [0, 0., 0.])
+    base = change = smooth = mixed = 0.
+    for _, _, pairs in ordinary_lines(x, 3*z//2, 6, sign, prime):
+        for s, q in pairs:
+            i, j = gcd(s, 35), gcd(q, 35)
+            cells[i, j] += 1
+            if residual is None:
+                continue
+            a, b = 3/log(s), 3/log(q)
+            u = a*35/24 if i == 1 else 0.
+            v = b*35/24 if j == 1 else 0.
+            base += a*b
+            change += (prime[s]-a)*(prime[q]-b)-(prime[s]-u)*(prime[q]-v)
+            smooth += u*v-a*b
+            mixed += prime[s]*(v-b)+prime[q]*(u-a)
+            group = groups[q % 35]
+            group[0] += 1
+            group[1] += prime[s]-u
+            group[2] += prime[q]-v
+    t = 2 if sign == 1 else 3*x//2
+    assert cells.total() == slots
+    assert all(t % gcd(i, j) == 0 for i, j in cells)
+    if cross is not None:
+        assert (cells[5, 7], cells[7, 5]) == cross
+    if residual is not None:
+        assert abs(change+smooth-mixed) < 1e-10*base
+        means = sum(left*right/n for n, left, right in groups.values())
+        assert tuple(round(v/base, 6) for v in (change, smooth, means)) == residual
+    print(f"X={x} t={t}: slots={slots}, cross={cross}, cutoff changes={residual}")
 
 
 def check_lines(prime, y, wheel):
@@ -404,7 +422,13 @@ if __name__ == "__main__":
     check_extremes()
     check_period()
     check_periodic_average()
-    check_mixed_support()
+    check_cutoffs(2**24, 1, 6549, (172, 188))
+    check_cutoffs(2**24, -1, 13114, (362, 362))
+    check_cutoffs(2**27, 1, 39041, (1146, 1131))
+    check_cutoffs(2**27, -1, 78088, (2239, 2239))
+    check_cutoffs(2**30, 1, 272403, (7823, 7765), (-.085800, -.088533, .000052))
+    check_cutoffs(2**30, -1, 544842, (15620, 15620), (-.086744, -.087962, .000048))
+    check_cutoffs(5*2**27, -1, 386190, residual=(.217040, .215147, .000019))
     # Full, regular, exceptional, minimum, maximum, baseline in thousandths.
     assert list(check_lines(prime_table(10**6), 300, 6)) == [
         (1470, 421, 0, 167, 759, 444076), (3844, 1042, 0, 138, 1876, 915829)]
