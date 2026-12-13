@@ -4,16 +4,13 @@
 
 [研究总纲](RESEARCH.md) · [专题与校验索引](checks/README.md)
 
-## 从哪里读起
+## 当前判断
 
-1. [统一归约](notes/core/unified_pairs.md)把两题写成同一列系数的自相关与自卷积。[四部分分解](notes/core/mixed_terms.md)说明为什么不能舍去两端都是过筛合数的部分。
-2. [合数配对](notes/core/composite_pairs.md)给出精确差额。提高筛点时，删掉的合数贡献与扣减量的变化相等。
-3. [乘积方程](notes/core/product_lines.md)把问题化为逐行计数。在 $X=10^7$ 的[跨行实验](notes/core/shared_labels.md)里，禁止把带不超过 97 的素因子的大因子标为素数后，外部次数逐项允许误差 1 仍能保证两题内区各有半素数配对，误差 2 则允许同时零重合。
-4. [分块均方反例](notes/core/shared_labels.md#6-分块均方精度仍允许两题同时零重合)把标记集中在一个素数的倍数上。[周期标记](notes/core/periodic_labels.md)量化这种集中能损失多少重合。[真实素性偏差](notes/core/residual_pairs.md)算出提高筛点带来的修正。[行内频率分析](notes/core/row_spectrum.md)进一步分离可估计的小分母频段，其余频段仍缺下界。
+[同窗口的四格比较](notes/core/composite_pairs.md#8-当前筛法究竟能推出多大的净差额)是当前主线。筛到 $X^{1/3}$ 后，素数配对的贡献等于半素数配对贡献减去扣减量。即使假设半素数配对达到预期值 $(\log 2)^2$，现有扣减量上界 $4\log 2$ 仍不足以保证出现素数对。
 
-[反射相关对照](notes/core/composite_pairs.md#7-完整反射相关能处理哪些筛素数)检查 goldbach.tech 的估计能否用于双端筛选。
+[路线取舍](RESEARCH.md#哪些估计能改变结论)说明为什么暂停扩展周期模型和行内频率分析。[反射相关对照](notes/core/composite_pairs.md#7-完整反射相关能处理哪些筛素数)核对了 goldbach.tech 的证明如何处理本项目关心的配对。
 
-[联合筛法](notes/sieve/joint_sieve.md)和[连续指数模型](notes/sieve/model_summary.md)汇总此前的条件与界。历史稿保留当时的判断。
+从[统一归约](notes/core/unified_pairs.md)可追溯两题的共同结构。[合数配对](notes/core/composite_pairs.md)给出精确差额，[乘积直线](notes/core/product_lines.md)解释半素数配对中的未知偏差。历史稿保留当时的判断。
 
 ## 复算
 

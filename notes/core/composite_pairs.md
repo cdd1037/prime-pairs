@@ -166,7 +166,12 @@ $$
 $$
  S(N)=\sum_{1\le n<N}\lambda(n)\lambda(N-n)
 $$
-的估计。仓库列出的充分大偶数界为 $O_\varepsilon(N/(\log N)^{1-\varepsilon})$，证明调用随附的 Dirichlet GRH 形式化。这里只按所列结论检查其可用范围，未重编 Lean 或复核上游 GRH 证明。
+的估计。2026 年 12 月 13 日复查了以下源码。未在本机重编 Lean，未独立复核上游 GRH 证明。
+
+- [偶数目标定理及其组装](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/main/Conjectures/Goldbach/BinaryChowlaLiouville.lean#L207-L216)对每个固定 $0<\varepsilon<1$ 给出 $O_\varepsilon(N/(\log N)^{1-\varepsilon})$。[典型项的证明](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/main/Conjectures/Goldbach/ChowlaTypicalLiouvilleCancellation.lean#L19064-L19066)调用随附的 Dirichlet GRH 定理 New.grh。可对照[上游核验记录](https://math.mit.edu/~drew/shortgrh/)。
+- [全整数定理](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/main/Conjectures/Goldbach/KcTargetThm15TwoLiouvilleAllN.lean#L1524-L1568)声明 $S(N)=o(N)$。证明以 $2N$ 的例外对控制 $N$ 的例外对，取指数 $1/2$。[仓库说明](https://github.com/Goldbach-Proofs/binary-goldbach-chowla#readme)列出证明中间界 $O(N/\sqrt{\log N})$。下文有奇数目标时用这个中间界，单凭定性极限不足以支付增长的约数和。
+
+**目标配对全部落在例外集合。** [分解中的定义](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/main/Conjectures/Goldbach/BinaryChowlaLiouville.lean#L21-L53)要求典型整数至少命中 $3k$ 个不同的素因子区间，$k\ge1$。这些区间为 $(\exp(2^j w),\exp(2^{j+1}w)]$，其中 $w=(\log N)^{\varepsilon/8}$，两两不交。典型项的强抵消至少要求一端典型。本项目筛到 $X^{1/3}$ 后每端至多有两个素因子，连一个典型端都没有。因而第 6 节所需的素数对、混合对、半素数对全部落入双端非典型集合。源码对这一集合用的是**基数上界**，不区分其中四格，更不提供所需的符号。即使把典型项误差降为零，也无法从该步骤比较四格。
 
 **整除目标的筛素数。** 取任意正整数 $P\mid N$，暂用完整区间和单位权。因为 $(n,P)=1$ 等价于 $(N-n,P)=1$，容斥后令 $n=dk$，完全积性给出
 $$
@@ -177,7 +182,7 @@ $$
 
 若 $P$ 为奇数或 $4\mid N$，且 $N$ 为偶数，则所有非零项的 $N/d$ 仍为偶数。假设上述偶数界成立，式（5）仍有 $O_\varepsilon(N/(\log N)^{1-\varepsilon})$ 的界。确实，$d\le\sqrt N$ 时用 $\varepsilon/2$ 的版本，乘上的
 $\sum_{d\mid P}|\mu(d)|/d\le\prod_{\ell\mid N}(1+1/\ell)\ll\log\log N$
-可吸收。最后一界对 $\ell\le\log N$ 用 [Mertens 乘积估计](https://mathworld.wolfram.com/MertensTheorem.html)，其余素因子至多 $\log N/\log\log N$ 个。$d>\sqrt N$ 的总贡献至多 $\sqrt N$ 乘以 $N$ 的约数个数，即 $N^{1/2+o(1)}$。若 $N\equiv2\bmod4$ 且 $2\mid P$，存在奇数目标，不能照搬偶数界。
+可吸收。最后一界对 $\ell\le\log N$ 用 [Mertens 乘积估计](https://mathworld.wolfram.com/MertensTheorem.html)，其余素因子至多 $\log N/\log\log N$ 个。$d>\sqrt N$ 的总贡献至多 $\sqrt N$ 乘以 $N$ 的约数个数，即 $N^{1/2+o(1)}$。若 $N\equiv2\bmod4$ 且 $2\mid P$，会出现奇数目标。改用全整数中间界，同一求和给出 $O(N\log\log N/\sqrt{\log N})=o(N)$。
 
 **仍缺的估计。** 对 $\ell\nmid N$，要排除的是 $n\equiv0,N\bmod\ell$ 两个不同的类。双端容斥的一般项变成
 $$
@@ -185,4 +190,44 @@ $$
 $$
 其中 $a,c$ 为正整数。对整除 $N$ 的共同部分可先按式（5）处理，余下互素的 $d,e$ 通常不同。还必须限制 $da,ec\in I$ 并恢复对数权。完整反射和的定理没有提供这些带不同系数的局部和。
 
-即使能直接得到同样的绝对误差，在奇异级数有界的序列上，单位权下固定正余量的比较尺度是 $X/\log^2 X$，仍小于 $X/(\log X)^{1-\varepsilon}$。下一步可以先固定一个 $\ell\nmid N$，比较两个被排除余类和整窗的中心化误差，再判断能否对筛素数求和。固定差 2 还需另证相应的平移估计。
+即使能直接得到同样的绝对误差，在奇异级数有界的序列上，单位权下固定正余量的比较尺度是 $X/\log^2 X$，仍小于 $X/(\log X)^{1-\varepsilon}$。固定差 2 还需另证平移估计。把反射中的变量换为 $N-n$ 仍保留一正一负的斜率，无法同时得到 $m,m+2$。
+
+## 8. 当前筛法究竟能推出多大的净差额
+
+令 $u=1/3$，$k=\log2$，$T=[f,f]$，$C=C_{1/3}$。把两个混合项记为 $R=[f,B_u],\ S=[B_u,f]$。在第 2 节的归一化下，四格为
+$$
+ \begin{array}{c|cc}
+ &f&B_u\\\hline
+ f&T&R\\
+ B_u&S&C
+ \end{array}
+ \qquad
+ [f,Z_u]=T+R,\quad[Z_u,B_u]=R+C .
+$$
+以下只问第 2 节的四条边际区间和 $C$ 的下界合起来能推出什么。忽略趋零误差，设
+$$
+ L\le T+R,T+S\le U,\qquad kL\le R+C,S+C\le kU,\qquad C\ge c.
+$$
+对 $0\le c\le k^2$ 和下述筛常数，非负四格允许的最小值恰为
+$$
+ \boxed{T_{\min}=\max(0,c+L-kU).} \tag{6}
+$$
+下界直接由 $T=(T+R)-(R+C)+C$ 得到。反向取 $C=c,\ R=S=kU-c$ 和上式的 $T_{\min}$。因 $U\ge2>k$，两混合项非负，$T+R=T+S=\max(L,kU-c)\le U$，其余两个边际恰为上限。这个表只是所列不等式的可行解，不宣称存在这样的整数分布。若不预设 $C$ 的下界，取 $c=0$。
+
+**把分布水平推到极限会怎样。** 假设对 $f$ 和 $B_u$ 两类权都能用普通线性筛到共同分布水平 $\theta$，$1/2\le\theta<1$。由[筛函数的显式式（10）、（11）](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)，参数 $s=3\theta$，故
+$$
+ U=\frac2\theta,\qquad L=\frac2\theta\max(0,\log(3\theta-1)),\qquad
+ G(\theta)=kU-L .
+$$
+端点取极限。除第 2 节的 $1/2$ 极限外，其余均为假设试算。尤其不假定关于素数的分布猜想自动适用于另一类权。
+
+| 共同水平 $\theta$ | 扣减量上界 $G(\theta)$ 约值 | 再假设 $C\ge(\log2)^2+o(1)$ 后式（6）的下界约值 |
+|---|---:|---:|
+| $1/2$ | 2.77259 | 0 |
+| $4/5$ | 0.89169 | 0 |
+| $7/8$ | 0.47460 | 0.00585 |
+| $1$ 的极限 | 0 | 0.48045 |
+
+这解释了两种停法。单独提高分布水平时，取 $c=0$，即使到极限也只得到零。单独把[乘积直线稿](product_lines.md)的偏差压到 $o(1)$ 时，取 $c=k^2$，现有水平仍允许零。若两项都改善，则须 $G(\theta)<c$。以 $c=k^2$ 为例，$G$ 在 $[2/3,1]$ 严格递减，直接代入可将交点夹在 $0.87377$ 与 $0.87378$ 之间。这个门槛只适用于所列输入。
+
+**怎样判断新的方向性估计。** 若独立证明 $[f,Z_u]\ge a+o(1)$、$[Z_u,B_u]\le b+o(1)$，可直接检验 $c+a>b$。也可用交换两端后的界。若只想证明 $[f,Z_u]>[Z_u,B_u]$，先注意它等价于 $T>C$，比单求 $T>0$ 更强。需要说明新估计怎样区分混合对与半素数对，不能将这条充分条件本身当作进展。
