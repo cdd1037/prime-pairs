@@ -6,9 +6,9 @@
 
 ## 当前判断
 
-[同窗口的四格比较](notes/core/composite_pairs.md#8-当前筛法究竟能推出多大的净差额)说明，单独解决半素数配对的偏差问题仍不足以保证出现素数对。[两个筛点合用](notes/core/band_margin.md)给出了另一种比较。它算出哪类合数配对能改善下界，以及还缺多强的估计。所需的三个输入尚未同时得到。
+先做[路线取舍与止损检验](RESEARCH.md#路线取舍与止损检验)。对每个猜想分别问，哪怕这一步取得理想结果，与已有估计合用能否推出所需的素数配对？若仍允许零配对，就暂停单独推进，写明缺少的输入。
 
-[路线取舍](RESEARCH.md#哪些估计能改变结论)说明为什么暂停扩展周期模型和行内频率分析。[反射相关对照](notes/core/composite_pairs.md#7-完整反射相关能处理哪些筛素数)核对了 goldbach.tech 的证明如何处理本项目关心的配对。
+[同窗口的四格比较](notes/core/composite_pairs.md#8-当前筛法究竟能推出多大的净差额)和[两个筛点合用](notes/core/band_margin.md)保留作检验工具。现阶段暂停细分因子区间和频段，优先寻找能排除零配对分配的独立算术约束。
 
 从[统一归约](notes/core/unified_pairs.md)可追溯两题的共同结构。[合数配对](notes/core/composite_pairs.md)给出精确差额，[乘积直线](notes/core/product_lines.md)解释半素数配对中的未知偏差。历史稿保留当时的判断。
 
