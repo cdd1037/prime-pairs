@@ -1,0 +1,269 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Requires Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=26mm,left=26mm,right=26mm,headheight=15pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true]{hyperref}
+\pdfstringdefDisableCommands{\def\color#1{}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\latin{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172638}
+\definecolor{accent}{HTML}{075B65}
+\definecolor{grayblue}{HTML}{526779}
+\hypersetup{pdftitle={奇素数移位的真素因子闭合与幂次上界},pdfsubject={解析数论 · 讨论稿 0.1},linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{grayblue}奇素数移位的真素因子闭合与幂次上界}
+\fancyhead[R]{\sffamily\small\color{accent}讨论稿\enspace 0.1}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}解析数论\quad / \quad 2026 年 12 月}
+\fancyfoot[R]{\sffamily\small\color{grayblue}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.22}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\sect}[1]{\section{\color{accent}#1}}
+\newcommand{\lbl}[1]{\par\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\Primes}{\mathbb P_{\mathrm{odd}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{#2}}}
+\begin{document}
+\color{ink}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent}研究论文初稿\quad / \quad 0.1\hfill 2026 年 12 月 14 日}
+\par\vspace{5pt}\hrule height 0.6pt\vspace{15pt}
+\noindent{\sffamily\bfseries\fontsize{21}{27}\selectfont 奇素数移位的真素因子闭合与幂次上界\par}
+\vspace{9pt}
+\begingroup\small
+\lbl{摘要}对奇素数 $p$，考虑从 $p$ 走向 $p+2$ 或 $p\pm2$ 的真素因子的两种下降规则。
+本文证明，双侧规则下，漏掉任意一枚奇素数的闭合集的计数函数为 $O(x^{1-c})$，其中 $c>0$ 可依赖于该集合。
+单侧规则下，同样的结论成立当且仅当集合中满足 $p+2$ 为素数的点已有幂次节省。
+证明把原根给出的列和损失与少数余因子的行估计结合，再由加权矩阵收缩控制素因子递推。
+\par\noindent{\sffamily\color{grayblue}关键词}\quad 移位素数；素因子链；闭合集；原根；非负矩阵
+\par\endgroup
+\sect{问题与主要结论}
+记 $\Primes$ 为奇素数集。若 $r$ 是素数、$r\mid n$ 且 $r<n$，称 $r$ 为 $n$ 的真素因子。
+单侧规则要求 $\PP\subseteq\Primes$ 包含每个 $p\in\PP$ 所对应的 $p+2$ 的全部真素因子。
+双侧规则还要求包含 $p-2$ 的全部真素因子。满足相应要求时称 $\PP$ 闭合。
+例如 $7+2=9$ 产生子节点 3，而 $7-2=5$ 本身为素数，不产生子节点。
+反过来，$11+2=13$ 使 11 在单侧停止，双侧却可由 $11-2=9$ 走到 3。每个子节点至多为 $(p+2)/3<p$。
+
+记 $A(x)=\#(A\cap[1,x])$。称 $A$ 有幂次节省，若存在 $c>0$ 使 $A(x)\ll x^{1-c}$。
+等价地，某个 $0<s<1$ 满足 $\sum_{a\in A}a^{-s}<\infty$。两向分别由分部求和与直接比较得到。
+\lbl{定理 1}设 $\PP$ 是 $\Primes$ 的真子集。
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item 若 $\PP$ 双侧闭合，则 $\PP$ 有幂次节省。
+\item 若 $\PP$ 单侧闭合，则 $\PP$ 有幂次节省当且仅当
+$\EE_+(\PP)=\{p\in\PP:p+2\text{ 为素数}\}$ 有幂次节省。
+\end{itemize}
+\lbl{推论 2}固定奇素数 $q$。用 $B_q^+$、$B_q^\pm$ 分别表示按单侧、双侧规则无法到达 $q$ 的奇素数集合，允许零步路径。则 $B_q^\pm$ 有幂次节省。而 $B_q^+$、$B_q^+\setminus B_q^\pm$ 和全体孪生起点三者有幂次节省的命题等价，指数可不同。
+
+Ford \cite{ford} 研究 $p-1$ 的素因子闭合。此处 $p+2$ 可能是素数，单侧下降就此终止。
+双侧则对每个 $p>5$ 都能选到一个被 3 整除的合数邻点。这一区别决定了递推中的初始项。
+本文不推断孪生起点有幂次节省或其无穷性。
+
+\lbl{证明思路}把合数邻点写为 $p+h=mr$，其中 $r$ 是一个素因子，$m$ 为余因子。
+第 2 节先证明闭合集足够稀疏。第 3 节固定父节点的余类，利用缺失的素数排除一部分可能的子节点。第 4 节反向固定子节点，控制前一步未能排除的余因子，并将两种估计合并。第 5 节据此控制恰含一个大素因子的项，其余项由归纳处理。
+\par\vfill
+\noindent{\small\sffamily\color{grayblue}本文为待独立审查的讨论稿。文中未对结果的首创性作出认定。}
+
+\newpage
+\sect{闭合集的初步计数}
+单侧只需证明充分性，以下假设 $\EE=\EE_+(\PP)$ 有幂次节省。双侧取 $\EE=\PP\cap[1,5]$。
+设 $\PP$ 无限，固定 $q\in\Primes\setminus\PP$。对 $p\in\PP\setminus\EE$，单侧令 $h=2$，双侧令 $h\in\{-2,2\}$ 为使 $3\mid p+h$ 的唯一符号。这样 $p+h$ 为合数，且所有素因子均属于 $\PP$。双侧情形必有 $3\in\PP$。
+
+\lbl{引理 3}记 $\SSS$ 为素因子全在 $\PP$ 中的正整数集，包含 1。则
+\begin{equation}
+ H=\sum_{m\in\SSS}\frac1m=\prod_{r\in\PP}(1-1/r)^{-1}<\infty,
+ \qquad \PP(x)=o(x/\log^2 x).
+ \label{eq:sparse}
+\end{equation}
+\lbl{证明}先记录所用的大筛估计。长 $O(V)$ 的整数区间中，集合 $A$ 对每个素数
+$\ell\le z=V^{1/60}$ 避开 $\nu_\ell\le3$ 个类，其中 $\nu_\ell<\ell$。则
+\begin{equation}
+ |A|\ll V\prod_{\ell\le z}(1-\nu_\ell/\ell).
+ \label{eq:sieve}
+\end{equation}
+事实上，在允许类取 1、禁类取 $-(\ell-\nu_\ell)/\nu_\ell$，略去 $\nu_\ell=0$ 的项。
+对平方自由 $d$ 将 $\ell\mid d$ 的上述函数相乘。乘积在 $A$ 上为 1，傅里叶支撑为分母恰为 $d$ 的既约频率的子集，均方为 $\prod_{\ell\mid d}(\ell-\nu_\ell)/\nu_\ell$。
+由柯西不等式及加法大筛 \cite{large}，令 $Q_0=V^{1/3}$，有
+\[
+ |A|\sum_{\substack{d\le Q_0\\ d\mid\prod_{\ell\le z}\ell}}
+ \prod_{\ell\mid d}\frac{\nu_\ell}{\ell-\nu_\ell}\ll V+Q_0^2 .
+\]
+去掉 $d\le Q_0$ 后，按总权归一化，$\log d$ 的期望至多 $3\log z+O(1)$，由 Mertens 公式 \cite{mertens} 得此界。因此截断保留至少一半总权，得到 \eqref{eq:sieve}。
+
+充分大的素数 $r\equiv-2\bmod q$ 不在 $\PP$ 中。在 $(x,2x]$ 对 $p\in\PP$ 用 \eqref{eq:sieve}，对所有小素数避开 0，对这些 $r$ 还避开 $-2$，否则 $p\to r\to q$。固定模数素数定理 \cite{ap} 经分部求和给出这些 $r\le z$ 的倒数和为 $(\log\log z)/(q-1)+O_q(1)$。于是
+$\PP(2x)-\PP(x)\ll_q x/(\log x)^{1+1/(q-1)}$。按二进区间相加得 $H<\infty$。
+
+令 $L=\log x,\ J=\log L,\ y=x^{1/J^2}$。若 $p+h$ 的最大素因子不超过 $y$，取 $\eta=1/\log y$，则这类点至多
+\[
+ 2(3x)^{1-\eta}\prod_{\ell\le y}(1-\ell^{-1+\eta})^{-1}\ll x L e^{-J^2}.
+\]
+此处及下文 $\ell$ 只取素数。乘积取对数后一次项比 $\sum_{\ell\le y}1/\ell$ 多 $O(\eta\sum_{\ell\le y}\log\ell/\ell)=O(1)$，其余项一致有界。
+
+其余情形写 $p+h=mr$，$r>y$ 为最大素因子，$m\in\SSS,\ m\ge3$。固定 $m,h$，取 $V=x/m\gg y$。对变量 $r\asymp V$ 考虑三式
+\[
+ r,\qquad mr-h,\qquad r+2.
+\]
+前两式为素数。第三式不能有不在 $\PP$ 中的小素因子，因为 $r\in\PP$。
+略去 $\PP$、$\ell\le 3$ 及 $\ell\mid m h(2m+h)$ 的模素数，其余均有三个不同的禁类。
+略去 $\PP$ 的损失由 $H<\infty$ 控制，另一些坏素数的损失为 $J^{O(1)}$，因为 $\ell\le L$ 用 Mertens 乘积，$\ell>L$ 且整除 $mh(2m+h)$ 的素数倒数和有界。
+由 \eqref{eq:sieve} 及 $\log V\gg L/J^2$，每组至多 $O(xJ^{O(1)}/(mL^3))$ 个。
+求和只损失因子 $2H$，加上 $\EE$ 再按二进区间求和即得 \eqref{eq:sparse}。\hfill$\square$
+
+\sect{余类矩阵与列和}
+称 $r\in\PP$ 有见证，若某个奇素数 $t\notin\PP$ 使 $r$ 成为模 $t$ 的原根。其余 $r\in\PP$ 构成 $\FF$。由 Heath-Brown 的定理 \cite{hb,fks}，给定三个不同的正素数，至少有 $\gg x/\log^2x$ 个素模数 $t\le x$ 使三者之一为原根。三个不同素数乘法独立，各自及三者之积均非平方，任意两者之积乘以 $-3$ 也非平方。若三者都在 $\FF$，则这样的模数至多 $\PP(x)+1$ 个，与 \eqref{eq:sparse} 矛盾。因此
+\begin{equation}
+ |\FF|\le 2 .
+ \label{eq:two}
+\end{equation}
+
+取 $Y\ge7$，$Q=\prod_{3\le\ell\le Y}\ell$。令 $U$ 为模 $Q$ 的单位类中，对每个素数 $t\mid Q,\ t\notin\PP$ 避开 $-2\bmod t$ 的类，双侧还须避开 $2\bmod t$。每个 $p\in\PP,\ p>Y+2$ 都落在 $U$ 内。单侧取 $h_b=2$，双侧由父类 $b\bmod3$ 确定 $3\mid b+h_b$。以子类 $a$ 为行，父类 $b$ 为列，置
+\begin{equation}
+ M_{ab}=\sum_{\substack{m\in\SSS,\ m\ge3\\ma\equiv b+h_b\bmod Q}}\frac1m
+ \qquad (a,b\in U).
+ \label{eq:matrix}
+\end{equation}
+对每个 $a,m$ 至多有两个 $b$，故行和至多 $2H$。双侧的有效 $m$ 均被 3 整除。
+
+\lbl{引理 4}固定 $z\ge3$。把存在一项 $m\le z$ 含有见证素因子的列组成 $\CC$。存在 $\delta>0$ 与 $Y$ 无关，使充分大 $Y$ 下的列和 $C_b$ 满足
+\begin{equation}
+ C_b\le 1+o_{Y\to\infty}(1)\quad(b\in U),\qquad
+ C_b\le1-\delta\quad(b\in\CC).
+ \label{eq:columns}
+\end{equation}
+\lbl{证明}令 $d=(b+h_b,Q)$，其素因子都在 $\PP$。单位解要求 $(m,Q)=d$，放宽到所有单位类后恰有 $\varphi(d)$ 个解，因为模 $Q/d$ 唯一，模 $d$ 可任选单位。写 $m=dk$，则 $(k,Q/d)=1$。将 $m=1$ 也放入上界，得
+\[
+ C_b\le\frac{\varphi(d)}d\prod_{\substack{r\in\PP\\r\mid d\ \text{或}\ r>Y}}(1-1/r)^{-1}
+ =\prod_{r\in\PP,\ r>Y}(1-1/r)^{-1}=1+o(1).
+\]
+
+对每个不超过 $z$ 且有见证的底数预选一个见证，取 $Y$ 大到包含它们。若 $b\in\CC$，取相应的 $m$、素因子 $r$ 和见证 $t$。因 $t\nmid m(b+h_b)$，可取 $0\le e\le t-2$ 使
+\[
+ -2mr^e\equiv b+h_b\pmod t .
+\]
+$m'=mr^e$ 仍满足 $(m',Q)=d$，但其所有单位解都模 $t$ 为 $-2$，故都不在 $U$。
+上式的欧拉乘积至少多计了 $\varphi(d)/m'\ge1/m'$。可能的 $m'$ 有限且与 $Y$ 无关，故有一致正损失。$\CC$ 为空时第二个不等式自动成立。\hfill$\square$
+
+\lbl{例}单侧若 $3\in\PP,\ 5\notin\PP$，则 5 是 3 的见证。取父类 $b=1$，此时 $m=3$ 允许子类 $a=1$。改用 $m'=3\cdot 3^3=81$ 后，仍有 $(m',Q)=3$。但 $81a\equiv3\bmod 5$ 强迫 $a\equiv-2\bmod5$，所有单位解均被排除。这一列的欧拉乘积至少多计了 $2/81$。
+
+\newpage
+\sect{行估计与矩阵收缩}
+引理 4 只对部分列给出严格损失。为处理其余列，先估计余因子完全由无见证素数组成的情形。大余因子的总贡献可由 $H<\infty$ 控制。
+
+只保留 \eqref{eq:matrix} 中 $m\in\langle\FF\rangle$ 的项，得到矩阵 $B$，其中 $\langle\FF\rangle$ 允许空积，但仍要求 $m\ge3$。
+\lbl{引理 5}存在向量 $v$，满足 $1\le v_a\le3$ 且 $Bv\le0.98v$。
+\lbl{证明}单侧取 $v=\one$。由 \eqref{eq:two}，行和至多
+$(1-1/3)^{-1}(1-1/5)^{-1}-1=7/8$。减去的 1 对应被禁止的余因子 $m=1$。
+
+双侧若 $3\notin\FF$ 则 $B=0$。否则先计 $m=3^i$，$i\ge1$。未作限制时两种符号的行和是 1。若 $a\equiv\pm1\bmod5$，每个奇数 $i$ 至少排掉一种符号，因为 $3^ia\pm2$ 有一个不是单位。若 $a\equiv\pm2\bmod5$，同理排掉每个正偶数 $i$ 的一种符号。损失至少为 $\sum_{j\ge1}3^{-2j}=1/8$。若另一个素因子 $r\ge11$，额外行和至多 $2\sum_{i,j\ge1}3^{-i}r^{-j}=1/(r-1)$。合计至多 $0.975$，仍取 $v=\one$。
+
+剩下 $\FF=\{3,r\}$，其中 $r=5$ 或 $7$。仅要求父类为模 35 的单位。对模 35 的单位类函数 $f$ 在非单位处补零，定义
+\[
+ (D_r f)(a)=\sum_{i\ge1,\ j\ge0}
+ \frac{f(3^ir^ja-2)+f(3^ir^ja+2)}{3^ir^j}.
+\]
+取 $v$ 在模 35 为 $\pm2,\pm8,\pm12,\pm13$ 的类上为 3，在其余单位类上为 2。由附录的有限求和，$D_r v\le0.98v$。因 $35\mid Q$，把 $v$ 提升到 $U$ 即得 $Bv\le0.98v$。\hfill$\square$
+
+\lbl{引理 6}存在固定 $Y$、正向量 $w\ge\one$ 和常数 $\rho<1$，使 $Mw\le\rho w$。
+\lbl{证明}先取 $z$ 足够大使 $6\sum_{m\in\SSS,\,m>z}m^{-1}<0.005$，并取固定 $0<\theta<1$ 使 $6H\theta<0.005$。令 $\theta_b$ 在 $\CC$ 内等于 $\theta$，其余等于 1。
+对不在 $\CC$ 的列，每一项要么属于 $B$，要么 $m>z$。由引理 5，$v_a\ge1$ 及总行和上界，
+\begin{equation}
+ \sum_b M_{ab}\theta_bv_b\le\gamma v_a,\qquad\gamma=0.99 .
+ \label{eq:row}
+\end{equation}
+由引理 4，先固定足够接近 1 的 $u>1$，使 $(\gamma/\theta)^{u-1}(1-\delta)<1$，再取 $Y$ 足够大使 $\gamma^{u-1}(1+o(1))<1$。因 $\delta$ 可在固定 $z$ 后统一选定，最终虽 $\CC$ 随 $Y$ 变化，仍有 $\kappa=\max_b(\gamma/\theta_b)^{u-1}C_b<1$。
+
+由带权 Hölder 不等式及 \eqref{eq:row}，
+\[
+ |(Mf)_a|^u\le(\gamma v_a)^{u-1}\sum_b M_{ab}
+          \frac{|f_b|^u}{(\theta_bv_b)^{u-1}},\qquad
+ \sum_a v_a^{1-u}|(Mf)_a|^u\le\kappa\sum_b v_b^{1-u}|f_b|^u .
+\]
+固定这个有限矩阵。因此 $w=\sum_{j\ge0}M^j\one$ 收敛，且 $Mw=w-\one\le\rho w$，其中 $\rho=1-1/\max_a w_a<1$。\hfill$\square$
+
+\newpage
+\sect{由收缩得到幂次上界}
+\lbl{定理 1 的证明}对 $p\in\PP,\ p>Y+2$ 写 $w(p)=w_{p\bmod Q}$，令 $W=\max_a w_a$。
+取整数 $Z>Y+2$，写 $\SSS_Z=\langle\PP\cap[1,Z]\rangle$。将 \eqref{eq:matrix} 中的 $m$ 限于 $\SSS_Z$，权改为 $m^{-s}$，得 $M_Z(s)$。在 $s=1$ 时逐项有 $M_Z(1)\le M$。固定 $Z$ 后，因 $\sum_{m\in\SSS_Z}m^{-s}$ 是有限个欧拉因子的乘积，矩阵元在 $s>0$ 连续。
+
+固定 $\rho<\lambda<1$，置 $C=16HW$，取 $0<\eps\le1/2$ 使 $C\eps\le(1-\lambda)/2$。
+先选充分大的 $Z$，再固定一个充分接近 1 的 $s<1$，使
+\begin{align}
+ (1+2/Z)M_Z(s)w&\le\lambda w,\qquad \sum_{m\in\SSS_Z}m^{-s}\le 2H, \label{eq:near}\\
+ A_Z(s):=W\left(\sum_{\substack{p\in\EE\\p>Z}}p^{-s}
+ +4\sum_{\substack{m\in\SSS_Z\\m>Z-2}}m^{-s}\right)&\le(1-\lambda)\eps/2 .\label{eq:seed}
+\end{align}
+这些选择可行。由引理 6 和 $H<\infty$，在 $s=1$ 时 \eqref{eq:near} 对大 $Z$ 有严格余量，且 $A_Z(1)\to0$。固定 $Z$ 后，终点假设保证第一项在 1 附近连续，第二项使用有限欧拉乘积。这里无需假设 $\sum_{m\in\SSS}m^{-s}$ 在任何 $s<1$ 处收敛。
+
+对整数 $N\ge Z$ 令 $V_N=\sum_{p\in\PP,\,Z<p\le N} w(p)p^{-s}$。对 $p\notin\EE$，所选合数 $n=p+h$ 满足 $p^{-s}\le(1+2/Z)n^{-s}$。将 $n$ 的素因子中大于 $Z$ 的称为大因子，按重数计。
+\lbl{零个大因子}每个 $n$ 至多对应两个 $p$，且 $n>Z-2$。这部分连同终点的贡献不超过 $A_Z(s)$。
+\lbl{一个大因子}写 $n=mr$，$r>Z$ 为素数，$m\in\SSS_Z$，$m\ge3$。给定 $r,m$ 和父类 $b$，至多有一个父节点 $p=mr-h_b$。因此对给定 $r$ 的贡献至多为
+\[
+ (1+2/Z)r^{-s}(M_Z(s)w)_{r\bmod Q}\le\lambda w(r)r^{-s}.
+\]
+因 $r<p\le N$，这部分总计至多 $\lambda V_{N-1}$。
+\lbl{至少两个大因子}若 $V_{N-1}\le\eps$，大因子部分的倒数幂和按有序列表多计，至多为
+$\sum_{j\ge2}V_{N-1}^j\le2V_{N-1}^2$。此处用到每个大因子都小于 $p$ 且 $w\ge\one$。
+小因子部分至多 $2H$。再计两种符号、权重 $W$ 及因子 $1+2/Z$，总贡献至多 $CV_{N-1}^2$。
+
+由 $V_Z=0$ 出发，\eqref{eq:seed} 及 $\eps$ 的选择给出
+\[
+ V_N\le A_Z(s)+\lambda V_{N-1}+CV_{N-1}^2\le\eps .
+\]
+令 $N\to\infty$ 即得 $\sum_{p\in\PP}p^{-s}<\infty$，定理得证。\hfill$\square$
+
+\lbl{推论 2 的证明}无法到达 $q$ 的点集向下闭合且不含 $q$，故定理适用。每个孪生起点在单侧都没有出边，除可能的 $q$ 以外都在 $B_q^+$。
+又 $B_q^\pm\subseteq B_q^+$，且 $B_q^\pm$ 已有幂次节省。对这一不交分解的两部分分别计数即得结论。\hfill$\square$
+
+\newpage
+\section*{\color{accent}附录\quad 模 35 的有限计算}
+\phantomsection\addcontentsline{toc}{section}{附录　模 35 的有限计算}
+对引理 5 中的 $v$，令 $R_r(a)$ 为 $(D_rv)(a)/v(a)$ 在 $1\le i\le7,\ 0\le j\le4$ 的部分和。
+每个移位的权重比至多 $3/2$，两个符号的几何级数在矩形之外的贡献至多
+\[
+ E_r=\frac32\frac{r}{r-1}\left(3^{-7}+r^{-5}\right).
+\]
+为便于逐项核算，令 $D=3^7r^4$。对 $1\le a<35$ 且 $(a,35)=1$，按下式做整数加法，非单位余类处仍取 $v=0$。
+\[
+ Dv(a)R_r(a)=\sum_{i=1}^7\sum_{j=0}^4
+ 3^{7-i}r^{4-j}\bigl[v(3^ir^ja+2)+v(3^ir^ja-2)\bigr].
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{cccc}
+\toprule
+$r$ & $\max_a R_r(a)$ & $E_r$ & $\max_a R_r(a)+E_r$ \\
+\midrule
+5 & $889327/911250$ & $664/455625$ & $59377/60750$ \\
+7 & $4484873/5250987$ & $9497/10501974$ & $427583/500094$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+两行最后一列均小于 $49/50$。因 $v(a)=v(-a)$，手算时只需检查以下十二个代表元。
+\[
+ a=1,2,3,4,6,8,9,11,12,13,16,17.
+\]
+
+\renewcommand{\refname}{\color{accent}参考文献}
+\begin{thebibliography}{6}
+\small\latin\raggedright\XeTeXlinebreaklocale "en"
+\bibitem{ford} K. Ford. \link{https://doi.org/10.1093/imrn/rnt026}{Sieving by very thin sets of primes, and Pratt trees with missing primes}. \emph{Int. Math. Res. Not.} 2014, no. 11, 2955--2971. \link{https://arxiv.org/abs/1212.3498}{arXiv:1212.3498}.
+\bibitem{hb} D. R. Heath-Brown. \link{https://doi.org/10.1093/qmath/37.1.27}{Artin's conjecture for primitive roots}. \emph{Quart. J. Math. Oxford Ser. (2)} \textbf{37} (1986), 27--38.
+\bibitem{fks} C. Frei, P. Koymans and E. Sofos. \link{https://arxiv.org/pdf/1804.00573\#page=3}{Vinogradov's three primes theorem with primes having given primitive roots}. arXiv:1804.00573, p.~3.
+\bibitem{large} T. Tao. \link{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{The large sieve and the Bombieri--Vinogradov theorem}. 254A, Notes 3 (2015), Proposition 6.
+\bibitem{mertens} T. Tao. \link{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}{Mertens' theorems}. 2013, Theorem 1.
+\bibitem{ap} T. Tao. \link{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{Complex-analytic multiplicative number theory}. 254A, Notes 2 (2014), Section 4.
+\end{thebibliography}
+\end{document}

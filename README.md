@@ -7,6 +7,12 @@
 | 孪生素数 | 在无界尺度上出现差恰为 2 的素数对 | 其他差值上的配对可以掩盖差 2 的缺失 |
 | 强哥德巴赫 | 每个大于 2 的偶数都能写成两个素数之和 | 几乎所有偶数的结果仍允许有例外 |
 
+## 方向 A · 独立论文初稿
+
+[奇素数移位的真素因子闭合与幂次上界](notes/papers/shifted-closure/README.md) · [六页 PDF](notes/papers/shifted-closure/shifted-closure.pdf) · [LaTeX 源码](notes/papers/shifted-closure/shifted-closure.tex)
+
+讨论稿 0.1 从闭合集本身出发，比较只看 $p+2$ 与同时看 $p\pm2$ 的差别。主定理、固定目标推论和模 35 的有限计算可独立阅读，证明待外部复核。
+
 ## 现在研究什么
 
 当前重点是差 2。[多个差值的比较](notes/current/fixed_gaps.md)证明了 $30,60,\ldots,2100$ 中至少有一个固定差出现无穷多次，仍未确定具体是哪一个。[清空差 2 的对照](notes/current/gap_relocation.md)用合数补点后保持区块内的同余计数，并定位相邻间距的变化。[完整性检验](notes/current/gap_cover.md)能发现这些补点，但最小误差仍由原有孪生对数决定。
