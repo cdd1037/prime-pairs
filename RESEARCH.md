@@ -4,7 +4,7 @@
 
 **两项猜想均未证明。** 当前缺口是在指定的差或和上，同时控制两个位置的真实素性。下文的归约和渐近估计属于项目内部推导，仍待独立复核。
 
-主线是[差 2 的合数对抵消](notes/current/twin_band.md)，前一步见[双端标记](notes/current/twin_projection.md)。方向 A 的[移位 2 讨论稿](notes/papers/shifted-closure/README.md)与[一般移位推导](notes/current/general_shifts.md)暂存，见[收束记录](notes/papers/shifted-closure/status.md)。单侧树的容量限制与固定目标的上界之间缺少一致估计。
+当前目标为差 2。[双截点抵消](notes/current/twin_band.md)向目标余项传递的尝试已[记录停止点](notes/current/twin_transfer_stop.md)。方向 A 的[移位 2 讨论稿](notes/papers/shifted-closure/README.md)与[一般移位推导](notes/current/general_shifts.md)暂存，见[收束记录](notes/papers/shifted-closure/status.md)。单侧树的容量限制与固定目标的上界之间缺少一致估计。
 
 ## 先看需要证明的估计
 
@@ -21,7 +21,7 @@
 
 ## 当前研究顺序
 
-1. **集中检查差 2。** [双截点稿第 5 节](notes/current/twin_band.md#5-留下的具体问题与停止点)区分了可独立消去的 $[C,U]$ 和尚未控制的 $[C,V]$。后者需要用到右端的真实合数支撑。把右端写回完整短除数权再减素数权会重新引入未知配对数，停止这条反推。
+1. **差 2 的停止点。** [从 U 到 V 的检验](notes/current/twin_transfer_stop.md)控制了真实合数的小素因子层。仅靠左端支撑、负项范围与向右的短除数估计，不能把 $[C,U]$ 的抵消传给 $[C,V]$。暂停这一传递。
 2. **保留共同归约。** 上表用 Vaughan 长项。新稿用了另一种短除数和，需单独核算主项和误差，不能混用两稿的长项系数。
 3. **暂缓其他扩展。** 指定和的缺口仍保留。闭合集方向停止在[单侧树容量](notes/papers/shifted-closure/status.md)，不把对固定目标的估计用于随窗口增长的目标。
 
@@ -44,6 +44,7 @@
 
 | 已检验的推法 | 保留的结果 | 值得重开的条件 |
 |---|---|---|
+| 从双截点辅助和向目标和传递 | [真实合数位置上的改权对照](notes/current/twin_transfer_stop.md#4-原有输入的边界) | 独立使用改权未保留的精确左端公式或双向约束，误差小于所需余量 |
 | 单独调整筛点、换筛权、继续细分因子层 | [合数误收与扣减](notes/archive/thresholds.md#两端的因子分解能提供什么) | 同一窗口出现新的双端估计，扣回合数后能留下正余量 |
 | 加深试除或继续压低尾部能量常数 | [跨窗口的必要下限](notes/archive/thresholds.md#从目标缺失能推出什么) | 不补回 $a=1$，独立约束大系数的联合偏差 |
 | 素因子树、群、半群和同尺度乘积等式 | [乘法结构复盘](notes/archive/multiplication.md) | 新输入能破坏交换对称性，且有整窗误差控制 |
