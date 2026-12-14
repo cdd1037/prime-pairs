@@ -2,6 +2,8 @@
 
 [研究总纲](../../RESEARCH.md) · [单双侧闭合](two_sided_closure.md) · [同时可达性](factor_closure.md) · [有限核验](../../checks/check_closure_power.py)
 
+后续见[矩阵复核与终点截断](terminal_cutoff.md)。其中另算了模 35 的行界，并检验了只统计合数邻点的逆向推法。
+
 **项目推导，待外部独立审查。** 本文把 Ford 的矩阵方法用于奇素数的移位真因子。单侧的终点可能是任意大的孪生起点。双侧总能选到合数邻点。以下比较两者，并检验只靠有限多个终点能否产生足够多的根。没有证明孪生素数无穷，也未判定首创性。
 
 ## 1. 结论与量词
@@ -50,7 +52,7 @@ $$
 
 其中 $\langle P\rangle$ 表示所有素因子属于 $P$ 的正整数，含 1。第一式用 $P\subset B_q^+$ 和[前稿第 2.2 节](two_sided_closure.md)。第二式在单侧只对合数邻点用前稿第 4 节的 $O_q(X/\log^{5/2}X)$，再加上 $E$。双侧可用前稿第 5 节的固定目标上界，取 $A=3$。窗口界按二进区间相加即得累计界。这些固定目标输入不需要前稿的增长目标估计。
 
-称 $r\in P$ 有见证，若存在奇素数 $t\notin P$，使 $r$ 是模 $t$ 的原根。没有见证的素数组成 $F$。由 [Heath-Brown 的原根定理](https://academic.oup.com/qjmath/article-abstract/37/1/27/1515517) 的定量形式（参见[定理 2.2 的陈述](https://souravsengupta.com/publications/2008_mmath_thesis.pdf#page=18)），任取三个不同的正素数，至少有一个在 $\gg x/\log^2 x$ 个不超过 $x$ 的素模数下是原根。三个不同正素数乘法独立，三者之积非平方，定理中的三个负数也不可能为平方。这里甚至只需要三个底数对应的模数并集沿无界尺度达到这个下界。由（1）不可能全部落入 $P$，故
+称 $r\in P$ 有见证，若存在奇素数 $t\notin P$，使 $r$ 是模 $t$ 的原根。没有见证的素数组成 $F$。由 [Heath-Brown 的原根定理](https://academic.oup.com/qjmath/article-abstract/37/1/27/1515517) 的定量形式（参见 [Frei、Koymans、Sofos 第 3 页](https://arxiv.org/pdf/1804.00573#page=3)），任取三个不同的正素数，在 $t\le x$ 的素模数中，至少有 $\gg x/\log^2 x$ 个使三个底数之一成为模 $t$ 的原根。三个底数乘法独立，三者之积非平方，定理中的三个负数也不可能为平方。这里只用模数并集的下界。由（1）不可能全部落入 $P$，故
 
 $$
  |F|\le2 .
