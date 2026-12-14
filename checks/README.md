@@ -7,6 +7,7 @@
 ~~~sh
 python -B checks/validate_docs.py
 python -B checks/run_all.py current
+python -B checks/run_all.py closure
 python -B checks/run_all.py --list
 python -B checks/run_all.py current --list
 python -B checks/run_all.py
@@ -19,7 +20,7 @@ python -B checks/run_all.py
 | 选择 | 核对内容 | 范围 |
 |---|---|---|
 | `current` | 差 2 的传递检验、双截点抵消、带符号余项、混合项、同余补点、指定差、完整性、统一归约和对照实验 | [当前方向](../notes/README.md#当前方向)的十三组样本 |
-| `closure` | 一般移位、终点截断、递推终点、双侧下降、因子闭合 | [方向 A 暂存](../notes/README.md#方向-a-暂存)的五组样本，树容量另见下方 twin_projection |
+| `closure` | 一般移位、终点截断、递推终点、双侧下降、因子闭合与单侧树容量 | [方向 A 暂存](../notes/closure/README.md)的五组样本 |
 | `multiplication` | 同尺度乘积、半群、比值、符号和素因子树 | [乘法路线复盘](../notes/archive/multiplication.md)的六组样本 |
 | `mainline` | 原有常用样本，下方以 ★ 标记 | 保留旧命令和原成员，不代表研究优先级 |
 
@@ -45,12 +46,12 @@ python -B checks/run_all.py
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
 | [twin_transfer](check_twin_transfer.py) | [从 U 到 V 的停止点、整除换元、最小素因子和改权对照](../notes/current/twin_transfer_stop.md) |
 | [twin_band](check_twin_band.py) | [两个截点之间的除数、合数对抵消和局部二次型下界](../notes/current/twin_band.md) |
-| [twin_projection](check_twin_projection.py) | [差 2 的两端大素因子标记](../notes/current/twin_projection.md) · [单侧树容量](../notes/papers/shifted-closure/status.md) |
-| [general_shifts](check_general_shifts.py) | [一般移位、有限矩阵列和、通往零列的路径与提升](../notes/current/general_shifts.md) |
-| [terminal_cutoff](check_terminal_cutoff.py) | [模 35 整数权、增长终点与合数行的分组](../notes/current/terminal_cutoff.md) |
-| [closure_power](check_closure_power.py) | [模 35 矩阵、原根排除和固定终点的生成](../notes/current/closure_power.md) |
-| [two_sided_closure](check_two_sided_closure.py) | [单侧与双侧真素因子、不同端点去重及下降链线性式](../notes/current/two_sided_closure.md) |
-| [factor_closure](check_factor_closure.py) | [因子分配、正反向路径搜索和下降闭包](../notes/current/factor_closure.md) |
+| [twin_projection](check_twin_projection.py) | [差 2 的两端大素因子标记](../notes/current/twin_projection.md) |
+| [general_shifts](check_general_shifts.py) | [一般移位、有限矩阵列和、通往零列的路径与提升](../notes/closure/general_shifts.md) |
+| [terminal_cutoff](check_terminal_cutoff.py) | [模 35 整数权、增长终点与合数行的分组](../notes/closure/terminal_cutoff.md) |
+| [closure_power](check_closure_power.py) | [模 35 矩阵、原根排除和固定终点的生成](../notes/closure/closure_power.md) |
+| [two_sided_closure](check_two_sided_closure.py) | [单侧与双侧真素因子、不同端点去重及下降链线性式](../notes/closure/two_sided_closure.md) |
+| [factor_closure](check_factor_closure.py) | [因子分配、正反向路径搜索和下降闭包](../notes/closure/factor_closure.md) · [单侧树容量](../notes/papers/shifted-closure/status.md) |
 | [gap_relocation](check_gap_relocation.py) | [同余补点、分段相邻间距和阶乘检验](../notes/current/gap_relocation.md) |
 | [fixed_gaps](check_fixed_gaps.py) | [指定差、平移组、局部因子和删点](../notes/current/fixed_gaps.md) |
 | [gap_cover](check_gap_cover.py) | [外层差值、阶乘标记及指定目标的最小删点代价](../notes/current/gap_cover.md) |

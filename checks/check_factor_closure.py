@@ -1,5 +1,6 @@
 """Independent checks of unique factor incidence and strict descending closure."""
 from itertools import combinations
+from math import prod
 
 from arithmetic import prime_table
 
@@ -51,6 +52,16 @@ def child_lists(limit, prime):
     return children
 
 
+def check_capacity(closure):
+    """Check the one-sided capacity inequality by clearing powers of two."""
+    bands = (3, 5, 10, 20, 50, 100)
+    for p, reached in closure.items():
+        for y in bands:
+            hits = [q for q in reached if y < q <= 2*y]
+            assert 2*prod(hits) <= p*2**len(hits), (p, y, hits)
+    print('capacity: roots, bands', len(closure), len(bands))
+
+
 def test_paths(x, prime, children):
     targets = (3, 5, 7, 11, 13)
     bits = {q: 1 << i for i, q in enumerate(targets)}
@@ -71,6 +82,8 @@ def test_paths(x, prime, children):
         for q in row:
             reach.update(closure[q])
         closure[p] = reach
+
+    check_capacity(closure)
 
     # Independent reverse search from each terminal, stopping at twin endpoints.
     window = {p for p in hits if p > x}

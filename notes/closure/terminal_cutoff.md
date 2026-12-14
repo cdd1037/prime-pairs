@@ -87,7 +87,7 @@ $$
 
 对充分大 $y$，有 $0<\delta_y<1/2$，且 $\delta_y\to0$。关键是能够同时控制越来越多的终点。
 
-**终点尾和。** 由[固定二式上界](fixed_gaps.md)，$E(v)=\#(E\cap[1,v])\ll v/\log^2 v$。对固定的大整数 $Z$，当 $y>Z$ 充分大时，分部求和给出
+**终点尾和。** 由[固定二式上界](../current/fixed_gaps.md)，$E(v)=\#(E\cap[1,v])\ll v/\log^2 v$。对固定的大整数 $Z$，当 $y>Z$ 充分大时，分部求和给出
 
 $$
  \sum_{\substack{t\in E\\Z<t\le y}}t^{-s_y}

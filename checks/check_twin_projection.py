@@ -97,31 +97,7 @@ def test_window(x, dmax):
     print('full, filtered, prime tags:', *(round(fsum(s), 3) for s in (full, filtered, tagged)))
 
 
-def check_capacity(limit):
-    prime, _ = tables(limit+2)
-    closed = {}
-    for p in range(3, limit+1, 2):
-        if not prime[p]:
-            continue
-        reached = {p}
-        if not prime[p+2]:
-            n = p+2
-            for r in range(3, isqrt(n)+1, 2):
-                if n % r == 0:
-                    reached.update(closed[r])
-                    while n % r == 0:
-                        n //= r
-            if n > 1:
-                reached.update(closed[n])
-        closed[p] = reached
-        for y in (3, 5, 10, 20, 50, 100):
-            hits = [q for q in reached if y < q <= 2*y]
-            assert fsum(log(q/2) for q in hits) <= log(p/2)+1e-10
-    print('capacity: roots, bands', len(closed), 6)
-
-
 if __name__ == '__main__':
-    check_capacity(30000)
     test_window(10000, 7)
     test_window(100000, 13)
     test_window(200000, 17)

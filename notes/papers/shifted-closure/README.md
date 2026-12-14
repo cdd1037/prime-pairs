@@ -1,6 +1,6 @@
 # 奇素数移位的真素因子闭合与幂次上界
 
-[阅读六页 PDF](shifted-closure.pdf) · [LaTeX 源码](shifted-closure.tex) · [研究稿件索引](../../README.md)
+[阅读六页 PDF](shifted-closure.pdf) · [LaTeX 源码](shifted-closure.tex) · [研究笔记](../../closure/README.md) · [收束记录](status.md) · [研究稿件索引](../../README.md)
 
 **方向 A · 讨论稿 0.1，待独立审查。** 文章可以脱离项目笔记阅读。暂未署名，尚未判定结果的首创性。
 
@@ -43,4 +43,4 @@ xelatex -halt-on-error shifted-closure.tex
 xelatex -halt-on-error shifted-closure.tex
 ~~~
 
-相关研究笔记包括[单双侧闭合](../../current/two_sided_closure.md)、[幂次上界与递推终点](../../current/closure_power.md)和[矩阵复核与终点截断](../../current/terminal_cutoff.md)。随窗口增长的终点和逆向下界尝试留在研究笔记中。
+相关研究笔记包括[单双侧闭合](../../closure/two_sided_closure.md)、[幂次上界与递推终点](../../closure/closure_power.md)和[矩阵复核与终点截断](../../closure/terminal_cutoff.md)。随窗口增长的终点和逆向下界尝试留在研究笔记中。

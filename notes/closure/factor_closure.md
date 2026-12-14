@@ -73,7 +73,7 @@ $$
  \mathbb E N^2\le M+M^2+O_A((\log t)^{-A}).
 $$
 
-由柯西不等式，$\Pr(N>0)\ge M/(1+M)-O_A((\log t)^{-A})$。例如在 $M$ 小于一阶误差的两倍时结论平凡，其他情形直接代入 $(\mathbb E N)^2/\mathbb E N^2$。命中时 $p+2$ 已为合数。再去掉 $p-2$ 为素数的点，由[固定二式上界](fixed_gaps.md)损失概率 $O(1/\log t)$。因此
+由柯西不等式，$\Pr(N>0)\ge M/(1+M)-O_A((\log t)^{-A})$。例如在 $M$ 小于一阶误差的两倍时结论平凡，其他情形直接代入 $(\mathbb E N)^2/\mathbb E N^2$。命中时 $p+2$ 已为合数。再去掉 $p-2$ 为素数的点，由[固定二式上界](../current/fixed_gaps.md)损失概率 $O(1/\log t)$。因此
 
 $$
  \Pr(p\text{ 合格})\ge \frac M{1+M}-O(1/\log t).
