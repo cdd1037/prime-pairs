@@ -4,7 +4,7 @@
 
 **两项猜想均未证明。** 当前缺口是在指定的差或和上，同时控制两个位置的真实素性。下文的归约和渐近估计属于项目内部推导，仍待独立复核。
 
-主线回到[差 2 的带符号余项](notes/current/twin_projection.md)。方向 A 的[移位 2 讨论稿](notes/papers/shifted-closure/README.md)与[一般移位推导](notes/current/general_shifts.md)暂存，见[收束记录](notes/papers/shifted-closure/status.md)。单侧树的容量限制与固定目标的上界之间缺少一致估计。
+主线是[差 2 的合数对抵消](notes/current/twin_band.md)，前一步见[双端标记](notes/current/twin_projection.md)。方向 A 的[移位 2 讨论稿](notes/papers/shifted-closure/README.md)与[一般移位推导](notes/current/general_shifts.md)暂存，见[收束记录](notes/papers/shifted-closure/status.md)。单侧树的容量限制与固定目标的上界之间缺少一致估计。
 
 ## 先看需要证明的估计
 
@@ -21,11 +21,13 @@
 
 ## 当前研究顺序
 
-1. **集中检查差 2。** [带符号余项第 4 节](notes/current/twin_projection.md#4-负贡献在哪里)指出每个负项至少有一端满足两条必要条件。三组样本中，舍掉范围外的正项都会丢失所需余量。保留这部分正项，尝试与范围内的负项联合估计。若下界依赖未知孪生对数，就停止这条推法。
+1. **集中检查差 2。** [双截点稿第 5 节](notes/current/twin_band.md#5-留下的具体问题与停止点)区分了可独立消去的 $[C,U]$ 和尚未控制的 $[C,V]$。后者需要用到右端的真实合数支撑。把右端写回完整短除数权再减素数权会重新引入未知配对数，停止这条反推。
 2. **保留共同归约。** 上表用 Vaughan 长项。新稿用了另一种短除数和，需单独核算主项和误差，不能混用两稿的长项系数。
 3. **暂缓其他扩展。** 指定和的缺口仍保留。闭合集方向停止在[单侧树容量](notes/papers/shifted-closure/status.md)，不把对固定目标的估计用于随窗口增长的目标。
 
 ## 联合信息已经控制了什么
+
+- [两个截点之间的除数](notes/current/twin_band.md)把负项集中在密度趋零的左端集合上。辅助和的正负两部分各至少为 $X\log X$ 量级。合并成非负平方后需扣掉至少 $X(\log X)^2$ 量级的校正项。结论待独立审查。
 
 - [终点截断及去重](notes/current/terminal_cutoff.md)针对单侧漏掉 3 的根，控制了所有终点不超过 $y$ 的根数和单个大终点影响的倒数和。式（5）将邻点为合数的根在 $x/(\log x)^3$ 尺度上的贡献归结到固定余因子。结论为内部推导，待独立复核。
 - [闭合集合的幂次上界与终点](notes/current/closure_power.md)给出待复核的推导。固定奇素数 $q$，双侧漏点根的累计计数为 $O_q(x^{1-c_q})$，其中 $c_q>0$。单侧漏点根数、单双侧根数差、孪生起点数三者中任一个有幂次节省，另外两个也有，指数不必相同。没有证明这三者确有幂次节省。
