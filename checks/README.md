@@ -18,7 +18,7 @@ python -B checks/run_all.py
 
 | 选择 | 核对内容 | 范围 |
 |---|---|---|
-| `current` | 终点截断、递推终点、双侧下降、因子闭合、同余补点、指定差、完整性、统一归约、乘积关系、位置标记、远距离等和、删点和原筛项碰撞 | [当前方向](../notes/README.md#当前方向)使用的十三组样本 |
+| `current` | 一般移位、终点截断、递推终点、双侧下降、因子闭合、同余补点、指定差、完整性、统一归约、乘积关系、位置标记、远距离等和、删点和原筛项碰撞 | [当前方向](../notes/README.md#当前方向)使用的十四组样本 |
 | `multiplication` | 同尺度乘积、半群、比值、符号和素因子树 | [乘法路线复盘](../notes/archive/multiplication.md)的六组样本 |
 | `mainline` | 原有常用样本，下方以 ★ 标记 | 保留旧命令和原成员，不代表研究优先级 |
 
@@ -42,6 +42,7 @@ python -B checks/run_all.py
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
+| [general_shifts](check_general_shifts.py) | [一般移位、有限矩阵列和、通往零列的路径与提升](../notes/current/general_shifts.md) |
 | [terminal_cutoff](check_terminal_cutoff.py) | [模 35 整数权、增长终点与合数行的分组](../notes/current/terminal_cutoff.md) |
 | [closure_power](check_closure_power.py) | [模 35 矩阵、原根排除和固定终点的生成](../notes/current/closure_power.md) |
 | [two_sided_closure](check_two_sided_closure.py) | [单侧与双侧真素因子、不同端点去重及下降链线性式](../notes/current/two_sided_closure.md) |
