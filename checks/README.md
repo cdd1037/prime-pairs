@@ -18,7 +18,7 @@ python -B checks/run_all.py
 
 | 选择 | 核对内容 | 范围 |
 |---|---|---|
-| `current` | 统一归约、乘积关系、位置标记、删点和原筛项碰撞 | [当前方向](../notes/current/position_tests.md)使用的五组样本 |
+| `current` | 统一归约、乘积关系、位置标记、远距离等和、删点和原筛项碰撞 | [当前方向](../notes/README.md#当前方向)使用的六组样本 |
 | `multiplication` | 同尺度乘积、半群、比值、符号和素因子树 | [乘法路线复盘](../notes/archive/multiplication.md)的六组样本 |
 | `mainline` | 原有常用样本，下方以 ★ 标记 | 保留旧命令和原成员，不代表研究优先级 |
 
@@ -43,6 +43,7 @@ python -B checks/run_all.py
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
 | [position_labels](check_position_labels.py) | [6 步标记与同标签反例](../notes/current/position_tests.md) |
+| [window_rigidity](check_window_rigidity.py) | [整张近邻表](../notes/current/nearby_offsets.md) · [远距离等和与删点后的有限条件](../notes/current/window_rigidity.md) |
 | [window_products](check_window_products.py) | [乘积枚举、素因子出现次数与精确秩](../notes/core/window_products.md) |
 | [shift_monoid](check_shift_monoid.py) | [半群分解、原子与内部整除](../notes/core/shift_monoid.md) |
 | [composite_ratios](check_composite_ratios.py) | [移位合数比值、局部余类与相位差](../notes/core/composite_ratios.md) |
