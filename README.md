@@ -18,6 +18,8 @@
 
 保留真实素数权下的[统一归约](notes/core/unified_pairs.md)，以及能检验输入是否充分的[联合反例](notes/models/joint_obstruction.md)。暂停仅靠调筛点、换筛权、细分因子层或改写能量来争取正下界。各项限制只适用于相应的假设，详见[逐条复核](notes/archive/route_limits.md)。现有结果没有排除所有筛法。
 
+[移位素数的乘法半群](notes/core/shift_monoid.md)只允许相乘。几乎所有 $p+2$ 都不可约且是整数合数。这个估计不依赖 Hughes。另在 Hughes 定理 3 的前提下，半群中没有素元。原子数和素元数都未能检出真配对。
+
 [移位合数生成的比值](notes/core/composite_ratios.md)检验合数能否复制固定的奇素数之比。采用 Hughes 预印本的比较定理后，远处同一窗口的合数比值相乘即可做到。该结论不能直接用于与窗口同尺度的目标。
 
 [素数上的负号与差 2 相关](notes/core/liouville_bias.md)进一步限制可自由改动的素数符号比例。依赖 Hughes 预印本的推导给出了相关平均的可达范围，仍无法分离素数与素因子总数为奇数的合数。
