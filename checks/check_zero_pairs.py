@@ -24,10 +24,10 @@ def window(t):
     return a/(a+b)
 
 
-def weights(a):
+def weights(a, gap=2):
     v = a % 1
     chi = bump(a-2.5)/sum(bump(v+k-2.5) for k in range(1, 4))
-    return chi*cos(4*pi*a), bump(3*(a-2.5))-bump(3*(a-1.5))
+    return chi*cos(2*pi*gap*a), bump(3*(a-2.5))-bump(3*(a-1.5))
 
 
 def check_periodization():
@@ -47,7 +47,7 @@ def check_periodization():
     print('integrals H0 log, B log, tuning coefficient', c, b, (1-c)/b)
 
 
-def check_window(x):
+def check_window(x, gaps=(2,)):
     limit = 2*x
     flags, mu = tables(limit)
     coeff = Counter()
@@ -67,19 +67,30 @@ def check_window(x):
     assert all(coeff[m] == flags[m] for m in range(x+1, limit+1))
     primes = [m for m in range(x+1, limit+1) if flags[m]]
     a = {p: log(p)*window(p/x) for p in primes}
-    direct = fsum(a[p]*a[p+2] for p in primes if p+2 in a)
-    # M > x+2 avoids spurious differences congruent to ±2.
-    size = x+3
-    terms = []
+    # |p-q| < x, so M > x + max(gaps) avoids every alias at ±gap.
+    size = x+max(gaps)+1
+    spectrum = []
     for i in range(size):
         u = i/size
-        h = sum(weights(k+u)[0] for k in (1, 2, 3))
         total = sum(v*cexp(-2j*pi*u*(p-x)) for p, v in a.items())
-        terms.append(h*abs(total)**2)
-    recovered = fsum(terms)/size
-    assert abs(recovered-direct) < 1e-8
-    print('X, prime powers removed, direct, Fourier', x,
-          sum(not flags[m] for m in coeff), round(direct, 8), round(recovered, 8))
+        spectrum.append(abs(total)**2)
+    errors = []
+    for gap in gaps:
+        direct = fsum(a[p]*a[p+gap] for p in primes if p+gap in a)
+        terms = []
+        for i, power in enumerate(spectrum):
+            u = i/size
+            h = sum(weights(k+u, gap)[0] for k in (1, 2, 3))
+            assert abs(h-cos(2*pi*gap*u)) < 1e-10
+            terms.append(h*power)
+        recovered = fsum(terms)/size
+        errors.append(abs(recovered-direct))
+        assert errors[-1] < (1e-8 if gap == 2 else 1e-7), (x, gap, direct, recovered)
+        if gap == 2:
+            print('X, prime powers removed, direct, Fourier', x,
+                  sum(not flags[m] for m in coeff), round(direct, 8), round(recovered, 8))
+    if len(gaps) > 1:
+        print('X, gaps, max Fourier error', x, len(gaps), max(errors))
 
 
 def check_explicit(x, grid, count):
@@ -122,6 +133,8 @@ if __name__ == '__main__':
     check_periodization()
     for scale in (64, 256, 1024, 2048):
         check_window(scale)
+    for scale in (256, 4500):
+        check_window(scale, range(30, 2101, 30))
     for scale in (6.25, 7.5, 8):
         check_explicit(scale, 1024, 100)
         errors = check_explicit(scale, 1024, 400)

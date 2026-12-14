@@ -45,7 +45,7 @@ python -B checks/run_all.py
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
 | [zero_sine](check_zero_sine.py) | [正弦核的傅里叶变换、平移抵消和模型积分](../notes/current/zero_sine_stop.md) |
-| [zero_pairs](check_zero_pairs.py) | [差 2 的零点和](../notes/current/zero_pairs.md) · [前 400 个正纵坐标近似值](zeta_ordinates.txt) |
+| [zero_pairs](check_zero_pairs.py) | [差 2 的零点和](../notes/current/zero_pairs.md) · [70 个候选差的傅里叶读数](../notes/current/zero_sine_stop.md#31-原频段内的固定差对照) · [前 400 个正纵坐标近似值](zeta_ordinates.txt) |
 | [global_marks](check_global_marks.py) | [跨尺度标记、整除冲突和有限尾部代价](../notes/current/global_marks.md) |
 | [twin_transfer](check_twin_transfer.py) | [从 U 到 V 的停止点、整除换元、最小素因子和改权对照](../notes/current/twin_transfer_stop.md) |
 | [twin_band](check_twin_band.py) | [两个截点之间的除数、合数对抵消和局部二次型下界](../notes/current/twin_band.md) |
