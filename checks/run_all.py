@@ -13,7 +13,7 @@ MULTIPLICATION = ("check_window_products", "check_shift_monoid", "check_composit
 TOPICS = {
     "pairs": CORE_PAIRS + MULTIPLICATION + (
         "check_reflection_transfer", "check_unit_support", "check_position_labels",
-        "check_window_rigidity", "check_gap_cover",
+        "check_window_rigidity", "check_gap_cover", "check_fixed_gaps",
     ),
     "sieve": (
         "check_joint_sieve", "check_li_liu", "check_joint_weights", "check_refit",
@@ -26,7 +26,7 @@ TOPICS = {
 }
 
 SELECTIONS = {
-    "current": ("check_gap_cover", "check_unified_pairs", "check_window_products", "check_position_labels",
+    "current": ("check_fixed_gaps", "check_gap_cover", "check_unified_pairs", "check_window_products", "check_position_labels",
                 "check_window_rigidity", "check_product_lines", "check_joint_weights"),
     "mainline": CORE_PAIRS + ("check_joint_sieve",),
     "multiplication": MULTIPLICATION,

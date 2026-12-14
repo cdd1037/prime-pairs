@@ -18,7 +18,7 @@ python -B checks/run_all.py
 
 | 选择 | 核对内容 | 范围 |
 |---|---|---|
-| `current` | 完整性、统一归约、乘积关系、位置标记、远距离等和、删点和原筛项碰撞 | [当前方向](../notes/README.md#当前方向)使用的七组样本 |
+| `current` | 指定差、完整性、统一归约、乘积关系、位置标记、远距离等和、删点和原筛项碰撞 | [当前方向](../notes/README.md#当前方向)使用的八组样本 |
 | `multiplication` | 同尺度乘积、半群、比值、符号和素因子树 | [乘法路线复盘](../notes/archive/multiplication.md)的六组样本 |
 | `mainline` | 原有常用样本，下方以 ★ 标记 | 保留旧命令和原成员，不代表研究优先级 |
 
@@ -42,6 +42,7 @@ python -B checks/run_all.py
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
+| [fixed_gaps](check_fixed_gaps.py) | [指定差、平移组、局部因子和删点](../notes/current/fixed_gaps.md) |
 | [gap_cover](check_gap_cover.py) | [外层差值、阶乘标记及指定目标的最小删点代价](../notes/current/gap_cover.md) |
 | [position_labels](check_position_labels.py) | [6 步标记与同标签反例](../notes/current/position_tests.md) |
 | [window_rigidity](check_window_rigidity.py) | [整张近邻表](../notes/current/nearby_offsets.md) · [远距离等和与删点后的有限条件](../notes/current/window_rigidity.md) |
