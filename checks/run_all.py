@@ -15,7 +15,7 @@ TOPICS = {
         "check_reflection_transfer", "check_unit_support", "check_position_labels",
         "check_window_rigidity", "check_gap_cover", "check_fixed_gaps", "check_gap_relocation",
         "check_factor_closure", "check_two_sided_closure", "check_closure_power", "check_terminal_cutoff",
-        "check_general_shifts",
+        "check_general_shifts", "check_twin_projection",
     ),
     "sieve": (
         "check_joint_sieve", "check_li_liu", "check_joint_weights", "check_refit",
@@ -28,8 +28,9 @@ TOPICS = {
 }
 
 SELECTIONS = {
-    "current": ("check_general_shifts", "check_terminal_cutoff", "check_closure_power", "check_two_sided_closure",
-                "check_factor_closure", "check_gap_relocation",
+    "closure": ("check_general_shifts", "check_terminal_cutoff", "check_closure_power",
+                "check_two_sided_closure", "check_factor_closure"),
+    "current": ("check_twin_projection", "check_mixed_terms", "check_gap_relocation",
                 "check_fixed_gaps", "check_gap_cover", "check_unified_pairs",
                 "check_window_products", "check_position_labels",
                 "check_window_rigidity", "check_product_lines", "check_joint_weights"),
