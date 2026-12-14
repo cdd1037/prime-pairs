@@ -61,7 +61,7 @@ python -B checks/check_product_lines.py
 
 ## 共用代码与样本
 
-[统一整数标记](../notes/models/shared_integer_labels.md#6-有限核对)由 [product_lines](check_product_lines.py) 逐个检查分解符号和互补位置的标记冲突。有限样本采用两张确定的选择表，不检验渐近概率。
+[统一整数标记](../notes/models/shared_integer_labels.md#6-有限核对)由 [product_lines](check_product_lines.py) 逐个检查分解符号和互补位置的标记冲突。[立方根试除](../notes/core/rough_window_transfer.md#6-有限核对)复用同一张约数表，分别核对放宽一端和两端时新增的计数。有限样本不检验渐近概率。
 
 [整数筛表](arithmetic.py) · [筛权与积分](sieve_bounds.py) · [分带与分数消元](band_model.py) · [集合分割与投影](partition_model.py)
 

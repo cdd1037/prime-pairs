@@ -7,6 +7,7 @@ from math import gcd, isqrt, log, prod, sin
 from pathlib import Path
 
 from arithmetic import divisor_table, floor_power, prime_table, rough_mask, tables
+from sieve_bounds import log_bounds
 
 
 def check_divisor_projection():
@@ -32,6 +33,14 @@ def check_divisor_projection():
             mass = sum(F(1, phi[n]) for n in support if n % r == 0)
             assert moment == F(r, r-1)*mass/normalizer**2
     assert F(75, 22)-F(1, 2) == F(32, 11)
+    mass = F(75, 11)+F(1, 2)
+    assert 1/(mass-1) == F(22, 139) > F(1, 8)
+    low, high = log_bounds(F(501, 499))
+    assert (mass-F(40, 9))*low > F(11, 1000)
+    assert (19*mass-18)*high < F(485, 1000)
+    assert 1-19*high > F(9239, 10000)
+    low, high = log_bounds(2)
+    assert F(30685, 100000) < 1-high <= 1-low < F(30686, 100000)
 
 
 def check_repeated_coefficients():
@@ -98,6 +107,27 @@ def check_extremes():
                 assert hits == set(range(max(0, m+n-k), min(m, n)+1))
 
 
+def check_trial_division(n, prime, ds):
+    passes = bytearray(n+1)
+    for v in range(2, n+1):
+        r = ds[v][1]
+        passes[v] = r**3 > v
+        assert passes[v] == (prime[v] or (prime[v//r] and v//r < r*r))
+    for gap in (True, False):
+        x = u = y = 0
+        for a in range(1, 56):
+            if gcd(a, 30) != 1:
+                continue
+            for q in range(n//(3*a)+1, 2*n//(3*a)+1):
+                p = a*q-2 if gap else n-a*q
+                x += prime[p]*prime[q]
+                u += passes[p]*prime[q]
+                y += passes[p]*passes[q]
+        assert (x, u-x, y-u) == ((414, 267, 428) if gap else (835, 536, 825))
+        print("Cube-root trial division, genuine and added counts:", x, u-x, y-u)
+    return passes
+
+
 def check_shared_factor_labels():
     # Two deterministic outcomes check the support and coupling, not the density.
     n = 3*2**14
@@ -105,6 +135,7 @@ def check_shared_factor_labels():
     rough = rough_mask(prime, 5)
     deep = rough_mask(prime, 25)
     ds = divisor_table(n)
+    passes = check_trial_division(n, prime, ds)
     sign = [1]*(n+1)
     for v in range(2, n+1):
         sign[v] = -sign[v//ds[v][1]]
@@ -124,6 +155,7 @@ def check_shared_factor_labels():
             if not rough[p] or deep[p] or sign[v] != 1 or gcd(v, 2 if gap else n) != 1:
                 continue
             assert not prime[p] and not prime[v]
+            assert not passes[p]
             candidates.add(p)
             masks[p] = 1 if p < v else 2
             factors = [q for q in ds[v] if prime[q]]
