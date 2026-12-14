@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [归档索引](../notes/archive/README.md) · [运行入口](run_all.py)
 
-在仓库根目录用 Python 3.10+ 运行，只需标准库。★ 标出主线的 6 项。部分脚本也复算归档稿件中的例子，归档时保留了这些断言。
+在仓库根目录用 Python 3.10+ 运行，只需标准库。★ 标出主线的 7 项。部分脚本也复算归档稿件中的例子，归档时保留了这些断言。
 
 ~~~sh
 python -B checks/run_all.py mainline
@@ -24,6 +24,7 @@ python -B checks/check_product_lines.py
 | ★ [composite_pairs](check_composite_pairs.py) | [合数配对与反射相关](../notes/core/composite_pairs.md) · [筛函数积分](../notes/archive/signs/twin_proper_divisors.md#2-保留筛函数的积分修正) · [联合下界与对照比例](../notes/archive/signs/twin_joint_balance.md) |
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
+| ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
 | [reflection_transfer](check_reflection_transfer.py) | [精确反演](../notes/archive/correlations/reflection_transfer.md) · [正负抵消](../notes/archive/correlations/reflection_errors.md) |
 | [unit_support](check_unit_support.py) | [单位权与半素数补位](../notes/archive/correlations/unit_support.md) |
 

@@ -6,7 +6,7 @@ import sys
 
 
 CORE_PAIRS = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
-              "check_product_lines", "check_local_parity")
+              "check_product_lines", "check_local_parity", "check_factor_swap")
 GROUPS = {
     "mainline": CORE_PAIRS + ("check_joint_sieve",),
     "pairs": CORE_PAIRS + ("check_reflection_transfer", "check_unit_support"),
