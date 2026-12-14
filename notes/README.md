@@ -1,0 +1,99 @@
+# 研究稿件索引
+
+[项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [按失败原因查归档](archive/README.md) · [按程序查校验](../checks/README.md)
+
+按研究问题查原文。每篇稿件在下方列一次。各稿正文保留写作时的判断，当前取舍以研究总纲为准。条件性结论依赖正文列出的前提，模型检验只覆盖相应的假设。归约、充分条件和有限样本都不能单独证明猜想。
+
+| 要查什么 | 阅读入口 |
+|---|---|
+| 精确差或指定和还差哪一项 | [归约与候选](#归约与候选) |
+| 哪些跨行偏差仍容许目标缺失 | [窗口与标记](#窗口与标记) |
+| 哪些统计能被替代权复制 | [反例与相位](#反例与相位) |
+| 以前调过哪些权和筛点 | [筛法与因子层](#筛法与因子层) |
+| 为什么平均、反演或代数编码会失效 | [指定目标与反演](#指定目标与反演) |
+| 哪些带符号估计仍待证明 | [符号与扣减](#符号与扣减) |
+| 早期结论后来如何修正 | [研究审计](#研究审计) |
+
+## 归约与候选
+
+| 文章 | 用途与边界 |
+|---|---|
+| [平移与反射](core/unified_pairs.md) | 完整整数窗口下的双端 Vaughan 分解。固定差和指定和有不同的余项 |
+| [长项的四部分分解](core/mixed_terms.md) | 检查舍去非负部分后的净余量 |
+| [合数配对](core/composite_pairs.md) | 分开记录新增的合数下界和同步增加的扣减量 |
+| [乘积直线](core/product_lines.md) | 区分两列各自的次数与在同一位置重合的次数 |
+| [非负合数权](core/composite_weight_floor.md) | 常数 8 的限制只适用于文中规定的权和除数范围 |
+| [二次型的两组半维筛](core/split_norms.md) | 五类候选合计下界，未单独控制素数类 |
+| [二次型表示数的奇偶](core/quadratic_pair_parity.md) | 逐点计数与卷积后取奇偶的区别，和侧只涉及 8 的倍数 |
+
+## 窗口与标记
+
+| 文章 | 用途与边界 |
+|---|---|
+| [共用系数](core/repeated_coefficients.md) | 两题的行定义、正偏差与真实素数删点检验 |
+| [带符号相关](core/signed_window_correlation.md) | 短除数消去、平方权和抽象奇偶数组 |
+| [同一整数共用标记](models/shared_integer_labels.md) | 所有分解查同一张表，允许合数入选 |
+| [两端固定幂次试除](core/rough_window_transfer.md) | 合数误收与目标缺额之间的关系 |
+| [局部奇偶反例](https://github.com/cdd1037/prime-pairs/blob/0ed7de1aa1d8a7c1a8d4850418b493cf7a7a6315/notes/core/local_parity.md) | 差 2 的分段能量。注意第 6 节的预印本前提 |
+| [因子交换与尾部能量](https://github.com/cdd1037/prime-pairs/blob/0ed7de1aa1d8a7c1a8d4850418b493cf7a7a6315/notes/core/factor_swap.md) | 差 2 的交换约束、稀疏标记和两层极限 |
+
+末两篇链接指向研究分支的固定版本，配套校验见[研究分支的校验索引](https://github.com/cdd1037/prime-pairs/blob/0ed7de1aa1d8a7c1a8d4850418b493cf7a7a6315/checks/README.md#配对)。
+
+## 反例与相位
+
+| 文章 | 检验的输入 |
+|---|---|
+| [联合反例](models/joint_obstruction.md) | 整除分布、总差和频率等条件能否同时满足 |
+| [内部审稿与补证](models/joint_obstruction_review.md) | 对前文假设、误差和证明步骤逐项复核 |
+| [多段检验](models/joint_obstruction_stress.md) | 两段配平的误差与多组固定约数权 |
+| [增长阶约数矩](models/growing_moments.md) | 约数权的阶数随尺度增大时的限制 |
+| [Hughes 比较与窗口](phases/hughes_window.md) | 对照外部定理的精度与所需判据 |
+| [相位分解](phases/phase_split.md) | 移位莫比乌斯相位、中间素因子与协方差 |
+| [大约数分层](phases/large_divisor_phase.md) | 两个大素因子的贡献和带符号生成函数 |
+| [大素因子审计](phases/large_prime_audit.md) | 替代权能通过的检验及隐含孪生下界的风险 |
+
+## 筛法与因子层
+
+固定筛点的数值和连续指数模型的观察分界使用不同的假设。单靠调参的路线暂停。
+
+| 问题 | 文章与顺序 |
+|---|---|
+| 原筛权、近平衡半素数、联合筛选 | [固定筛点](sieve/li_liu_cutoff.md) → [分带上界](sieve/switch_band.md) → [联合筛选](sieve/joint_sieve.md) |
+| 同一窗口怎样扣减 | [联合配权](sieve/joint_weights.md) → [孪生侧重算](sieve/refit.md) |
+| 加深试除后还有哪些偏差 | [深筛和分裂](sieve/deep_split.md) → [真实素数行](sieve/prime_rows.md) |
+| 连续模型的结论及假设 | [分界汇总](sieve/model_summary.md) · [跨带替换](sieve/band_exchange.md) |
+| 分层改变因子个数 | [三因子](sieve/triple_regions.md) · [四因子](sieve/factor_pairs.md) · [五因子](sieve/five_factors.md) · [六因子](sieve/six_factors.md) · [七因子](sieve/seven_factors.md) |
+| 放开全部层后还需多少输入 | [全层模型](sieve/full_model.md) → [减少筛项](sieve/reduced_inputs.md) → [显式约数权](sieve/visible_weights.md) |
+
+## 指定目标与反演
+
+| 问题 | 文章与顺序 |
+|---|---|
+| 平移、例外集合与删点 | [例外集合的能量](archive/targets/exception_energy.md) · [改变系数](archive/targets/exceptional_coefficients.md) |
+| 编码后的整除重数 | [结式](archive/targets/pair_resultant.md) · [跨行行列式](archive/targets/cross_determinant.md) |
+| 模类与三端过滤 | [幂剩余](archive/targets/power_residues.md) · [模 421 的受限表示](archive/targets/restricted_pairs.md) |
+| 反射和能否恢复固定差 | [精确反演](archive/correlations/reflection_transfer.md) → [反演误差](archive/correlations/reflection_errors.md) → [单位权](archive/correlations/unit_support.md) |
+| 按位置共用标记 | [跨行标记](archive/correlations/shared_labels.md) · [周期标记](archive/correlations/periodic_labels.md) |
+| 筛后偏差与频率 | [残留偏差](archive/correlations/residual_pairs.md) · [行内频率](archive/correlations/row_spectrum.md) |
+| 欧拉函数的合数误收 | [一次命中](archive/totient/totient_hits.md) → [多次命中](archive/totient/totient_multiple.md) |
+
+## 符号与扣减
+
+| 问题 | 文章与顺序 |
+|---|---|
+| 调整筛点及陈氏换位 | [两个筛点](archive/signs/band_margin.md) · [两次使用莫比乌斯符号](archive/signs/parity_switch.md) |
+| 差 2 的单侧估计 | [带符号估计](archive/signs/twin_signed_sum.md) → [合数首端](archive/signs/twin_composite_bound.md) |
+| 模数的素因子个数与误差 | [联合符号](archive/signs/twin_factor_order.md) → [误差门槛](archive/signs/twin_factor_threshold.md) |
+| 筛后剩余项能否只在合数上计算 | [两组莫比乌斯和](archive/signs/twin_sifted_composites.md) |
+| 普通平均能否保留所需的符号 | [对数平均](archive/signs/twin_log_average.md) → [真因子和](archive/signs/twin_proper_divisors.md) |
+| 为什么改进常数后真配对项仍会相消 | [半素数超额与补偿](archive/signs/twin_joint_balance.md) |
+
+## 研究审计
+
+| 文章 | 阅读时注意 |
+|---|---|
+| [原始长稿](archive/twin_prime_research.md) | 查单端 Type-II 归约及符号定义，旧路线优先级仅作历史记录 |
+| [奇偶性障碍审计](archive/parity_route_audit.md) | 29 节历史检验。关于方法适用范围，结合下一篇阅读 |
+| [逐条判定](archive/route_limits.md) | 区分推法无效、现有输入不足和关键估计未得 |
+| [阶段复核](archive/route_reassessment.md) | 对照旧判断与已跟进的推导 |
+| [外部资料与 Lean 仓库对照](archive/goldbach_tech_comparison.md) | 只反映该稿核对时的版本和范围 |
