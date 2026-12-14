@@ -36,6 +36,7 @@ python -B checks/check_product_lines.py
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
+| [shift_tree](check_shift_tree.py) | [素因子树的递降、分块与路径计数](../notes/core/shift_tree.md) |
 | [reflection_transfer](check_reflection_transfer.py) | [精确反演](../notes/archive/correlations/reflection_transfer.md) · [正负抵消](../notes/archive/correlations/reflection_errors.md) |
 | [unit_support](check_unit_support.py) | [单位权与半素数补位](../notes/archive/correlations/unit_support.md) |
 

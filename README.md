@@ -18,6 +18,8 @@
 
 保留真实素数权下的[统一归约](notes/core/unified_pairs.md)，以及能检验输入是否充分的[联合反例](notes/models/joint_obstruction.md)。暂停仅靠调筛点、换筛权、细分因子层或改写能量来争取正下界。各项限制只适用于相应的假设，详见[逐条复核](notes/archive/route_limits.md)。现有结果没有排除所有筛法。
 
+[差 2 的反向研究](notes/core/shift_tree.md)检验一个固定例外能沿素因子树传多远。即使影响几乎所有大素数，也可能只用到同一个孪生对。
+
 本分支收录的差 2 研究稿包括[局部奇偶数组](notes/core/local_parity.md)和[因子交换](notes/core/factor_swap.md)。两稿保留为方法检验，渐近推导待独立复核。压低尾部能量常数的路线已暂停。
 
 ## 复算
