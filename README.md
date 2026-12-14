@@ -18,6 +18,8 @@
 
 保留真实素数权下的[统一归约](notes/core/unified_pairs.md)，以及能检验输入是否充分的[联合反例](notes/models/joint_obstruction.md)。暂停仅靠调筛点、换筛权、细分因子层或改写能量来争取正下界。各项限制只适用于相应的假设，详见[逐条复核](notes/archive/route_limits.md)。现有结果没有排除所有筛法。
 
+[素数上的负号与差 2 相关](notes/core/liouville_bias.md)进一步限制可自由改动的素数符号比例。依赖 Hughes 预印本的推导给出了相关平均的可达范围，仍无法分离素数与素因子总数为奇数的合数。
+
 [完全积性与固定平移](notes/core/shift_ratios.md)给出一个符号构造。同一函数在全体整数上的差 2 相关平均趋于 0，在素数起点上却趋于 $-1$。前一结论引用外部二点定理。
 
 [差 2 的反向研究](notes/core/shift_tree.md)检验一个固定例外能沿素因子树传多远。即使影响几乎所有大素数，也可能只用到同一个孪生对。
