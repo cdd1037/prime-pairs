@@ -2,7 +2,9 @@
 
 **两项猜想均未证明。** 孪生素数无穷性只要求在任意大的范围之外仍能找到一对相差 2 的素数。仓库尚未得到保证这一点的独立下界，暂停用现有输入直接攻关。
 
-[研究总纲](RESEARCH.md) · [全部稿件](notes/README.md) · [按障碍查归档](notes/archive/README.md) · [复算指南](checks/README.md)
+[研究原则](RESEARCH.md#研究原则) · [研究总纲](RESEARCH.md) · [全部稿件](notes/README.md) · [按障碍查归档](notes/archive/README.md) · [复算指南](checks/README.md)
+
+评估新方法时，先说明它能独立证明什么。若它适用于一组已知含有无穷多配对的差值，先检验它能否在这组差值中检出配对，再说明哪一步能单独锁定差 2。
 
 ## 差 2 研究到了哪里
 
