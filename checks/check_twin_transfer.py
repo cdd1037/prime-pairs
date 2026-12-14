@@ -1,7 +1,7 @@
 """Exact interval/CRT identities and finite sums for the U-to-V stopping test."""
 from array import array
 from fractions import Fraction
-from math import comb, fsum, gcd, isclose, log
+from math import comb, fsum, gcd, isclose, isqrt, lcm, log
 
 from arithmetic import tables
 
@@ -55,6 +55,26 @@ def window(x, r, d, y):
             first = lo+(residue-lo) % modulus
             via_crt -= lam[e]*sum(lam[k] for k in range(first, x//e+1, modulus))
         assert direct == via_crt, (x, e, direct, via_crt)
+    # Reverse condition e | m-2.  Work with n=m+2 itself, including 3 | e.
+    trials = 0
+    for a in band:
+        for e in range(1, isqrt(isqrt(x))+1):
+            trials += 1
+            start = left+2
+            direct = [n for n in range(start+(2-start)%a, x+1, a)
+                      if n%6 == 1 and (n-4)%e == 0]
+            if e%2 == 0 or gcd(a, e) != 1:
+                assert not direct
+                continue
+            modulus = lcm(6*a, e)
+            b = 1+6*pow(6, -1, a)
+            g = gcd(6*a, e)
+            residue = (b+6*a*((4-b)//g*pow(6*a//g, -1, e//g))) % modulus
+            assert gcd(residue, modulus) == 1
+            seq = range(start+(residue-start)%modulus, x+1, modulus)
+            assert direct == list(seq)
+            assert sum(lam[n] for n in direct) == sum(lam[n] for n in seq)
+    print('Reverse CRT cases:', trials)
     small = [p for p in range(2, y+1) if prime[p]]
     for h in range(1, len(small)+2):
         for k in range(len(small)+1):
