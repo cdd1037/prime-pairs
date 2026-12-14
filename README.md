@@ -12,7 +12,7 @@
 ## 阅读入口
 
 - [研究总纲](RESEARCH.md)汇总核心推导、量化缺口和下一步要检验的问题。
-- [跨窗口共用系数](notes/core/repeated_coefficients.md)推导目标缺失时必须反复出现的偏差。[带符号相关和](notes/core/signed_window_correlation.md)检验小除数统计能控制其中多少。
+- [跨窗口共用系数](notes/core/repeated_coefficients.md)推导目标缺失时必须反复出现的偏差。[带符号相关和](notes/core/signed_window_correlation.md)与[统一整数标记](notes/models/shared_integer_labels.md)检验哪些信息仍允许目标缺失。
 - [研究归档](notes/archive/README.md)按失败原因整理暂停的路线，列出值得重开的条件。
 - [专题与有限校验](checks/README.md)把各篇稿件与 Python 脚本、样本数据对应起来。
 

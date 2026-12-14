@@ -61,6 +61,8 @@ python -B checks/check_product_lines.py
 
 ## 共用代码与样本
 
+[统一整数标记](../notes/models/shared_integer_labels.md#6-有限核对)由 [product_lines](check_product_lines.py) 逐个检查分解符号和互补位置的标记冲突。有限样本采用两张确定的选择表，不检验渐近概率。
+
 [整数筛表](arithmetic.py) · [筛权与积分](sieve_bounds.py) · [分带与分数消元](band_model.py) · [集合分割与投影](partition_model.py)
 
 [乘积直线校验](check_product_lines.py)读取两份标记变更清单。[第一份](line_flips_one.txt)变更 1029 个标记，外部计数误差最多为 1。[第二份](line_flips.txt)变更 2461 个标记，外部计数误差最多为 2。两份样本都能使目标配对数变为零，适用范围见[跨行标记](../notes/archive/correlations/shared_labels.md)。

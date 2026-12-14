@@ -98,6 +98,44 @@ def check_extremes():
                 assert hits == set(range(max(0, m+n-k), min(m, n)+1))
 
 
+def check_shared_factor_labels():
+    # Two deterministic outcomes check the support and coupling, not the density.
+    n = 3*2**14
+    prime = prime_table(n)
+    rough = rough_mask(prime, 5)
+    deep = rough_mask(prime, 25)
+    ds = divisor_table(n)
+    sign = [1]*(n+1)
+    for v in range(2, n+1):
+        sign[v] = -sign[v//ds[v][1]]
+    window = range(n//3+1, 2*n//3+1)
+    for gap in (True, False):
+        def partner(v):
+            return v-2 if gap else n-v
+
+        masks = bytearray(3*b for b in prime)
+        candidates = set()
+        splits = 0
+        for v in window:
+            if not rough[v]:
+                continue
+            p = partner(v)
+            masks[p] = 0
+            if not rough[p] or deep[p] or sign[v] != 1 or gcd(v, 2 if gap else n) != 1:
+                continue
+            assert not prime[p] and not prime[v]
+            candidates.add(p)
+            masks[p] = 1 if p < v else 2
+            factors = [q for q in ds[v] if prime[q]]
+            assert all(sign[v//q] == -1 for q in factors)
+            splits += len(factors) > 1
+        assert all(not (masks[v] & masks[partner(v)]) for v in window)
+        conflicts = sum(v in candidates and partner(v) in candidates for v in window)
+        assert (len(candidates), splits, conflicts) == ((316, 311, 0) if gap else (615, 610, 182))
+        print("Shared masks, candidates, multiple splits, directed conflicts:",
+              len(candidates), splits, conflicts)
+
+
 def check_period():
     # W=6, b=7, common divisor 11. Count both cofactor progressions directly.
     r, p, period = 13, 17, 2*3*5*7*11
@@ -530,6 +568,7 @@ def check_labels(prime):
 if __name__ == "__main__":
     check_divisor_projection()
     check_repeated_coefficients()
+    check_shared_factor_labels()
     check_extremes()
     check_period()
     check_periodic_average()
