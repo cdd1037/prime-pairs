@@ -92,6 +92,7 @@ python -B checks/run_all.py
 | `phases` 组 | 对应稿件 |
 |---|---|
 | [hughes_window](check_hughes_window.py) | [相位判据](../notes/phases/hughes_window.md) · [协方差与偏置](../notes/phases/phase_split.md) |
+| [projective_roots](check_projective_roots.py) | [射影直线、模逆计数与重复列表](../notes/phases/projective_roots.md) |
 | [large_divisor_phase](check_large_divisor_phase.py) | [大约数分层](../notes/phases/large_divisor_phase.md) |
 | [large_prime_audit](check_large_prime_audit.py) | [大素因子审计](../notes/phases/large_prime_audit.md) |
 

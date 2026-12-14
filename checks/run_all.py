@@ -24,7 +24,7 @@ TOPICS = {
         "check_five_factors", "check_six_factors", "check_seven_factors",
         "check_full_model", "check_visible_weights",
     ),
-    "phases": ("check_hughes_window", "check_large_divisor_phase", "check_large_prime_audit"),
+    "phases": ("check_hughes_window", "check_projective_roots", "check_large_divisor_phase", "check_large_prime_audit"),
     "models": ("check_joint_obstruction", "audit_joint_checks", "check_growing_moments"),
 }
 
