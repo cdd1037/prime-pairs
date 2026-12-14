@@ -9,6 +9,7 @@
 | 遇到的障碍 | 从哪里查 |
 |---|---|
 | 近期差 2 推导停在哪里 | [单向改权对照](../current/twin_transfer_stop.md#4-原有输入的边界) · [清空代价](../current/gap_relocation.md#4-加入全体素数的完整性检验) · [删点后的位置重建](../current/window_rigidity.md) |
+| 乘法函数高阶矩为何收口 | [局部消去的局限和两项保留结果](../../RESEARCH.md#乘法函数高阶矩已收口) |
 | 方向 A 的固定目标能否改成增长目标 | [树容量与量词限制](../papers/shifted-closure/status.md) |
 | 想用符号、半群或更长的乘积等式区分素数 | [乘法结构与传播](multiplication.md) |
 | 查跨窗口偏差、合数扣减或二次型的具体常数 | [数值门槛与适用条件](thresholds.md) |

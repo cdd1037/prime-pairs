@@ -21,10 +21,6 @@
 
 以上是仓库内的推导，待独立复核。孪生素数直接攻关暂时休眠。有限窗口的证书没有给出无界尺度上的下界。每个对照只约束它所保留的假设，不能据此判定筛法或其他数学方法整体失效。
 
-## 乘法函数方法的独立研究
-
-[射影直线与根计数](notes/phases/projective_roots.md)给出小模数闭路径的换根误差。[大模数路径的后续推导](notes/phases/prime_reentry.md)在进入高阶矩前删去少量边权，控制频繁重新换入旧素数的路径。多数步都换入全新素数时，整数路径的带符号和仍未知，整体的 $1/2$ 限制尚未突破。
-
 ## 从哪里读起
 
 | 想查的内容 | 入口 |
@@ -33,6 +29,7 @@
 | 哪些尝试已停止，什么条件下可以重开 | [失败原因与重开条件](RESEARCH.md#失败原因与重开条件) · [历史判定](notes/archive/route_limits.md) |
 | 如何检查一个新想法 | [候选检验](RESEARCH.md#如何判断一条路线是否值得重开) · [对照模型](notes/README.md#反例与相位) |
 | 强哥德巴赫 | [指定和的充分条件](RESEARCH.md#先看需要证明的估计) · [平均与反演的限制](notes/README.md#指定目标与反演) |
+| 乘法函数高阶矩，已收口 | [停止原因](RESEARCH.md#乘法函数高阶矩已收口) · [射影直线计数](notes/phases/projective_roots.md) · [对称删边](notes/phases/prime_reentry.md) |
 | 方向 A · 移位素因子闭合，已暂存 | [研究笔记](notes/closure/README.md) · [讨论稿与源码](notes/papers/shifted-closure/README.md) · [暂停原因](notes/papers/shifted-closure/status.md) |
 
 ## 复算
