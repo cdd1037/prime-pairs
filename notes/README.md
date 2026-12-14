@@ -107,6 +107,7 @@
 | [增长阶约数矩](models/growing_moments.md) | 约数权的阶数随尺度增大时的限制 |
 | [Hughes 比较与窗口](phases/hughes_window.md) | 对照外部定理的精度与所需判据 |
 | [高阶矩中的射影直线与根计数](phases/projective_roots.md) | 两种计数顺序、闭路径的换根误差与完整标签的限制 |
+| [大模数路径中重新换入的素数](phases/prime_reentry.md) | 两步整除、共享素数的平均权重与删边后的闭路径 |
 | [相位分解](phases/phase_split.md) | 移位莫比乌斯相位、中间素因子与协方差 |
 | [大约数分层](phases/large_divisor_phase.md) | 两个大素因子的贡献和带符号生成函数 |
 | [大素因子审计](phases/large_prime_audit.md) | 替代权能通过的检验及隐含孪生下界的风险 |
