@@ -9,7 +9,8 @@ CORE_PAIRS = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs
               "check_product_lines", "check_local_parity", "check_factor_swap")
 GROUPS = {
     "mainline": CORE_PAIRS + ("check_joint_sieve",),
-    "pairs": CORE_PAIRS + ("check_shift_monoid", "check_composite_ratios",
+    "pairs": CORE_PAIRS + ("check_window_products",
+                           "check_shift_monoid", "check_composite_ratios",
                            "check_liouville_bias",
                            "check_shift_ratios", "check_shift_tree",
                            "check_reflection_transfer", "check_unit_support"),
