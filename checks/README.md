@@ -1,19 +1,30 @@
 # 专题与有限校验
 
-[项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [归档索引](../notes/archive/README.md) · [运行入口](run_all.py)
+[项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [全部稿件](../notes/README.md) · [归档索引](../notes/archive/README.md) · [运行入口](run_all.py)
 
-在仓库根目录用 Python 3.10+ 运行，只需标准库。★ 标出主线的 7 项。部分脚本也复算归档稿件中的例子，归档时保留了这些断言。
+在仓库根目录用 Python 3.10+ 运行，只需标准库。★ 标出 `mainline` 常用校验组的成员。组名用于保持已有命令兼容。归档的研究也保留有限断言。
 
 ~~~sh
+python -B checks/validate_docs.py
 python -B checks/run_all.py mainline
 python -B checks/run_all.py
 python -B checks/run_all.py pairs -v
 python -B checks/check_product_lines.py
 ~~~
 
-不指定组时自动发现全部 `check_*.py` 和 `audit_*.py`。分组可选 [pairs](#配对)、[sieve](#筛法)、[phases](#相位) 和 [models](#反例模型)。每个脚本在独立进程中启用断言。失败时显示明细，继续运行其余脚本，最终以非零状态退出。单独运行时不要使用 `-O`。
+[文档检查](validate_docs.py)单独运行，检查内部链接、文章目录、脚本分组和样本索引，不访问外网。
+
+[数学校验](run_all.py)不指定组时自动发现全部 `check_*.py` 和 `audit_*.py`。分组可选 [pairs](#配对)、[sieve](#筛法)、[phases](#相位) 和 [models](#反例模型)。每个脚本在独立进程中启用断言。失败时显示明细，继续运行其余脚本，最终以非零状态退出。单独运行时不要使用 `-O`。
 
 脚本核对有限恒等式、样本、证书和数值界。渐近误差、连续密度构造、外部预印本和 Lean 工程需另行复核。
+
+## 如何解读结果
+
+| 想核对的内容 | 运行方式 | 不能据此推出 |
+|---|---|---|
+| 展开、归一化和窗口边界 | `python -B checks/run_all.py pairs -v` | 真实素数的渐近相关界 |
+| 分层、积分与筛权常数 | `python -B checks/run_all.py sieve` | 扣完合数后有正余量 |
+| 带符号检验和替代模型 | 分别运行 `phases` 和 `models` 组 | 允许合数的反例也满足真实素性 |
 
 ## 配对
 
@@ -60,6 +71,12 @@ python -B checks/check_product_lines.py
 | [joint_obstruction](check_joint_obstruction.py) | [联合反例](../notes/models/joint_obstruction.md) |
 | [audit_joint_checks](audit_joint_checks.py) | [独立补证](../notes/models/joint_obstruction_review.md) · [多段检验](../notes/models/joint_obstruction_stress.md) |
 | [growing_moments](check_growing_moments.py) | [增长阶约数矩](../notes/models/growing_moments.md) |
+
+## 更新索引
+
+- 增加稿件时，在[稿件目录](../notes/README.md)的对应主题下列一次。若附有校验，在本页链接对应脚本和文章。
+- 新增 `check_*.py` 或 `audit_*.py` 时，在 [run_all.py](run_all.py) 的一个专题组登记。若加入 `mainline`，同步标注 ★。
+- 修改标题或调整文件位置后运行 `python -B checks/validate_docs.py`。它按本仓库使用的行内链接和标题格式检查，外部论文和跨分支链接需另行核对。
 
 ## 共用代码与样本
 
