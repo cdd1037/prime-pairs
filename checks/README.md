@@ -19,7 +19,7 @@ python -B checks/run_all.py
 
 | 选择 | 核对内容 | 范围 |
 |---|---|---|
-| `current` | 零点公式、跨尺度整除、差 2 的传递检验、双截点抵消、带符号余项、混合项、同余补点、指定差、完整性、统一归约和对照实验 | [当前方向](../notes/README.md#当前方向)的十五组样本 |
+| `current` | 零点公式与正弦核、跨尺度整除、差 2 的传递检验、双截点抵消、带符号余项、混合项、同余补点、指定差、完整性、统一归约和对照实验 | [当前方向](../notes/README.md#当前方向)的十六组样本 |
 | `closure` | 一般移位、终点截断、递推终点、双侧下降、因子闭合与单侧树容量 | [方向 A 暂存](../notes/closure/README.md)的五组样本 |
 | `multiplication` | 同尺度乘积、半群、比值、符号和素因子树 | [乘法路线复盘](../notes/archive/multiplication.md)的六组样本 |
 | `mainline` | 原有常用样本，下方以 ★ 标记 | 保留旧命令和原成员，不代表研究优先级 |
@@ -44,6 +44,7 @@ python -B checks/run_all.py
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
+| [zero_sine](check_zero_sine.py) | [正弦核的傅里叶变换、平移抵消和模型积分](../notes/current/zero_sine_stop.md) |
 | [zero_pairs](check_zero_pairs.py) | [差 2 的零点和](../notes/current/zero_pairs.md) · [前 400 个正纵坐标近似值](zeta_ordinates.txt) |
 | [global_marks](check_global_marks.py) | [跨尺度标记、整除冲突和有限尾部代价](../notes/current/global_marks.md) |
 | [twin_transfer](check_twin_transfer.py) | [从 U 到 V 的停止点、整除换元、最小素因子和改权对照](../notes/current/twin_transfer_stop.md) |

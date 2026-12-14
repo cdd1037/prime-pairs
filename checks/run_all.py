@@ -14,7 +14,7 @@ TOPICS = {
     "pairs": CORE_PAIRS + MULTIPLICATION + (
         "check_reflection_transfer", "check_unit_support", "check_position_labels",
         "check_window_rigidity", "check_gap_cover", "check_fixed_gaps", "check_gap_relocation",
-        "check_global_marks", "check_zero_pairs",
+        "check_global_marks", "check_zero_pairs", "check_zero_sine",
         "check_factor_closure", "check_two_sided_closure", "check_closure_power", "check_terminal_cutoff",
         "check_general_shifts", "check_twin_projection", "check_twin_band", "check_twin_transfer",
     ),
@@ -31,7 +31,7 @@ TOPICS = {
 SELECTIONS = {
     "closure": ("check_general_shifts", "check_terminal_cutoff", "check_closure_power",
                 "check_two_sided_closure", "check_factor_closure"),
-    "current": ("check_zero_pairs", "check_global_marks", "check_twin_transfer",
+    "current": ("check_zero_sine", "check_zero_pairs", "check_global_marks", "check_twin_transfer",
                 "check_twin_band", "check_twin_projection",
                 "check_mixed_terms", "check_gap_relocation",
                 "check_fixed_gaps", "check_gap_cover", "check_unified_pairs",
