@@ -36,6 +36,7 @@ python -B checks/check_product_lines.py
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
+| [composite_ratios](check_composite_ratios.py) | [移位合数比值、局部余类与相位差](../notes/core/composite_ratios.md) |
 | [liouville_bias](check_liouville_bias.py) | [Liouville 卷积、正号分配与差 2 相关](../notes/core/liouville_bias.md) |
 | [shift_ratios](check_shift_ratios.py) | [乘法关系、行列式与完全积性符号](../notes/core/shift_ratios.md) |
 | [shift_tree](check_shift_tree.py) | [素因子树的递降、分块与路径计数](../notes/core/shift_tree.md) |
