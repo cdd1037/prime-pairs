@@ -2,26 +2,11 @@
 from math import prod
 
 from arithmetic import prime_table
+from window_data import monoid_closure
 
 
 LIMIT = 100_000
 PRIME = prime_table(LIMIT)
-
-
-def closure(generators):
-    """A proper product is a generator times an earlier nonunit member."""
-    member = bytearray(LIMIT + 1)
-    member[1] = 1
-    for g in generators:
-        member[g] = 1
-    proper = bytearray(LIMIT + 1)
-    for m in range(2, LIMIT // generators[0] + 1):
-        if member[m]:
-            for g in generators:
-                if g * m > LIMIT:
-                    break
-                member[g * m] = proper[g * m] = 1
-    return member, proper
 
 
 def factorizations(generators):
@@ -64,7 +49,7 @@ def check_positive_identity(atoms, member):
 
 def check(h):
     generators = [p + h for p in range(h + 1, LIMIT - h + 1) if PRIME[p]]
-    member, proper = closure(generators)
+    member, proper = monoid_closure(generators, LIMIT)
     counts = factorizations(generators)
     atoms = {g for g in generators if not proper[g]}
     for n in range(1, LIMIT + 1):

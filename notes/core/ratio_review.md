@@ -1,5 +1,7 @@
 # 移位比值群的复核与 Elliott 猜想 3 的短推导
 
+> [研究状态](../archive/multiplication.md) · 保留外部定理的量词审查。Elliott 推论依赖 Hughes 定理 3。
+
 [原命题及编号](composite_ratios.md) · [禁止取逆后的问题](shift_monoid.md) · [研究总纲](../../RESEARCH.md)
 
 **复核范围。** 按 [Hughes v1 定理 3](https://arxiv.org/html/2612.15815v1#S1) 的陈述逐项核对后，未发现原稿（2）的推理缺口。下文另给一个对全部特征取平均的证明。两个证明共用这条外部定理，本次没有重证它，也没有重建作者的形式化工程。涉及 Elliott 的结论只核对命题内容，不判断文献优先权。

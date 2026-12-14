@@ -5,7 +5,7 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 
-from run_all import GROUPS
+from run_all import SELECTIONS, TOPICS, discover
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +44,7 @@ def headings(lines):
 
 
 def main():
-    paths = [*ROOT.glob("*.md"), *CHECKS.glob("*.md"), *(ROOT / "notes").rglob("*.md")]
+    paths = [*ROOT.glob("*.md"), *CHECKS.rglob("*.md"), *(ROOT / "notes").rglob("*.md")]
     docs = {p: list(markdown_lines(p)) for p in sorted(paths)}
     for p in (ROOT / "README.md", ROOT / "RESEARCH.md", INDEX, CATALOG):
         if p not in docs:
@@ -73,8 +73,15 @@ def main():
     for p in notes:
         if linked[CATALOG][p] != 1:
             errors.append(f"{p.relative_to(ROOT)}: expected exactly one entry in notes/README.md")
-    scripts = {p.stem for p in CHECKS.glob("*.py") if p.name.startswith(("audit_", "check_"))}
-    grouped = Counter(name for group, names in GROUPS.items() if group != "mainline" for name in names)
+    scripts = set(discover(CHECKS))
+    grouped = Counter(name for names in TOPICS.values() for name in names)
+    for group in TOPICS.keys() & SELECTIONS.keys():
+        errors.append(f"{group}: selection shadows a topic")
+    for group, names in {**TOPICS, **SELECTIONS}.items():
+        if not names or len(names) != len(set(names)):
+            errors.append(f"{group}: empty group or duplicate scripts")
+        for name in sorted(set(names) - scripts):
+            errors.append(f"{group}: missing script {name}")
     for name in sorted(scripts | grouped.keys()):
         if name not in scripts or grouped[name] != 1:
             errors.append(f"{name}: expected an existing script in exactly one topic group")
@@ -90,11 +97,14 @@ def main():
             listed[topic, row[2]] += 1
             if row[1]:
                 stars[row[2]] += 1
-    expected = Counter((g, s) for g, names in GROUPS.items() if g != "mainline" for s in names)
+    expected = Counter((g, s) for g, names in TOPICS.items() for s in names)
     for group, name in (listed - expected) + (expected - listed):
         errors.append(f"checks/README.md: check topic row for {group}/{name}")
-    if stars != Counter(GROUPS["mainline"]) or stars.keys() - scripts:
+    if stars != Counter(SELECTIONS["mainline"]) or stars.keys() - scripts:
         errors.append("checks/README.md: starred scripts differ from mainline")
+    for group in SELECTIONS:
+        if not any(f"`{group}`" in line for _, line in docs[INDEX]):
+            errors.append(f"checks/README.md: undocumented selection {group}")
     for p in sorted(CHECKS.iterdir()):
         if p.suffix in {".py", ".txt"} and not linked[INDEX][p]:
             errors.append(f"{p.name}: missing from checks/README.md")

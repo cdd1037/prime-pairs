@@ -1,5 +1,7 @@
 # 素数上的负号能约束多少差 2 相关
 
+> [研究状态](../archive/multiplication.md) · 保留条件性符号估计。该平均无法分离真素数和所有奇数个素因子的合数。
+
 [研究总纲](../../RESEARCH.md) · [完全积性符号的自由度](shift_ratios.md) · [Hughes 比较的适用范围](../phases/hughes_window.md) · [有限校验](../../checks/check_liouville_bias.py)
 
 **研究推导，待独立复核。** 本文关于真实素数平均的渐近结论，以 [Hughes 预印本 v1 定理 3](https://arxiv.org/html/2612.15815v1#S1) 为外部输入。未复核该定理的证明或重建其形式化工程。下面的卷积、有限计数和递归构造本身不依赖该预印本。

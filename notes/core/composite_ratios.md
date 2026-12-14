@@ -1,5 +1,7 @@
 # 奇数个素因子的移位合数能生成哪些比值
 
+> [研究状态](../archive/multiplication.md) · 保留小目标的群生成结论。不能直接代入同尺度目标。
+
 [研究总纲](../../RESEARCH.md) · [上稿的停止点](liouville_bias.md#5-返回-liouville-函数时在哪里停止) · [有限核对](../../checks/check_composite_ratios.py)
 
 **研究推导，已作[内部复核](ratio_review.md)，待独立复核。** 下文关于充分大窗口的结论以 [Hughes 预印本 v1 定理 3](https://arxiv.org/html/2612.15815v1#S1) 为输入。本文没有独立核验其证明或 Lean 工程，也未判定本推论的文献优先权。

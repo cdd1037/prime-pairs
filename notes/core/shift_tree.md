@@ -1,5 +1,7 @@
 # 固定差 2 的缺失能否沿素因子树传播
 
+> [研究状态](../archive/multiplication.md) · 保留递降与传播检验。路径数不能替代不同孪生对的数量。
+
 [研究总纲](../../RESEARCH.md) · [早期反例传播检验](../archive/parity_route_audit.md#15-反例传播的检验) · [有限校验](../../checks/check_shift_tree.py)
 
 **研究推导，待独立复核。** 设某个整数 $Y\ge3$ 之后没有孪生素数，即

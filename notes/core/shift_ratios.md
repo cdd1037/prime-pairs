@@ -1,5 +1,7 @@
 # 差 2 的乘法关系与素数位置上的符号
 
+> [研究状态](../archive/multiplication.md) · 保留乘法关系分类和符号反例。关系数的改写未给出独立下界。
+
 [研究总纲](../../RESEARCH.md) · [素因子树](shift_tree.md) · [旧行列式](../archive/targets/cross_determinant.md) · [有限核对](../../checks/check_shift_ratios.py)
 
 **研究推导，待独立复核。** 上一稿中同一个孪生对可沿许多路径重复出现。本稿考察有多少条相互独立的乘法关系。用同一批比值 $p/(p\pm2)$ 检查三件事。

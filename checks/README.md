@@ -2,21 +2,27 @@
 
 [项目首页](../README.md) · [研究总纲](../RESEARCH.md) · [全部稿件](../notes/README.md) · [归档索引](../notes/archive/README.md) · [运行入口](run_all.py)
 
-在仓库根目录用 Python 3.10+ 运行，只需标准库。★ 标出 `mainline` 常用校验组的成员。组名用于保持已有命令兼容。归档的研究也保留有限断言。
+在仓库根目录用 Python 3.10+ 运行，只需标准库。[文档检查](validate_docs.py)单独核对内部链接、文章目录、分组和样本索引，不访问外网。
 
 ~~~sh
 python -B checks/validate_docs.py
-python -B checks/run_all.py mainline
+python -B checks/run_all.py current
+python -B checks/run_all.py --list
+python -B checks/run_all.py current --list
 python -B checks/run_all.py
-python -B checks/run_all.py pairs -v
-python -B checks/check_product_lines.py
 ~~~
 
-[文档检查](validate_docs.py)单独运行，检查内部链接、文章目录、脚本分组和样本索引，不访问外网。
+[运行程序](run_all.py)不指定组时自动发现全部 `check_*.py` 和 `audit_*.py`，每个脚本只运行一次。加 `-v` 显示明细。各脚本在独立进程中启用断言，失败时继续运行其余脚本，最后以非零状态退出。单独运行脚本时不要使用 `-O`。
 
-[数学校验](run_all.py)不指定组时自动发现全部 `check_*.py` 和 `audit_*.py`。分组可选 [pairs](#配对)、[sieve](#筛法)、[phases](#相位) 和 [models](#反例模型)。每个脚本在独立进程中启用断言。失败时显示明细，继续运行其余脚本，最终以非零状态退出。单独运行时不要使用 `-O`。
+## 如何选择校验
 
-脚本核对有限恒等式、样本、证书和数值界。渐近误差、连续密度构造、外部预印本和 Lean 工程需另行复核。
+| 选择 | 核对内容 | 范围 |
+|---|---|---|
+| `current` | 统一归约、乘积关系、位置标记、删点和原筛项碰撞 | [当前方向](../notes/current/position_tests.md)使用的五组样本 |
+| `multiplication` | 同尺度乘积、半群、比值、符号和素因子树 | [乘法路线复盘](../notes/archive/multiplication.md)的六组样本 |
+| `mainline` | 原有常用样本，下方以 ★ 标记 | 保留旧命令和原成员，不代表研究优先级 |
+
+以上选集允许交叉。按专题运行可选 [pairs](#配对)、[sieve](#筛法)、[phases](#相位) 和 [models](#反例模型)，每个脚本归入一个专题。校验覆盖有限恒等式、反例、证书和数值界。渐近误差、连续密度构造、外部预印本和 Lean 工程需另行复核。
 
 ## 如何解读结果
 
@@ -36,6 +42,7 @@ python -B checks/check_product_lines.py
 | ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [除数反演与平方权](../notes/core/signed_window_correlation.md) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | ★ [local_parity](check_local_parity.py) | [局部奇偶数组与大系数偏差](../notes/core/local_parity.md) |
 | ★ [factor_swap](check_factor_swap.py) | [因子交换与尾部能量](../notes/core/factor_swap.md) |
+| [position_labels](check_position_labels.py) | [6 步标记与同标签反例](../notes/current/position_tests.md) |
 | [window_products](check_window_products.py) | [乘积枚举、素因子出现次数与精确秩](../notes/core/window_products.md) |
 | [shift_monoid](check_shift_monoid.py) | [半群分解、原子与内部整除](../notes/core/shift_monoid.md) |
 | [composite_ratios](check_composite_ratios.py) | [移位合数比值、局部余类与相位差](../notes/core/composite_ratios.md) |
@@ -81,13 +88,13 @@ python -B checks/check_product_lines.py
 ## 更新索引
 
 - 增加稿件时，在[稿件目录](../notes/README.md)的对应主题下列一次。若附有校验，在本页链接对应脚本和文章。
-- 新增 `check_*.py` 或 `audit_*.py` 时，在 [run_all.py](run_all.py) 的一个专题组登记。若加入 `mainline`，同步标注 ★。
+- 新增 `check_*.py` 或 `audit_*.py` 时，在 [run_all.py](run_all.py) 的一个专题组登记。选集可引用已有脚本。若加入 `mainline`，同步标注 ★。
 - 修改标题或调整文件位置后运行 `python -B checks/validate_docs.py`。它按本仓库使用的行内链接和标题格式检查，外部论文和跨分支链接需另行核对。
 
 ## 共用代码与样本
 
 [统一整数标记](../notes/models/shared_integer_labels.md#6-有限核对)由 [product_lines](check_product_lines.py) 逐个检查分解符号和互补位置的标记冲突。[立方根试除](../notes/core/rough_window_transfer.md#6-有限核对)复用同一张约数表，分别核对放宽一端和两端时新增的计数。有限样本不检验渐近概率。
 
-[整数筛表](arithmetic.py) · [筛权与积分](sieve_bounds.py) · [分带与分数消元](band_model.py) · [集合分割与投影](partition_model.py)
+[窗口分解、唯一大素因子与半群闭包](window_data.py) · [整数筛表](arithmetic.py) · [筛权与积分](sieve_bounds.py) · [分带与分数消元](band_model.py) · [集合分割与投影](partition_model.py)
 
 [乘积直线校验](check_product_lines.py)读取两份标记变更清单。[第一份](line_flips_one.txt)变更 1029 个标记，外部计数误差最多为 1。[第二份](line_flips.txt)变更 2461 个标记，外部计数误差最多为 2。两份样本都能使目标配对数变为零，适用范围见[跨行标记](../notes/archive/correlations/shared_labels.md)。

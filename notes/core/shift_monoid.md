@@ -1,5 +1,7 @@
 # 移位素数的乘法半群能识别整数素数吗
 
+> [研究状态](../archive/multiplication.md) · 原子和素元计数的推法已暂停。注意两项结论的外部依赖不同。
+
 [研究总纲](../../RESEARCH.md) · [比值群](composite_ratios.md) · [复核](ratio_review.md) · [有限核对](../../checks/check_shift_monoid.py)
 
 固定正整数 $h$，考虑含单位元的乘法半群

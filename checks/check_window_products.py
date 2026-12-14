@@ -1,24 +1,10 @@
 """Compare pair products, exact exponent relations and unique large divisors."""
-from collections import Counter
 from fractions import Fraction
 from itertools import combinations_with_replacement
 from math import isqrt, prod
 
 from arithmetic import prime_table
-from check_shift_monoid import closure
-
-
-def factors(n):
-    out = Counter()
-    d = 2
-    while d * d <= n:
-        while n % d == 0:
-            out[d] += 1
-            n //= d
-        d += 1
-    if n > 1:
-        out[n] += 1
-    return out
+from window_data import factors, monoid_closure, private_large_factors
 
 
 def isolated_pairs(values):
@@ -73,9 +59,7 @@ def check(x):
     prime = prime_table(limit)
     values = [p + 2 for p in range(x + 1, 2 * x + 1) if prime[p]]
     columns = {n: factors(n) for n in values}
-    occurrences = Counter(q for col in columns.values() for q in col)
-    private = {n for n, col in columns.items()
-               if any(q * q > limit and occurrences[q] == 1 for q in col)}
+    private = set(private_large_factors(columns, limit))
     twins = {n for n in values if prime[n]}
     short = isolated_pairs(values)
     rank, unlimited = relations(columns)
@@ -86,7 +70,9 @@ def check(x):
             rest = {m: col for m, col in columns.items() if m != n}
             assert (n in unlimited) == (relations(rest)[0] < rank)
     if x == 10000:
-        _, proper = closure([p + 2 for p in range(3, limit - 1) if prime[p]])
+        _, proper = monoid_closure([p + 2 for p in range(3, limit - 1) if prime[p]], limit)
+        assert (len(values), len(twins), len(private)) == (1033, 137, 409)
+        assert private == unlimited == short
         u, v = 10009, 17185
         assert u in twins and v in private - twins
         assert columns[v] == {5: 1, 7: 1, 491: 1}

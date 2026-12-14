@@ -7,13 +7,13 @@ import sys
 
 CORE_PAIRS = ("check_unified_pairs", "check_mixed_terms", "check_composite_pairs",
               "check_product_lines", "check_local_parity", "check_factor_swap")
-GROUPS = {
-    "mainline": CORE_PAIRS + ("check_joint_sieve",),
-    "pairs": CORE_PAIRS + ("check_window_products",
-                           "check_shift_monoid", "check_composite_ratios",
-                           "check_liouville_bias",
-                           "check_shift_ratios", "check_shift_tree",
-                           "check_reflection_transfer", "check_unit_support"),
+MULTIPLICATION = ("check_window_products", "check_shift_monoid", "check_composite_ratios",
+                  "check_liouville_bias", "check_shift_ratios", "check_shift_tree")
+# Each script has one topic. Selections can overlap across topics.
+TOPICS = {
+    "pairs": CORE_PAIRS + MULTIPLICATION + (
+        "check_reflection_transfer", "check_unit_support", "check_position_labels",
+    ),
     "sieve": (
         "check_joint_sieve", "check_li_liu", "check_joint_weights", "check_refit",
         "check_prime_rows", "check_triple_regions", "check_factor_pairs",
@@ -24,16 +24,36 @@ GROUPS = {
     "models": ("check_joint_obstruction", "audit_joint_checks", "check_growing_moments"),
 }
 
+SELECTIONS = {
+    "current": ("check_unified_pairs", "check_window_products", "check_position_labels",
+                "check_product_lines", "check_joint_weights"),
+    "mainline": CORE_PAIRS + ("check_joint_sieve",),
+    "multiplication": MULTIPLICATION,
+}
+GROUPS = {**TOPICS, **SELECTIONS}
+
+
+def discover(directory):
+    return sorted(p.stem for p in directory.glob("*.py")
+                  if p.name.startswith(("audit_", "check_")))
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("group", nargs="?", choices=GROUPS, help="default: all checks")
     parser.add_argument("-v", "--verbose", action="store_true", help="show all calculations")
+    parser.add_argument("--list", action="store_true", help="list groups or a group's scripts")
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
-    scripts = GROUPS[args.group] if args.group else sorted(
-        p.stem for p in directory.glob("*.py") if p.name.startswith(("audit_", "check_"))
-    )
+    if args.list:
+        if args.group:
+            print(*GROUPS[args.group], sep="\n")
+        else:
+            for kind, groups in (("selection", SELECTIONS), ("topic", TOPICS)):
+                for name, members in groups.items():
+                    print(f"{kind:10} {name:16} {len(members):2} scripts")
+        return
+    scripts = GROUPS[args.group] if args.group else discover(directory)
     if not scripts:
         raise SystemExit("No check scripts found.")
 
