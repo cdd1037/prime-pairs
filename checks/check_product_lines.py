@@ -6,7 +6,32 @@ from itertools import combinations
 from math import gcd, isqrt, log, prod, sin
 from pathlib import Path
 
-from arithmetic import floor_power, prime_table, rough_mask
+from arithmetic import divisor_table, floor_power, prime_table, rough_mask, tables
+
+
+def check_divisor_projection():
+    # Expand the normalized Selberg sum and check the log moment prime by prime.
+    limit = 55
+    prime, mu = tables(limit)
+    divisors = divisor_table(limit)
+    rough = [n for n in range(1, limit+1) if gcd(n, 6) == 1]
+    phi = {n: sum(mu[d]*(n//d) for d in divisors[n]) for n in rough}
+    support = [n for n in rough if mu[n]]
+    normalizer = sum(F(1, phi[n]) for n in support)
+    lam = {d: mu[d]*d*sum(F(1, phi[n]) for n in support if n % d == 0)
+           / normalizer for d in support}
+    square = Counter()
+    for d, u in lam.items():
+        for e, v in lam.items():
+            square[d*e//gcd(d, e)] += u*v
+    assert lam[1] == 1 and max(map(abs, lam.values())) == 1
+    assert sum(v/d for d, v in square.items()) == 1/normalizer
+    for r in support:
+        if prime[r]:
+            moment = -sum(v/d for d, v in square.items() if d % r == 0)
+            mass = sum(F(1, phi[n]) for n in support if n % r == 0)
+            assert moment == F(r, r-1)*mass/normalizer**2
+    assert F(75, 22)-F(1, 2) == F(32, 11)
 
 
 def check_repeated_coefficients():
@@ -47,6 +72,20 @@ def check_repeated_coefficients():
         result = losses[True], losses[False], repeated(rows), repeated(deleted)
         assert result == ((2389, 351, 81225, 57209) if twins else (1300, 0, 30637, 30637))
         print("Twin" if twins else "Goldbach", "losses and separated products", result)
+
+        # Verify the exact remainder before dropping any distribution errors.
+        _, mu = tables(55)
+        ds = divisor_table(55)
+        for u, v in zip(rows, rows[2:]):
+            e = {a: a*u[a]-1 for a in coeffs[1:]}
+            f = {a: F(a*v[a]-1, a) for a in coeffs[1:]}
+            c = {d: sum(mu[d//b]*e[b] for b in ds[d] if b > 1)
+                 for d in e if d <= 15}
+            residual = {a: e[a]-sum(c.get(d, 0) for d in ds[a]) for a in e}
+            assert all(residual[a] == 0 for a in c)
+            short = sum(c[d]*sum(f[a] for a in f if a % d == 0) for d in c)
+            tail = sum(residual[a]*f[a] for a in e if a > 15)
+            assert sum(e[a]*f[a] for a in e) == short+tail
 
 
 def check_extremes():
@@ -489,6 +528,7 @@ def check_labels(prime):
 
 
 if __name__ == "__main__":
+    check_divisor_projection()
     check_repeated_coefficients()
     check_extremes()
     check_period()
