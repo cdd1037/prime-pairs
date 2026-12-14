@@ -22,7 +22,7 @@ python -B checks/check_product_lines.py
 | ★ [unified_pairs](check_unified_pairs.py) | [双端 Vaughan 分解](../notes/core/unified_pairs.md) · [欧拉函数](../notes/archive/totient/totient_hits.md) · [多次命中的分配与重合](../notes/archive/totient/totient_multiple.md#4-校验与止损) |
 | ★ [mixed_terms](check_mixed_terms.py) | [四部分分解](../notes/core/mixed_terms.md) |
 | ★ [composite_pairs](check_composite_pairs.py) | [合数配对与反射相关](../notes/core/composite_pairs.md) · [筛函数积分](../notes/archive/signs/twin_proper_divisors.md#2-保留筛函数的积分修正) · [联合下界与对照比例](../notes/archive/signs/twin_joint_balance.md) |
-| ★ [product_lines](check_product_lines.py) | [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
+| ★ [product_lines](check_product_lines.py) | [跨窗口共用系数](../notes/core/repeated_coefficients.md#5-有限核对) · [乘积直线](../notes/core/product_lines.md) · [跨行标记](../notes/archive/correlations/shared_labels.md) · [周期标记](../notes/archive/correlations/periodic_labels.md) · [素性偏差](../notes/archive/correlations/residual_pairs.md) · [行内频率](../notes/archive/correlations/row_spectrum.md) |
 | [reflection_transfer](check_reflection_transfer.py) | [精确反演](../notes/archive/correlations/reflection_transfer.md) · [正负抵消](../notes/archive/correlations/reflection_errors.md) |
 | [unit_support](check_unit_support.py) | [单位权与半素数补位](../notes/archive/correlations/unit_support.md) |
 

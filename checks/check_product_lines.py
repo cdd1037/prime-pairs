@@ -9,6 +9,46 @@ from pathlib import Path
 from arithmetic import floor_power, prime_table, rough_mask
 
 
+def check_repeated_coefficients():
+    # Disjoint rows, unweighted counts. Delete the larger endpoint on both sides.
+    n = 3*2**16
+    prime = prime_table(2**18)
+    coeffs = [a for a in range(1, 56) if gcd(a, 30) == 1]
+    for twins in (True, False):
+        step = 2**14
+        edges = [step*(2**i if twins else 4+i) for i in range(5)]
+
+        def removed(u):
+            return prime[u-2] if twins else u >= n//2 and prime[n-u]
+
+        rows, deleted = [], []
+        losses = Counter()
+        for lo, hi in zip(edges, edges[1:]):
+            before, after = Counter(), Counter()
+            for a in coeffs:
+                for q in range(lo//a+1, hi//a+1):
+                    p = a*q-2 if twins else n-a*q
+                    if not (prime[q] and prime[p]):
+                        continue
+                    before[a] += 1
+                    if a > 1:
+                        assert not removed(p)
+                    if removed(p) or removed(q):
+                        losses[a == 1] += 1
+                    else:
+                        after[a] += 1
+            assert after[1] == 0
+            rows.append(before)
+            deleted.append(after)
+
+        def repeated(data):
+            return sum(u[a]*v[a] for i, u in enumerate(data)
+                       for v in data[i+2:] for a in coeffs[1:])
+        result = losses[True], losses[False], repeated(rows), repeated(deleted)
+        assert result == ((2389, 351, 81225, 57209) if twins else (1300, 0, 30637, 30637))
+        print("Twin" if twins else "Goldbach", "losses and separated products", result)
+
+
 def check_extremes():
     # Once the first set is fixed, enumerate every placement of the second.
     for k in range(9):
@@ -449,6 +489,7 @@ def check_labels(prime):
 
 
 if __name__ == "__main__":
+    check_repeated_coefficients()
     check_extremes()
     check_period()
     check_periodic_average()

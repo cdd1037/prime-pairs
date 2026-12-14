@@ -12,6 +12,7 @@
 ## 阅读入口
 
 - [研究总纲](RESEARCH.md)汇总核心推导、量化缺口和下一步要检验的问题。
+- [跨窗口共用系数](notes/core/repeated_coefficients.md)推导目标缺失时必须反复出现的偏差，并用删点子集检验推理边界。
 - [研究归档](notes/archive/README.md)按失败原因整理暂停的路线，列出值得重开的条件。
 - [专题与有限校验](checks/README.md)把各篇稿件与 Python 脚本、样本数据对应起来。
 
